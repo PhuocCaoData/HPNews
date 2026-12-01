@@ -7,6 +7,10 @@ const MAX_AGE_DAYS = 185;
 const PER_SOURCE_LIMIT = 15;
 const PER_INDUSTRY_LIMIT = 80;
 
+const JUNK_TITLE_REGEX = /^(tin tức|trang chủ|thông báo|giới thiệu|sự kiện|chuyên mục)$/i;
+const ADMIN_BLACKLIST_REGEX =
+  /(đảng ủy|xây dựng đảng|công tác đảng|chi bộ|đoàn thanh niên|công đoàn|hội phụ nữ|học tập và làm theo|đại hội đảng|thi đua yêu nước)/i;
+
 // 18 ngành chuẩn chuỗi giá trị SSI — mỗi nguồn fetch riêng để không bị 1 nguồn độc chiếm
 const INDUSTRIES = [
   {
@@ -191,18 +195,54 @@ const INDUSTRIES = [
   },
 ];
 
-function decodeHtml(str = '') {
+function decodeEntities(str = '') {
   return str
     .replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, '$1')
-    .replace(/<[^>]+>/g, ' ')
     .replace(/&amp;/g, '&')
     .replace(/&lt;/g, '<')
     .replace(/&gt;/g, '>')
     .replace(/&quot;/g, '"')
     .replace(/&#39;|&#x27;/g, "'")
     .replace(/&nbsp;/g, ' ')
+    .trim();
+}
+
+function cleanText(str = '') {
+  return decodeEntities(str)
+    .replace(/<[^>]+>/g, ' ')
     .replace(/\s+/g, ' ')
     .trim();
+}
+
+function cleanExcerpt(raw = '', title = '') {
+  // Giải mã 2 lớp để xóa sạch thẻ <a href=...> bị mã hóa trong RSS Google News
+  const stripped = decodeEntities(decodeEntities(raw))
+    .replace(/<[^>]+>/g, ' ')
+    .replace(/https?:\/\/\S+/g, '')
+    .replace(/\s+/g, ' ')
+    .trim();
+
+  if (!stripped) return '';
+  if (
+    stripped.includes('href=') ||
+    stripped.includes('<a') ||
+    stripped.toLowerCase().startsWith('bản tin chính thức từ') ||
+    stripped.toLowerCase().startsWith('bản tin mới từ nguồn chính thức')
+  ) {
+    return '';
+  }
+  const titlePrefix = title.slice(0, 25).toLowerCase();
+  if (titlePrefix && stripped.toLowerCase().startsWith(titlePrefix)) {
+    return '';
+  }
+  return stripped.slice(0, 180);
+}
+
+function isValidIndustryTitle(title = '') {
+  if (!title || title.length < 18) return false;
+  if (JUNK_TITLE_REGEX.test(title)) return false;
+  if (ADMIN_BLACKLIST_REGEX.test(title)) return false;
+  return true;
 }
 
 function getTag(xml, tag) {
@@ -210,31 +250,37 @@ function getTag(xml, tag) {
   return m ? m[1] : '';
 }
 
-function parseRssXml(xml) {
+function parseRssXml(xml, { filterJunk = true } = {}) {
   const items = [];
   const matches = xml.match(/<item\b[\s\S]*?<\/item>/gi) || [];
   for (const block of matches) {
-    const rawTitle = decodeHtml(getTag(block, 'title'));
-    const link = decodeHtml(getTag(block, 'link'));
-    const pubDateRaw = decodeHtml(getTag(block, 'pubDate'));
+    const rawTitle = cleanText(getTag(block, 'title'));
+    const link = decodeEntities(getTag(block, 'link')).replace(/\s+/g, '');
+    const pubDateRaw = cleanText(getTag(block, 'pubDate'));
     const rawDesc = getTag(block, 'description');
-    const sourceName = decodeHtml(getTag(block, 'source'));
-    const encMatch = block.match(/<enclosure[^>]+url=["']([^"']+)["']/i)
-      || block.match(/<media:content[^>]+url=["']([^"']+)["']/i)
-      || rawDesc.match(/<img[^>]+src=["']([^"']+)["']/i);
-    const pubDate = pubDateRaw && !Number.isNaN(Date.parse(pubDateRaw))
-      ? new Date(pubDateRaw).toISOString()
-      : new Date().toISOString();
+    const sourceName = cleanText(getTag(block, 'source'));
+    const encMatch =
+      block.match(/<enclosure[^>]+url=["']([^"']+)["']/i) ||
+      block.match(/<media:content[^>]+url=["']([^"']+)["']/i) ||
+      rawDesc.match(/<img[^>]+src=["']([^"']+)["']/i);
+    const pubDate =
+      pubDateRaw && !Number.isNaN(Date.parse(pubDateRaw))
+        ? new Date(pubDateRaw).toISOString()
+        : new Date().toISOString();
 
     if (!rawTitle || !link) continue;
-    const cleanTitle = sourceName && rawTitle.endsWith(` - ${sourceName}`)
-      ? rawTitle.slice(0, -(sourceName.length + 3)).trim()
-      : rawTitle;
+    const cleanTitle =
+      sourceName && rawTitle.endsWith(` - ${sourceName}`)
+        ? rawTitle.slice(0, -(sourceName.length + 3)).trim()
+        : rawTitle;
+
+    if (filterJunk && !isValidIndustryTitle(cleanTitle)) continue;
+
     items.push({
       title: cleanTitle,
       url: link,
       pubDate,
-      excerpt: decodeHtml(rawDesc).slice(0, 220),
+      excerpt: cleanExcerpt(rawDesc, cleanTitle),
       sourceName,
       imageUrl: encMatch ? encMatch[1] : '',
     });
@@ -282,17 +328,21 @@ function buildGoogleNewsUrl(q, lang) {
   return `https://news.google.com/rss/search?q=${encodeURIComponent(fullQ)}&${params}`;
 }
 
-function dedupeAndSort(items, maxCount) {
+function dedupeAndSort(items, maxCount, { filterJunk = true } = {}) {
   const cutoff = Date.now() - MAX_AGE_DAYS * 86400 * 1000;
   const seen = new Set();
   const result = [];
   for (const it of items) {
+    if (filterJunk && !isValidIndustryTitle(it.title)) continue;
     const ts = Date.parse(it.pubDate || '');
     if (!Number.isNaN(ts) && ts < cutoff) continue;
     const key = it.title.toLowerCase().replace(/[^a-z0-9\u00c0-\u1ef9]+/g, '').slice(0, 60);
     if (!key || seen.has(key)) continue;
     seen.add(key);
-    result.push(it);
+    result.push({
+      ...it,
+      excerpt: cleanExcerpt(it.excerpt || '', it.title),
+    });
   }
   result.sort((a, b) => Date.parse(b.pubDate) - Date.parse(a.pubDate));
   return result.slice(0, maxCount);
@@ -300,13 +350,15 @@ function dedupeAndSort(items, maxCount) {
 
 async function main() {
   const { idByName, substackRssUrl } = readSiteConfigMeta();
-  const prev = fs.existsSync(OUT_FILE) ? JSON.parse(fs.readFileSync(OUT_FILE, 'utf8')) : { substack: [], industries: {} };
+  const prev = fs.existsSync(OUT_FILE)
+    ? JSON.parse(fs.readFileSync(OUT_FILE, 'utf8'))
+    : { substack: [], industries: {} };
 
   // 1. Kéo Substack cá nhân
   let substackItems = prev.substack || [];
   if (substackRssUrl) {
     const xml = await fetchXml(substackRssUrl);
-    const parsed = parseRssXml(xml).map((it, idx) => ({
+    const parsed = parseRssXml(xml, { filterJunk: false }).map((it, idx) => ({
       id: `sub-${idx}-${Date.parse(it.pubDate)}`,
       title: it.title,
       excerpt: it.excerpt,
@@ -316,10 +368,12 @@ async function main() {
       sourceName: 'HP News Substack',
       sourceDomain: 'substack.com',
     }));
-    if (parsed.length > 0) substackItems = dedupeAndSort([...parsed, ...substackItems], 30);
+    if (parsed.length > 0) {
+      substackItems = dedupeAndSort([...parsed, ...substackItems], 30, { filterJunk: false });
+    }
   }
 
-  // 2. Kéo 18 ngành — tách riêng từng nguồn để cân bằng tin
+  // 2. Kéo 18 ngành — tách riêng từng nguồn và dọn sạch dữ liệu cũ
   const industriesOut = { ...(prev.industries || {}) };
   for (const ind of INDUSTRIES) {
     const key = idByName[ind.name.toLowerCase()] || ind.fallbackId;
@@ -327,19 +381,25 @@ async function main() {
     for (const src of ind.sources) {
       const url = buildGoogleNewsUrl(src.q, src.lang);
       const xml = await fetchXml(url);
-      const parsed = parseRssXml(xml).slice(0, PER_SOURCE_LIMIT).map((it, i) => ({
-        id: `${key}-${src.domain}-${i}-${Date.parse(it.pubDate)}`,
-        title: it.title,
-        excerpt: it.excerpt || `Bản tin chính thức từ ${src.name} (${src.domain}) thuộc ngành ${ind.name}.`,
-        url: it.url,
-        pubDate: it.pubDate,
-        sourceName: src.name,
-        sourceDomain: src.domain,
-      }));
+      const parsed = parseRssXml(xml, { filterJunk: true })
+        .slice(0, PER_SOURCE_LIMIT)
+        .map((it, i) => ({
+          id: `${key}-${src.domain}-${i}-${Date.parse(it.pubDate)}`,
+          title: it.title,
+          excerpt: it.excerpt,
+          url: it.url,
+          pubDate: it.pubDate,
+          sourceName: src.name,
+          sourceDomain: src.domain,
+        }));
       collected.push(...parsed);
       await new Promise((r) => setTimeout(r, 350));
     }
-    const merged = dedupeAndSort([...collected, ...(industriesOut[key] || [])], PER_INDUSTRY_LIMIT);
+    const merged = dedupeAndSort(
+      [...collected, ...(industriesOut[key] || [])],
+      PER_INDUSTRY_LIMIT,
+      { filterJunk: true }
+    );
     industriesOut[key] = merged;
     console.log(`[${key}] ${ind.name}: ${merged.length} bài`);
   }
@@ -347,7 +407,11 @@ async function main() {
   fs.mkdirSync(path.dirname(OUT_FILE), { recursive: true });
   fs.writeFileSync(
     OUT_FILE,
-    JSON.stringify({ updatedAt: new Date().toISOString(), substack: substackItems, industries: industriesOut }, null, 2),
+    JSON.stringify(
+      { updatedAt: new Date().toISOString(), substack: substackItems, industries: industriesOut },
+      null,
+      2
+    ),
     'utf8'
   );
   console.log('Đã ghi xong public/data/news.json');
