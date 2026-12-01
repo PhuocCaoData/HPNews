@@ -1,0 +1,6 @@
+{
+  "name": "Minh Khôi Advisory — Tư Vấn Đầu Tư Chứng Khoán Việt Nam",
+  "description": "Trang thông tin phân tích độc lập, định giá doanh nghiệp và quản trị danh mục chứng khoán Việt Nam.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
