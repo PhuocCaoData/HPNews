@@ -4,11 +4,13 @@ import { siteConfig, type NavSection } from '../config/siteConfig';
 
 interface FTHeaderProps {
   activeSection: NavSection;
+  selectedIndustryId: string;
   searchQuery: string;
   searchOpen: boolean;
   isReadingArticle: boolean;
   matchCount: number;
   onSelectSection: (section: NavSection) => void;
+  onSelectIndustry: (industryId: string) => void;
   onSearchChange: (query: string) => void;
   onToggleSearch: (open: boolean) => void;
   onGoHome: () => void;
@@ -16,22 +18,39 @@ interface FTHeaderProps {
 
 export function FTHeader({
   activeSection,
+  selectedIndustryId,
   searchQuery,
   searchOpen,
   isReadingArticle,
   matchCount,
   onSelectSection,
+  onSelectIndustry,
   onSearchChange,
   onToggleSearch,
   onGoHome,
 }: FTHeaderProps) {
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [isCompactSticky, setIsCompactSticky] = useState(false);
+  const [desktopIndustryOpen, setDesktopIndustryOpen] = useState(false);
+  const [stickyIndustryOpen, setStickyIndustryOpen] = useState(false);
+  const [mobileNavIndustryOpen, setMobileNavIndustryOpen] = useState(false);
+  const [drawerIndustryOpen, setDrawerIndustryOpen] = useState(false);
+
   const searchInputRef = useRef<HTMLInputElement>(null);
+  const desktopIndustryRef = useRef<HTMLDivElement>(null);
+  const stickyIndustryRef = useRef<HTMLDivElement>(null);
+  const mobileNavRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const handleScroll = () => {
-      setIsCompactSticky(window.scrollY > 150);
+      const compact = window.scrollY > 150;
+      setIsCompactSticky(compact);
+      if (compact) {
+        setDesktopIndustryOpen(false);
+        setMobileNavIndustryOpen(false);
+      } else {
+        setStickyIndustryOpen(false);
+      }
     };
     handleScroll();
     window.addEventListener('scroll', handleScroll, { passive: true });
@@ -45,6 +64,50 @@ export function FTHeader({
       });
     }
   }, [searchOpen]);
+
+  useEffect(() => {
+    if (!desktopIndustryOpen && !stickyIndustryOpen && !mobileNavIndustryOpen) return;
+
+    const handlePointerDown = (event: MouseEvent) => {
+      const target = event.target as Node;
+      if (
+        desktopIndustryOpen &&
+        desktopIndustryRef.current &&
+        !desktopIndustryRef.current.contains(target)
+      ) {
+        setDesktopIndustryOpen(false);
+      }
+      if (
+        stickyIndustryOpen &&
+        stickyIndustryRef.current &&
+        !stickyIndustryRef.current.contains(target)
+      ) {
+        setStickyIndustryOpen(false);
+      }
+      if (
+        mobileNavIndustryOpen &&
+        mobileNavRef.current &&
+        !mobileNavRef.current.contains(target)
+      ) {
+        setMobileNavIndustryOpen(false);
+      }
+    };
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        setDesktopIndustryOpen(false);
+        setStickyIndustryOpen(false);
+        setMobileNavIndustryOpen(false);
+      }
+    };
+
+    document.addEventListener('mousedown', handlePointerDown);
+    window.addEventListener('keydown', handleKeyDown);
+    return () => {
+      document.removeEventListener('mousedown', handlePointerDown);
+      window.removeEventListener('keydown', handleKeyDown);
+    };
+  }, [desktopIndustryOpen, stickyIndustryOpen, mobileNavIndustryOpen]);
 
   useEffect(() => {
     if (!drawerOpen) return;
@@ -62,10 +125,71 @@ export function FTHeader({
     };
   }, [drawerOpen]);
 
+  const closeAllIndustryMenus = () => {
+    setDesktopIndustryOpen(false);
+    setStickyIndustryOpen(false);
+    setMobileNavIndustryOpen(false);
+    setDrawerIndustryOpen(false);
+  };
+
+  const handleSectionSelect = (section: NavSection) => {
+    closeAllIndustryMenus();
+    onSelectSection(section);
+  };
+
+  const handleIndustryPick = (industryId: string) => {
+    closeAllIndustryMenus();
+    setDrawerOpen(false);
+    onSelectIndustry(industryId);
+  };
+
   const handleDrawerSelect = (section: NavSection) => {
+    closeAllIndustryMenus();
     setDrawerOpen(false);
     onSelectSection(section);
   };
+
+  const renderDesktopMegaMenu = () => (
+    <div className="absolute left-1/2 -translate-x-1/2 top-full pt-0 z-50 w-[560px] max-w-[calc(100vw-2rem)]">
+      <div
+        role="menu"
+        aria-label="Danh sách 18 ngành"
+        className="bg-[#FFF1E5] border border-[#CCC1B7] shadow-[0_14px_30px_rgba(38,42,51,0.14)]"
+      >
+        <div className="px-4 py-2 border-b border-[#E6D9CE] bg-[#F2DFCE]/55 flex items-center justify-between">
+          <span className="text-[11px] font-bold tracking-wider uppercase text-[#990F3D]">
+            18 ngành theo dõi
+          </span>
+          <span className="text-[11px] text-[#66605C]">
+            Chọn ngành để xem bản tin
+          </span>
+        </div>
+        <div className="grid grid-cols-3 p-2 gap-1">
+          {siteConfig.industryFeeds.map((industry) => {
+            const isSelected =
+              !isReadingArticle &&
+              activeSection === 'Ngành' &&
+              selectedIndustryId === industry.id;
+            return (
+              <button
+                key={industry.id}
+                type="button"
+                role="menuitem"
+                onClick={() => handleIndustryPick(industry.id)}
+                className={`w-full text-left px-3 py-2 text-[13px] transition-colors cursor-pointer border-l-2 truncate ${
+                  isSelected
+                    ? 'bg-[#F2DFCE] text-[#0A5E66] border-[#0A5E66] font-bold'
+                    : 'bg-transparent text-[#33302E] border-transparent hover:bg-[#F2DFCE]/80 hover:text-[#0A5E66] font-medium'
+                }`}
+              >
+                {industry.name}
+              </button>
+            );
+          })}
+        </div>
+      </div>
+    </div>
+  );
 
   return (
     <>
@@ -111,7 +235,10 @@ export function FTHeader({
             <div className="flex items-center gap-1 sm:gap-2">
               <button
                 type="button"
-                onClick={() => setDrawerOpen(true)}
+                onClick={() => {
+                  setMobileNavIndustryOpen(false);
+                  setDrawerOpen(true);
+                }}
                 aria-expanded={drawerOpen}
                 aria-label="Mở menu chuyên mục"
                 className="inline-flex items-center justify-center w-10 h-10 text-[#33302E] hover:text-[#0A5E66] transition-colors cursor-pointer"
@@ -142,7 +269,10 @@ export function FTHeader({
             <div className="text-center">
               <button
                 type="button"
-                onClick={onGoHome}
+                onClick={() => {
+                  closeAllIndustryMenus();
+                  onGoHome();
+                }}
                 className="font-serif font-black text-2xl sm:text-3xl lg:text-[38px] tracking-[0.06em] leading-none text-[#000000] hover:text-[#66605C] transition-colors cursor-pointer whitespace-nowrap"
               >
                 {siteConfig.brand.wordmark}
@@ -171,32 +301,203 @@ export function FTHeader({
           </div>
         </div>
 
-        {/* Row 2: Desktop Horizontal Section Tabs with #0A5E66 Active Underline */}
+        {/* Row 2 (Desktop): 5-item Horizontal Navigation Bar + 18-Industry Mega-Menu */}
         <nav
           aria-label="Chuyên mục chính"
-          className="hidden lg:block border-b border-[#CCC1B7] bg-[#FFF1E5]"
+          className="hidden lg:block border-b border-[#CCC1B7] bg-[#FFF1E5] relative z-30"
         >
-          <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-center gap-7">
-            {siteConfig.navSections.map((section) => {
-              const isActive = !isReadingArticle && activeSection === section;
+          <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-center gap-8">
+            {siteConfig.mainNavItems.map((item) => {
+              if (item.externalUrl) {
+                return (
+                  <a
+                    key={item.id}
+                    href={item.externalUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="py-3 inline-flex items-center gap-1 text-[13px] font-semibold tracking-wide text-[#33302E] hover:text-[#0A5E66] border-b-2 border-transparent -mb-[1px] transition-colors whitespace-nowrap shrink-0"
+                  >
+                    <span>{item.label}</span>
+                    <ArrowUpRight className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                  </a>
+                );
+              }
+
+              const isActive = !isReadingArticle && item.section === activeSection;
+
+              if (item.hasIndustryDropdown) {
+                return (
+                  <div
+                    key={item.id}
+                    ref={desktopIndustryRef}
+                    className="relative"
+                    onMouseEnter={() => setDesktopIndustryOpen(true)}
+                    onMouseLeave={() => setDesktopIndustryOpen(false)}
+                  >
+                    <button
+                      type="button"
+                      aria-haspopup="menu"
+                      aria-expanded={desktopIndustryOpen}
+                      aria-current={isActive ? 'page' : undefined}
+                      onClick={() => setDesktopIndustryOpen((prev) => !prev)}
+                      className={`py-3 inline-flex items-center gap-1 text-[13px] font-semibold tracking-wide transition-colors border-b-2 -mb-[1px] cursor-pointer whitespace-nowrap shrink-0 ${
+                        isActive || desktopIndustryOpen
+                          ? 'text-[#0A5E66] border-[#0A5E66]'
+                          : 'text-[#33302E] border-transparent hover:text-[#0A5E66]'
+                      }`}
+                    >
+                      <span>{item.label}</span>
+                      <span
+                        aria-hidden="true"
+                        className={`text-[10px] leading-none transition-transform duration-150 ${
+                          desktopIndustryOpen ? 'rotate-180' : ''
+                        }`}
+                      >
+                        ▾
+                      </span>
+                    </button>
+
+                    {desktopIndustryOpen && renderDesktopMegaMenu()}
+                  </div>
+                );
+              }
+
               return (
                 <button
-                  key={section}
+                  key={item.id}
                   type="button"
                   aria-current={isActive ? 'page' : undefined}
-                  onClick={() => onSelectSection(section)}
+                  onClick={() => item.section && handleSectionSelect(item.section)}
                   className={`py-3 text-[13px] font-semibold tracking-wide transition-colors border-b-2 -mb-[1px] cursor-pointer whitespace-nowrap shrink-0 ${
                     isActive
                       ? 'text-[#0A5E66] border-[#0A5E66]'
                       : 'text-[#33302E] border-transparent hover:text-[#0A5E66]'
                   }`}
                 >
-                  {section}
+                  {item.label}
                 </button>
               );
             })}
           </div>
         </nav>
+
+        {/* Row 2 (Mobile): Compact 5-item Navigation Bar + Inline 2-Column 18-Industry Dropdown */}
+        <div
+          ref={mobileNavRef}
+          className="lg:hidden border-b border-[#CCC1B7] bg-[#FFF1E5]"
+        >
+          <nav
+            aria-label="Chuyên mục chính trên di động"
+            className="px-3 sm:px-6 flex items-center justify-between sm:justify-center sm:gap-6 overflow-x-auto ft-no-scrollbar"
+          >
+            {siteConfig.mainNavItems.map((item) => {
+              if (item.externalUrl) {
+                return (
+                  <a
+                    key={item.id}
+                    href={item.externalUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="py-2.5 px-1 inline-flex items-center gap-0.5 text-xs font-semibold text-[#33302E] hover:text-[#0A5E66] border-b-2 border-transparent -mb-[1px] whitespace-nowrap shrink-0"
+                  >
+                    <span>{item.label}</span>
+                    <ArrowUpRight className="w-3 h-3 shrink-0" aria-hidden="true" />
+                  </a>
+                );
+              }
+
+              const isActive = !isReadingArticle && item.section === activeSection;
+
+              if (item.hasIndustryDropdown) {
+                return (
+                  <button
+                    key={item.id}
+                    type="button"
+                    aria-expanded={mobileNavIndustryOpen}
+                    aria-current={isActive ? 'page' : undefined}
+                    onClick={() => setMobileNavIndustryOpen((prev) => !prev)}
+                    className={`py-2.5 px-1 inline-flex items-center gap-1 text-xs font-semibold border-b-2 -mb-[1px] cursor-pointer whitespace-nowrap shrink-0 transition-colors ${
+                      isActive || mobileNavIndustryOpen
+                        ? 'text-[#0A5E66] border-[#0A5E66]'
+                        : 'text-[#33302E] border-transparent hover:text-[#0A5E66]'
+                    }`}
+                  >
+                    <span>{item.label}</span>
+                    <span
+                      aria-hidden="true"
+                      className={`text-[10px] leading-none transition-transform duration-150 ${
+                        mobileNavIndustryOpen ? 'rotate-180' : ''
+                      }`}
+                    >
+                      ▾
+                    </span>
+                  </button>
+                );
+              }
+
+              return (
+                <button
+                  key={item.id}
+                  type="button"
+                  aria-current={isActive ? 'page' : undefined}
+                  onClick={() => item.section && handleSectionSelect(item.section)}
+                  className={`py-2.5 px-1 text-xs font-semibold border-b-2 -mb-[1px] cursor-pointer whitespace-nowrap shrink-0 transition-colors ${
+                    isActive
+                      ? 'text-[#0A5E66] border-[#0A5E66]'
+                      : 'text-[#33302E] border-transparent hover:text-[#0A5E66]'
+                  }`}
+                >
+                  {item.label}
+                </button>
+              );
+            })}
+          </nav>
+
+          {/* Inline 2-Column 18-Industry Grid right underneath Mobile "Ngành ▾" */}
+          {mobileNavIndustryOpen && (
+            <div
+              role="region"
+              aria-label="Chọn 18 ngành trên di động"
+              className="border-t border-[#CCC1B7] bg-[#FFF1E5]"
+            >
+              <div className="px-4 py-2 bg-[#F2DFCE]/65 border-b border-[#E6D9CE] flex items-center justify-between gap-2">
+                <span className="text-[11px] font-bold tracking-wider uppercase text-[#990F3D]">
+                  Chọn ngành (18)
+                </span>
+                <button
+                  type="button"
+                  onClick={() => setMobileNavIndustryOpen(false)}
+                  aria-label="Đóng danh sách ngành"
+                  className="inline-flex items-center justify-center w-7 h-7 text-[#33302E] hover:text-[#0A5E66] cursor-pointer shrink-0"
+                >
+                  <X className="w-4 h-4" aria-hidden="true" />
+                </button>
+              </div>
+              <div className="grid grid-cols-2 gap-1.5 p-3">
+                {siteConfig.industryFeeds.map((industry) => {
+                  const isSelected =
+                    !isReadingArticle &&
+                    activeSection === 'Ngành' &&
+                    selectedIndustryId === industry.id;
+                  return (
+                    <button
+                      key={industry.id}
+                      type="button"
+                      onClick={() => handleIndustryPick(industry.id)}
+                      className={`w-full text-left px-3 py-2 text-xs transition-colors cursor-pointer border truncate ${
+                        isSelected
+                          ? 'bg-[#F2DFCE] text-[#0A5E66] border-[#0A5E66] font-bold'
+                          : 'bg-[#FFF1E5] text-[#33302E] border-[#E6D9CE] hover:bg-[#F2DFCE]/70 hover:text-[#0A5E66] font-medium'
+                      }`}
+                    >
+                      {industry.name}
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+          )}
+        </div>
 
         {/* Expandable Inline Search Bar (when not in sticky compact bar) */}
         {searchOpen && !isCompactSticky && (
@@ -277,30 +578,86 @@ export function FTHeader({
               </button>
               <button
                 type="button"
-                onClick={onGoHome}
+                onClick={() => {
+                  closeAllIndustryMenus();
+                  onGoHome();
+                }}
                 className="pl-1 font-serif font-black text-lg tracking-[0.06em] text-[#000000] hover:text-[#66605C] cursor-pointer whitespace-nowrap"
               >
                 {siteConfig.brand.wordmark}
               </button>
             </div>
 
-            {/* Center: Compact Desktop Sections */}
-            <nav aria-label="Điều hướng nhanh chuyên mục" className="hidden lg:flex items-center gap-5">
-              {siteConfig.navSections.map((section) => {
-                const isActive = !isReadingArticle && activeSection === section;
+            {/* Center: Compact Desktop Sections (5 items + Mega-Menu) */}
+            <nav aria-label="Điều hướng nhanh chuyên mục" className="hidden lg:flex items-center gap-6">
+              {siteConfig.mainNavItems.map((item) => {
+                if (item.externalUrl) {
+                  return (
+                    <a
+                      key={item.id}
+                      href={item.externalUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="h-12 inline-flex items-center gap-1 text-xs font-semibold text-[#33302E] hover:text-[#0A5E66] border-b-2 border-transparent transition-colors whitespace-nowrap shrink-0"
+                    >
+                      <span>{item.label}</span>
+                      <ArrowUpRight className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                    </a>
+                  );
+                }
+
+                const isActive = !isReadingArticle && item.section === activeSection;
+
+                if (item.hasIndustryDropdown) {
+                  return (
+                    <div
+                      key={item.id}
+                      ref={stickyIndustryRef}
+                      className="relative"
+                      onMouseEnter={() => setStickyIndustryOpen(true)}
+                      onMouseLeave={() => setStickyIndustryOpen(false)}
+                    >
+                      <button
+                        type="button"
+                        aria-haspopup="menu"
+                        aria-expanded={stickyIndustryOpen}
+                        aria-current={isActive ? 'page' : undefined}
+                        onClick={() => setStickyIndustryOpen((prev) => !prev)}
+                        className={`h-12 inline-flex items-center gap-1 text-xs font-semibold border-b-2 transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
+                          isActive || stickyIndustryOpen
+                            ? 'text-[#0A5E66] border-[#0A5E66]'
+                            : 'text-[#33302E] border-transparent hover:text-[#0A5E66]'
+                        }`}
+                      >
+                        <span>{item.label}</span>
+                        <span
+                          aria-hidden="true"
+                          className={`text-[10px] leading-none transition-transform duration-150 ${
+                            stickyIndustryOpen ? 'rotate-180' : ''
+                          }`}
+                        >
+                          ▾
+                        </span>
+                      </button>
+
+                      {stickyIndustryOpen && renderDesktopMegaMenu()}
+                    </div>
+                  );
+                }
+
                 return (
                   <button
-                    key={section}
+                    key={item.id}
                     type="button"
                     aria-current={isActive ? 'page' : undefined}
-                    onClick={() => onSelectSection(section)}
+                    onClick={() => item.section && handleSectionSelect(item.section)}
                     className={`h-12 inline-flex items-center text-xs font-semibold border-b-2 transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
                       isActive
                         ? 'text-[#0A5E66] border-[#0A5E66]'
                         : 'text-[#33302E] border-transparent hover:text-[#0A5E66]'
                     }`}
                   >
-                    {section}
+                    {item.label}
                   </button>
                 );
               })}
@@ -384,10 +741,11 @@ export function FTHeader({
           />
 
           <div className="relative z-10 w-[86%] max-w-[340px] h-full bg-[#FFF1E5] border-r border-[#CCC1B7] flex flex-col overflow-y-auto">
-            <div className="px-5 h-16 flex items-center justify-between border-b border-[#CCC1B7]">
+            <div className="px-5 h-16 shrink-0 flex items-center justify-between border-b border-[#CCC1B7] sticky top-0 z-10 bg-[#FFF1E5]">
               <button
                 type="button"
                 onClick={() => {
+                  closeAllIndustryMenus();
                   setDrawerOpen(false);
                   onGoHome();
                 }}
@@ -399,7 +757,7 @@ export function FTHeader({
                 type="button"
                 onClick={() => setDrawerOpen(false)}
                 aria-label="Đóng menu"
-                className="inline-flex items-center justify-center w-10 h-10 text-[#33302E] hover:text-[#0A5E66] cursor-pointer"
+                className="inline-flex items-center justify-center w-10 h-10 text-[#33302E] hover:text-[#0A5E66] cursor-pointer shrink-0"
               >
                 <X className="w-5 h-5" aria-hidden="true" />
               </button>
@@ -433,24 +791,99 @@ export function FTHeader({
               </div>
             </div>
 
-            {/* Section Links */}
+            {/* Section Links (5 items + collapsible 2-col 18-industry grid) */}
             <nav aria-label="Chuyên mục trong menu" className="px-5 py-4 flex flex-col">
               <p className="text-[11px] font-semibold tracking-wider text-[#990F3D] mb-2">
                 Chuyên mục
               </p>
-              {siteConfig.navSections.map((section) => {
-                const isActive = !isReadingArticle && activeSection === section;
+              {siteConfig.mainNavItems.map((item) => {
+                if (item.externalUrl) {
+                  return (
+                    <a
+                      key={item.id}
+                      href={item.externalUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      onClick={() => setDrawerOpen(false)}
+                      className="w-full text-left py-3 border-b border-[#E6D9CE] text-sm font-semibold text-[#33302E] hover:text-[#0A5E66] transition-colors flex items-center justify-between"
+                    >
+                      <span>{item.label}</span>
+                      <ArrowUpRight className="w-4 h-4 shrink-0" aria-hidden="true" />
+                    </a>
+                  );
+                }
+
+                const isActive = !isReadingArticle && item.section === activeSection;
+
+                if (item.hasIndustryDropdown) {
+                  return (
+                    <div key={item.id} className="border-b border-[#E6D9CE]">
+                      <button
+                        type="button"
+                        aria-expanded={drawerIndustryOpen}
+                        aria-current={isActive ? 'page' : undefined}
+                        onClick={() => setDrawerIndustryOpen((prev) => !prev)}
+                        className={`w-full text-left py-3 text-sm font-semibold transition-colors cursor-pointer flex items-center justify-between ${
+                          isActive || drawerIndustryOpen
+                            ? 'text-[#0A5E66]'
+                            : 'text-[#33302E] hover:text-[#0A5E66]'
+                        }`}
+                      >
+                        <span className="inline-flex items-center gap-1.5">
+                          <span>{item.label}</span>
+                          <span
+                            aria-hidden="true"
+                            className={`text-xs leading-none transition-transform duration-150 ${
+                              drawerIndustryOpen ? 'rotate-180' : ''
+                            }`}
+                          >
+                            ▾
+                          </span>
+                        </span>
+                        {isActive && (
+                          <span className="text-[11px] font-mono text-[#0A5E66]">Đang xem</span>
+                        )}
+                      </button>
+
+                      {drawerIndustryOpen && (
+                        <div className="grid grid-cols-2 gap-1.5 pb-3 pt-1">
+                          {siteConfig.industryFeeds.map((industry) => {
+                            const isSelected =
+                              !isReadingArticle &&
+                              activeSection === 'Ngành' &&
+                              selectedIndustryId === industry.id;
+                            return (
+                              <button
+                                key={industry.id}
+                                type="button"
+                                onClick={() => handleIndustryPick(industry.id)}
+                                className={`w-full text-left px-2.5 py-2 text-xs transition-colors cursor-pointer border truncate ${
+                                  isSelected
+                                    ? 'bg-[#F2DFCE] text-[#0A5E66] border-[#0A5E66] font-bold'
+                                    : 'bg-[#FFF1E5] text-[#33302E] border-[#E6D9CE] hover:bg-[#F2DFCE]/70 hover:text-[#0A5E66] font-medium'
+                                }`}
+                              >
+                                {industry.name}
+                              </button>
+                            );
+                          })}
+                        </div>
+                      )}
+                    </div>
+                  );
+                }
+
                 return (
                   <button
-                    key={section}
+                    key={item.id}
                     type="button"
                     aria-current={isActive ? 'page' : undefined}
-                    onClick={() => handleDrawerSelect(section)}
+                    onClick={() => item.section && handleDrawerSelect(item.section)}
                     className={`w-full text-left py-3 border-b border-[#E6D9CE] text-sm font-semibold transition-colors cursor-pointer flex items-center justify-between ${
                       isActive ? 'text-[#0A5E66]' : 'text-[#33302E] hover:text-[#0A5E66]'
                     }`}
                   >
-                    <span>{section}</span>
+                    <span>{item.label}</span>
                     {isActive && (
                       <span className="text-[11px] font-mono text-[#0A5E66]">Đang xem</span>
                     )}

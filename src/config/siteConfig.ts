@@ -27,6 +27,14 @@ export interface NavActionLink {
   url: string;
 }
 
+export interface MainNavItem {
+  id: string;
+  label: string;
+  section?: NavSection;
+  hasIndustryDropdown?: boolean;
+  externalUrl?: string;
+}
+
 export type ArticleContentSection =
   | {
       type: 'heading';
@@ -75,6 +83,9 @@ export interface FTArticle {
   isEditorsPick?: boolean;
   isChartSpotlight?: boolean;
   chartSymbol?: string;
+  price?: string;
+  changePercent?: number;
+  chartUrl?: string;
   mostReadRank?: number;
   externalUrl?: string;
   sourceDomain?: string;
@@ -83,13 +94,21 @@ export interface FTArticle {
   contentSections: ArticleContentSection[];
 }
 
+export const substackUrl = 'https://hpnews.substack.com';
 export const substackRssUrl = 'https://hpnews.substack.com/feed';
 export const defaultUtm = 'utm_source=hpnews_web&utm_medium=feed&utm_campaign=daily';
+export const deepDiveUtm =
+  'utm_source=hpnews_web&utm_medium=top_nav&utm_campaign=deep_dive&utm_content=chuyen_sau';
 
 function appendDefaultUtm(baseUrl: string, extraParams = ''): string {
   const separator = baseUrl.includes('?') ? '&' : '?';
   const suffix = extraParams ? `${defaultUtm}&${extraParams}` : defaultUtm;
   return `${baseUrl}${separator}${suffix}`;
+}
+
+function appendCustomUtm(baseUrl: string, utmParams: string): string {
+  const cleanBase = baseUrl.split('?')[0];
+  return `${cleanBase}?${utmParams}`;
 }
 
 export function buildGoogleNewsRssUrl(
@@ -393,6 +412,12 @@ export const fallbackArticles: FTArticle[] = [
     mostReadRank: 4,
     isChartSpotlight: true,
     chartSymbol: 'HOSE:VNFIN',
+    price: '1.631,40',
+    changePercent: -0.48,
+    chartUrl: appendDefaultUtm(
+      'https://www.tradingview.com/chart/?symbol=HOSE%3AVNFIN',
+      'utm_content=chart_vnfin'
+    ),
     imagePlaceholder: {
       src: '/src/assets/images/ft_banking_architecture_1796026341649.jpg',
       alt: 'Trụ sở định chế ngân hàng hiện đại',
@@ -439,6 +464,12 @@ export const fallbackArticles: FTArticle[] = [
     mostReadRank: 5,
     isChartSpotlight: true,
     chartSymbol: 'HOSE:GMD',
+    price: '68.400',
+    changePercent: 2.15,
+    chartUrl: appendDefaultUtm(
+      'https://www.tradingview.com/chart/?symbol=HOSE%3AGMD',
+      'utm_content=chart_gmd'
+    ),
     imagePlaceholder: {
       src: '/src/assets/images/ft_industrial_port_1796026343129.jpg',
       alt: 'Cảng container nước sâu và cần trục thép lúc hoàng hôn',
@@ -519,6 +550,12 @@ export const fallbackArticles: FTArticle[] = [
     readTime: '5 phút đọc',
     isChartSpotlight: true,
     chartSymbol: 'HOSE:HPG',
+    price: '27.350',
+    changePercent: -0.73,
+    chartUrl: appendDefaultUtm(
+      'https://www.tradingview.com/chart/?symbol=HOSE%3AHPG',
+      'utm_content=chart_hpg'
+    ),
     imagePlaceholder: {
       src: '/src/assets/images/ft_industrial_port_1796026343129.jpg',
       alt: 'Khu vực bến cảng công nghiệp vận chuyển nguyên liệu và thép',
@@ -599,6 +636,12 @@ export const fallbackArticles: FTArticle[] = [
     readTime: '4 phút đọc',
     isChartSpotlight: true,
     chartSymbol: 'HOSE:VNINDEX',
+    price: '1.268,45',
+    changePercent: 0.64,
+    chartUrl: appendDefaultUtm(
+      'https://www.tradingview.com/chart/?symbol=HOSE%3AVNINDEX',
+      'utm_content=chart_vnindex'
+    ),
     imagePlaceholder: {
       src: '/src/assets/images/ft_big_read_macro_1796026340092.jpg',
       alt: 'Toàn cảnh trung tâm tài chính TP.HCM',
@@ -733,6 +776,44 @@ export const fallbackArticles: FTArticle[] = [
       },
     ],
   },
+  {
+    id: 'method-dinh-gia-ev-ebitda',
+    slug: 'phuong-phap-dinh-gia-ev-ebitda-cho-doanh-nghiep-san-xuat',
+    kicker: 'Phương pháp · Định giá',
+    title: 'Định giá EV/EBITDA: Cách loại bỏ nhiễu khấu hao và đòn bẩy nợ ở doanh nghiệp sản xuất',
+    summary:
+      'Khi doanh nghiệp vừa hoàn tất nhà máy mới, chi phí khấu hao và lãi vay khiến P/E tạm thời bị đẩy cao — EV/EBITDA giúp nhìn rõ năng lực tạo dòng tiền lõi.',
+    category: 'Phương pháp',
+    author: '',
+    date: '20/11/2026',
+    readTime: '5 phút đọc',
+    imagePlaceholder: {
+      alt: 'Phân tích khung định giá EV/EBITDA cho doanh nghiệp sản xuất',
+      caption: 'So sánh EV/EBITDA giữa các chu kỳ đầu tư giúp nhận diện điểm đảo chiều biên lợi nhuận.',
+      label: 'Định giá Doanh nghiệp',
+    },
+    relatedIds: ['method-doc-bao-cao-luu-chuyen', 'method-quy-mo-vi-the', 'stock-mbb-tang-truong-tin-dung'],
+    contentSections: [
+      {
+        type: 'heading',
+        text: '1. Vì sao P/E dễ gây nhiễu ở giai đoạn đầu vận hành nhà máy',
+      },
+      {
+        type: 'paragraph',
+        text: 'Các doanh nghiệp công nghiệp nặng hoặc hạ tầng thường ghi nhận chi phí khấu hao và lãi vay tăng mạnh ngay khi dự án mới đi vào vận hành, khiến lợi nhuận ròng năm đầu thấp hơn năng lực sinh tiền thực tế.',
+      },
+      {
+        type: 'chart',
+        symbol: 'VALUATION · EV-EBITDA',
+        title: 'Tương quan bội số EV/EBITDA và chu kỳ mở rộng công suất',
+        caption: 'Khung biểu đồ TradingView theo dõi vùng định giá hợp lý trước điểm bùng nổ lợi nhuận.',
+      },
+      {
+        type: 'paragraph',
+        text: 'Kết hợp EV/EBITDA cùng tỷ lệ Nợ vay ròng/EBITDA cho phép nhà đầu tư so sánh công bằng giữa doanh nghiệp dùng nhiều đòn bẩy và doanh nghiệp có lượng tiền mặt ròng lớn.',
+      },
+    ],
+  },
 ];
 
 export const editorsPicks: FTArticle[] = [
@@ -854,6 +935,7 @@ export const editorsPicks: FTArticle[] = [
 ];
 
 export const siteConfig = {
+  substackUrl,
   substackRssUrl,
   defaultUtm,
 
@@ -864,7 +946,7 @@ export const siteConfig = {
     editionLabel: 'Ấn bản Việt Nam',
     editor: 'HP News',
     clarityProjectId: '',
-    substackUrl: appendDefaultUtm('https://hpnews.substack.com'),
+    substackUrl: appendDefaultUtm(substackUrl),
     zaloUrl: appendDefaultUtm('https://zalo.me/0359545097'),
     openAccountUrl: appendDefaultUtm('https://zalo.me/0359545097', 'intent=open_account'),
   },
@@ -876,7 +958,7 @@ export const siteConfig = {
     } as NavActionLink,
     newsletter: {
       label: 'Nhận Bản Tin',
-      url: appendDefaultUtm('https://hpnews.substack.com'),
+      url: appendDefaultUtm(substackUrl),
     } as NavActionLink,
     openAccount: {
       label: 'Mở Tài Khoản',
@@ -920,9 +1002,19 @@ export const siteConfig = {
     'Vĩ mô',
     'Ngành',
     'Cổ phiếu',
-    'Phương pháp',
-    'Góc nhìn',
   ] as readonly NavSection[],
+
+  mainNavItems: [
+    { id: 'trang-chu', label: 'Trang chủ', section: 'Trang chủ' },
+    { id: 'vi-mo', label: 'Vĩ mô', section: 'Vĩ mô' },
+    { id: 'nganh', label: 'Ngành', section: 'Ngành', hasIndustryDropdown: true },
+    { id: 'co-phieu', label: 'Cổ phiếu', section: 'Cổ phiếu' },
+    {
+      id: 'chuyen-sau',
+      label: 'Chuyên sâu',
+      externalUrl: appendCustomUtm(substackUrl, deepDiveUtm),
+    },
+  ] as readonly MainNavItem[],
 
   industryFeeds,
   fallbackArticles,

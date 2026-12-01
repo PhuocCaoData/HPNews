@@ -22,6 +22,9 @@ function normalizeVietnamese(text: string): string {
 
 export default function App() {
   const [activeSection, setActiveSection] = useState<NavSection>('Trang chủ');
+  const [selectedIndustryId, setSelectedIndustryId] = useState<string>(
+    siteConfig.industryFeeds[0].id
+  );
   const [searchQuery, setSearchQuery] = useState('');
   const [searchOpen, setSearchOpen] = useState(false);
   const [activeArticleId, setActiveArticleId] = useState<string | null>(null);
@@ -101,6 +104,15 @@ export default function App() {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
+  const handleSelectIndustry = (industryId: string) => {
+    setSelectedIndustryId(industryId);
+    setActiveSection('Ngành');
+    setSearchQuery('');
+    setSearchOpen(false);
+    setActiveArticleId(null);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
   const handleSearchChange = (query: string) => {
     setSearchQuery(query);
     if (activeArticleId) {
@@ -127,11 +139,13 @@ export default function App() {
     <div className="min-h-screen flex flex-col bg-[#FFF1E5] text-[#33302E]">
       <FTHeader
         activeSection={activeSection}
+        selectedIndustryId={selectedIndustryId}
         searchQuery={searchQuery}
         searchOpen={searchOpen}
         isReadingArticle={Boolean(activeArticle)}
         matchCount={filteredArticles.length}
         onSelectSection={handleSelectSection}
+        onSelectIndustry={handleSelectIndustry}
         onSearchChange={handleSearchChange}
         onToggleSearch={setSearchOpen}
         onGoHome={handleGoHome}
@@ -149,6 +163,7 @@ export default function App() {
         ) : (
           <FTFrontPage
             activeSection={activeSection}
+            selectedIndustryId={selectedIndustryId}
             searchQuery={searchQuery}
             filteredArticles={filteredArticles}
             mostReadArticles={mostReadArticles}

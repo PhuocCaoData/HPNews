@@ -31,15 +31,27 @@ export function FTFooter({ onSelectSection, onGoHome }: FTFooterProps) {
               Chuyên mục
             </p>
             <ul className="mt-3 space-y-2 text-sm">
-              {siteConfig.navSections.map((section) => (
-                <li key={section}>
-                  <button
-                    type="button"
-                    onClick={() => onSelectSection(section)}
-                    className="text-[#A8AAAD] hover:text-[#FFFFFF] transition-colors cursor-pointer"
-                  >
-                    {section}
-                  </button>
+              {siteConfig.mainNavItems.map((item) => (
+                <li key={item.id}>
+                  {item.externalUrl ? (
+                    <a
+                      href={item.externalUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1 text-[#A8AAAD] hover:text-[#FFFFFF] transition-colors"
+                    >
+                      <span>{item.label}</span>
+                      <ArrowUpRight className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                    </a>
+                  ) : (
+                    <button
+                      type="button"
+                      onClick={() => item.section && onSelectSection(item.section)}
+                      className="text-[#A8AAAD] hover:text-[#FFFFFF] transition-colors cursor-pointer"
+                    >
+                      {item.label}
+                    </button>
+                  )}
                 </li>
               ))}
             </ul>

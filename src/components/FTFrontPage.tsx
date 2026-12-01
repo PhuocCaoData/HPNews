@@ -1,4 +1,4 @@
-import { type FormEvent, type ReactNode, useState } from 'react';
+import { type FormEvent, type ReactNode, useEffect, useState } from 'react';
 import { ArrowUpRight, BarChart3 } from 'lucide-react';
 import {
   siteConfig,
@@ -10,6 +10,7 @@ import { EditorialMedia } from './EditorialMedia';
 
 interface FTFrontPageProps {
   activeSection: NavSection;
+  selectedIndustryId: string;
   searchQuery: string;
   filteredArticles: FTArticle[];
   mostReadArticles: FTArticle[];
@@ -75,14 +76,32 @@ function ArticleTrigger({
   );
 }
 
-function ChartMiniGraphic({ variant }: { variant: number }) {
-  const paths = [
-    'M 4 50 L 28 42 L 52 46 L 78 30 L 106 34 L 134 18 L 160 22 L 196 10',
-    'M 4 46 L 34 38 L 62 40 L 90 28 L 122 20 L 154 26 L 196 14',
-    'M 4 24 L 34 32 L 66 28 L 96 42 L 128 36 L 162 24 L 196 16',
-    'M 4 40 L 36 44 L 68 34 L 102 36 L 134 26 L 166 28 L 196 18',
+function ChartMiniGraphic({
+  variant,
+  isPositive,
+}: {
+  variant: number;
+  isPositive: boolean;
+}) {
+  const upPaths = [
+    'M 4 50 L 30 43 L 58 46 L 86 31 L 116 34 L 146 20 L 172 23 L 196 11',
+    'M 4 46 L 34 39 L 64 41 L 96 29 L 128 21 L 158 25 L 196 13',
   ];
-  const strokePath = paths[variant % paths.length];
+  const downPaths = [
+    'M 4 14 L 32 20 L 60 17 L 90 31 L 120 27 L 152 40 L 176 37 L 196 48',
+    'M 4 18 L 36 24 L 68 21 L 98 34 L 130 30 L 160 42 L 196 46',
+  ];
+
+  const pool = isPositive ? upPaths : downPaths;
+  const strokePath = pool[variant % pool.length];
+  const strokeColor = isPositive ? '#96CC28' : '#FF767C';
+  const endY = isPositive
+    ? variant % 2 === 0
+      ? 11
+      : 13
+    : variant % 2 === 0
+      ? 48
+      : 46;
 
   return (
     <svg
@@ -96,17 +115,24 @@ function ChartMiniGraphic({ variant }: { variant: number }) {
       <path
         d={strokePath}
         fill="none"
-        stroke="#96CC28"
+        stroke={strokeColor}
         strokeWidth="2"
         strokeLinecap="round"
         strokeLinejoin="round"
       />
+      <circle cx="196" cy={endY} r="3" fill={strokeColor} />
     </svg>
   );
 }
 
+function formatSignedPercent(changePercent: number): string {
+  const sign = changePercent > 0 ? '+' : '';
+  return `${sign}${changePercent.toFixed(2).replace('.', ',')}%`;
+}
+
 export function FTFrontPage({
   activeSection,
+  selectedIndustryId,
   searchQuery,
   filteredArticles,
   mostReadArticles,
@@ -121,15 +147,16 @@ export function FTFrontPage({
   const [email, setEmail] = useState('');
   const [emailError, setEmailError] = useState('');
   const [emailSubmitted, setEmailSubmitted] = useState(false);
-  const [selectedIndustryId, setSelectedIndustryId] = useState(
-    siteConfig.industryFeeds[0].id
-  );
   const [industryTimeRange, setIndustryTimeRange] =
     useState<IndustryTimeRange>('180d');
-  const [selectedSourceDomain, setSelectedSourceDomain] = useState<string>('all');
   const [industryVisibleCount, setIndustryVisibleCount] = useState(
     INITIAL_INDUSTRY_VISIBLE
   );
+
+  useEffect(() => {
+    setIndustryTimeRange('180d');
+    setIndustryVisibleCount(INITIAL_INDUSTRY_VISIBLE);
+  }, [selectedIndustryId]);
 
   const isIndustryTab = activeSection === 'Ngành' && searchQuery.trim().length === 0;
   const isFilteredView =
@@ -142,27 +169,20 @@ export function FTFrontPage({
 
   const industryFeed = useIndustryFeed(selectedIndustry, isIndustryTab);
 
-  const handleSelectIndustry = (industryId: string) => {
-    setSelectedIndustryId(industryId);
-    setIndustryTimeRange('180d');
-    setSelectedSourceDomain('all');
-    setIndustryVisibleCount(INITIAL_INDUSTRY_VISIBLE);
-  };
-
   const handleSelectTimeRange = (range: IndustryTimeRange) => {
     setIndustryTimeRange(range);
     setIndustryVisibleCount(INITIAL_INDUSTRY_VISIBLE);
   };
 
-  const handleSelectSourceDomain = (domain: string) => {
-    setSelectedSourceDomain(domain);
-    setIndustryVisibleCount(INITIAL_INDUSTRY_VISIBLE);
-  };
+  const newsletterActionUrl = siteConfig.navLinks.newsletter.url.split('?')[0];
+  const newsletterUtmEntries = Array.from(
+    new URLSearchParams(siteConfig.defaultUtm).entries()
+  );
 
   const handleNewsletterSubmit = (event: FormEvent<HTMLFormElement>) => {
-    event.preventDefault();
     const trimmed = email.trim();
     if (!trimmed || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(trimmed)) {
+      event.preventDefault();
       setEmailError('Vui lòng nhập email hợp lệ.');
       setEmailSubmitted(false);
       return;
@@ -334,21 +354,6 @@ export function FTFrontPage({
     TIME_RANGE_OPTIONS.find((opt) => opt.id === industryTimeRange) ??
     TIME_RANGE_OPTIONS[0];
 
-  const availableSourceDomains = (() => {
-    if (!isIndustryTab) return [];
-    const merged = new Set<string>(
-      selectedIndustry.officialLabels.map((d) => d.toLowerCase())
-    );
-    if (!industryFeed.isFallback) {
-      for (const article of industryFeed.articles) {
-        if (article.sourceDomain) {
-          merged.add(article.sourceDomain.toLowerCase());
-        }
-      }
-    }
-    return Array.from(merged);
-  })();
-
   const filteredIndustryArticles = (() => {
     if (!isIndustryTab) return [];
     if (industryFeed.isFallback) {
@@ -363,14 +368,6 @@ export function FTFrontPage({
         (article) =>
           typeof article.publishedAt === 'number' && article.publishedAt >= cutoffMs
       );
-    }
-
-    if (selectedSourceDomain !== 'all') {
-      const target = selectedSourceDomain.toLowerCase();
-      list = list.filter((article) => {
-        const domain = (article.sourceDomain ?? '').toLowerCase();
-        return domain === target || domain.endsWith(`.${target}`) || domain.includes(target);
-      });
     }
 
     return list;
@@ -407,147 +404,60 @@ export function FTFrontPage({
     .filter((a) => a.isChartSpotlight)
     .slice(0, 4);
 
+  const band4ExcludedIds = new Set<string>([
+    ...heroUsedIds,
+    ...topStories.map((top) => top.id),
+    ...chartSpotlights.map((chart) => chart.id),
+  ]);
+
   const band4Articles = siteConfig.fallbackArticles
-    .filter(
-      (a) =>
-        !heroUsedIds.has(a.id) && !topStories.some((top) => top.id === a.id)
-    )
+    .filter((a) => !band4ExcludedIds.has(a.id))
     .slice(0, 3);
 
   return (
     <div>
-      {/* THANH CHỌN NHANH 18 NGÀNH CHÍNH THỨC + LỌC THỜI GIAN KHI MỞ TAB "NGÀNH" */}
+      {/* THANH PHỤ SIÊU GỌN KHI ĐANG XEM 1 NGÀNH CỤ THỂ */}
       {isIndustryTab && (
         <section
-          aria-label="Bộ lọc 18 ngành chính thức"
-          className="border-b border-[#CCC1B7] bg-[#FFF1E5] overflow-x-clip"
+          aria-label="Thông tin ngành và bộ lọc thời gian"
+          className="border-b border-[#CCC1B7] bg-[#FFF1E5]"
         >
-          <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 py-3.5">
-            <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 mb-2.5">
-              <div className="flex items-center gap-2 min-w-0">
-                <span className="text-[11px] font-bold tracking-wide text-[#990F3D] whitespace-nowrap">
-                  Nguồn chính thức · {selectedIndustry.name}
-                </span>
-                <span className="text-[#CCC1B7]" aria-hidden="true">
-                  ·
-                </span>
-                <span className="text-xs font-mono text-[#66605C] truncate">
-                  {selectedIndustry.tickers.join(' · ')}
-                </span>
-              </div>
-              <span className="hidden md:inline text-[11px] font-mono text-[#66605C] truncate">
-                {selectedIndustry.officialLabels.join(' · ')}
+          <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 py-2.5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+            <div className="flex items-baseline gap-2 min-w-0">
+              <span className="font-serif font-bold text-sm text-[#000000] whitespace-nowrap shrink-0">
+                {selectedIndustry.name}
+              </span>
+              <span className="text-[#CCC1B7] shrink-0" aria-hidden="true">
+                ·
+              </span>
+              <span className="text-xs font-mono text-[#66605C] truncate">
+                {selectedIndustry.tickers.join(' · ')}
               </span>
             </div>
 
             <div
-              role="tablist"
-              aria-label="Chọn nhanh 18 ngành"
-              className="flex items-center gap-2 overflow-x-auto overscroll-x-contain ft-no-scrollbar pb-0.5 -mx-4 px-4 sm:mx-0 sm:px-0"
+              role="group"
+              aria-label="Lọc theo khoảng thời gian"
+              className="flex items-center gap-1.5 overflow-x-auto overscroll-x-contain ft-no-scrollbar max-w-full shrink-0"
             >
-              {siteConfig.industryFeeds.map((industry) => {
-                const isSelected = industry.id === selectedIndustry.id;
+              {TIME_RANGE_OPTIONS.map((option) => {
+                const active = option.id === industryTimeRange;
                 return (
                   <button
-                    key={industry.id}
+                    key={option.id}
                     type="button"
-                    role="tab"
-                    aria-selected={isSelected}
-                    onClick={() => handleSelectIndustry(industry.id)}
-                    className={`shrink-0 whitespace-nowrap rounded-full px-3.5 py-1.5 text-xs transition-colors cursor-pointer border ${
-                      isSelected
-                        ? 'bg-[#262A33] text-[#FFFFFF] border-[#262A33] font-semibold'
-                        : 'bg-[#F2DFCE]/75 text-[#33302E] border-[#CCC1B7] hover:bg-[#F2DFCE] hover:border-[#0A5E66] font-medium'
+                    aria-pressed={active}
+                    onClick={() => handleSelectTimeRange(option.id)}
+                    className={`shrink-0 whitespace-nowrap px-2.5 py-1 text-[11px] transition-colors cursor-pointer border ${
+                      active
+                        ? 'bg-[#0A5E66] text-[#FFFFFF] border-[#0A5E66] font-semibold'
+                        : 'bg-[#FFF1E5] text-[#66605C] border-[#CCC1B7] hover:border-[#0A5E66] hover:text-[#33302E] font-medium'
                     }`}
                   >
-                    {industry.name}
+                    {option.label}
                   </button>
                 );
               })}
-            </div>
-
-            {/* Thanh lọc nhanh thời gian + bộ lọc theo từng nguồn chính thức */}
-            <div className="mt-2.5 pt-2.5 border-t border-[#E6D9CE] flex flex-col gap-2 lg:flex-row lg:items-center lg:justify-between">
-              <div className="flex flex-col sm:flex-row sm:items-center gap-2 min-w-0">
-                <div
-                  role="group"
-                  aria-label="Lọc theo khoảng thời gian"
-                  className="flex items-center gap-1.5 overflow-x-auto overscroll-x-contain ft-no-scrollbar max-w-full shrink-0"
-                >
-                  {TIME_RANGE_OPTIONS.map((option) => {
-                    const active = option.id === industryTimeRange;
-                    return (
-                      <button
-                        key={option.id}
-                        type="button"
-                        aria-pressed={active}
-                        onClick={() => handleSelectTimeRange(option.id)}
-                        className={`shrink-0 whitespace-nowrap px-2.5 py-1 text-[11px] transition-colors cursor-pointer border ${
-                          active
-                            ? 'bg-[#0A5E66] text-[#FFFFFF] border-[#0A5E66] font-semibold'
-                            : 'bg-[#FFF1E5] text-[#66605C] border-[#CCC1B7] hover:border-[#0A5E66] hover:text-[#33302E] font-medium'
-                        }`}
-                      >
-                        {option.label}
-                      </button>
-                    );
-                  })}
-                </div>
-
-                <span
-                  className="hidden sm:block h-4 w-px bg-[#CCC1B7] shrink-0"
-                  aria-hidden="true"
-                />
-
-                <div
-                  role="group"
-                  aria-label="Lọc theo nguồn chính thức"
-                  className="flex items-center gap-1.5 overflow-x-auto overscroll-x-contain ft-no-scrollbar max-w-full min-w-0"
-                >
-                  <button
-                    type="button"
-                    aria-pressed={selectedSourceDomain === 'all'}
-                    onClick={() => handleSelectSourceDomain('all')}
-                    className={`shrink-0 whitespace-nowrap px-2.5 py-1 text-[11px] transition-colors cursor-pointer border ${
-                      selectedSourceDomain === 'all'
-                        ? 'bg-[#262A33] text-[#FFFFFF] border-[#262A33] font-semibold'
-                        : 'bg-[#FFF1E5] text-[#66605C] border-[#CCC1B7] hover:border-[#262A33] hover:text-[#33302E] font-medium'
-                    }`}
-                  >
-                    Tất cả nguồn
-                  </button>
-                  {availableSourceDomains.map((domain) => {
-                    const active = selectedSourceDomain === domain;
-                    return (
-                      <button
-                        key={domain}
-                        type="button"
-                        aria-pressed={active}
-                        onClick={() => handleSelectSourceDomain(domain)}
-                        className={`shrink-0 whitespace-nowrap font-mono px-2.5 py-1 text-[11px] transition-colors cursor-pointer border ${
-                          active
-                            ? 'bg-[#262A33] text-[#FFFFFF] border-[#262A33] font-semibold'
-                            : 'bg-[#F2DFCE]/65 text-[#33302E] border-[#CCC1B7] hover:bg-[#F2DFCE] hover:border-[#0A5E66] font-medium'
-                        }`}
-                      >
-                        {domain}
-                      </button>
-                    );
-                  })}
-                </div>
-              </div>
-
-              <p className="text-[11px] font-mono text-[#66605C] tabular-nums whitespace-nowrap shrink-0">
-                {industryFeed.isLoading
-                  ? `Đang tải nguồn ngành ${selectedIndustry.name}...`
-                  : !industryFeed.isFallback
-                    ? `${filteredIndustryArticles.length} bản tin chính thức · ${
-                        selectedSourceDomain === 'all'
-                          ? activeTimeOption.shortLabel
-                          : `${selectedSourceDomain} · ${activeTimeOption.shortLabel}`
-                      }`
-                    : `Bài phân tích mẫu · ${selectedIndustry.name}`}
-              </p>
             </div>
           </div>
         </section>
@@ -590,23 +500,16 @@ export function FTFrontPage({
                 !activeLeadArticle && (
                   <div className="p-4 bg-[#F2DFCE]/75 border border-[#CCC1B7]">
                     <p className="text-xs leading-relaxed text-[#66605C]">
-                      Không có bản tin khớp bộ lọc{' '}
-                      {selectedSourceDomain !== 'all' ? (
-                        <span className="font-mono font-semibold text-[#33302E]">
-                          {selectedSourceDomain}
-                        </span>
-                      ) : (
-                        activeTimeOption.shortLabel
-                      )}{' '}
+                      Không có bản tin trong{' '}
+                      <span className="font-semibold text-[#33302E]">
+                        {activeTimeOption.shortLabel}
+                      </span>{' '}
                       cho ngành{' '}
                       <span className="font-semibold text-[#33302E]">{selectedIndustry.name}</span>.
                     </p>
                     <button
                       type="button"
-                      onClick={() => {
-                        handleSelectTimeRange('180d');
-                        handleSelectSourceDomain('all');
-                      }}
+                      onClick={() => handleSelectTimeRange('180d')}
                       className="mt-2.5 px-3 py-1.5 text-xs font-semibold bg-[#262A33] hover:bg-[#515257] text-[#FFFFFF] transition-colors cursor-pointer"
                     >
                       Xem tất cả ({industryFeed.liveCount} bài · 6 tháng)
@@ -912,28 +815,50 @@ export function FTFrontPage({
             </button>
           </div>
 
-          <div className="mt-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-8 gap-y-8 lg:gap-x-0 lg:gap-y-0">
-            {chartSpotlights.map((item, idx) => (
-              <article
-                key={item.id}
-                className="lg:px-6 lg:first:pl-0 lg:last:pr-0 lg:border-r lg:last:border-r-0 lg:border-[#CCCCCC]/30 flex flex-col justify-between"
-              >
-                <button
-                  type="button"
-                  onClick={() => onOpenArticle(item.id)}
-                  className="group w-full h-full text-left flex flex-col justify-between cursor-pointer"
+          <div className="mt-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-8 gap-y-6 sm:gap-y-8 lg:gap-x-0 lg:gap-y-0">
+            {chartSpotlights.map((item, idx) => {
+              const changeVal = item.changePercent ?? 0;
+              const isPositive = changeVal >= 0;
+              const chartLink =
+                item.chartUrl ??
+                `https://www.tradingview.com/chart/?symbol=${encodeURIComponent(
+                  item.chartSymbol ?? 'HOSE:VNINDEX'
+                )}&${siteConfig.defaultUtm}`;
+
+              return (
+                <article
+                  key={item.id}
+                  className="pb-6 border-b border-[#51555C] last:pb-0 last:border-b-0 sm:pb-0 sm:border-b-0 lg:px-6 lg:first:pl-0 lg:last:pr-0 lg:border-r lg:last:border-r-0 lg:border-[#CCCCCC]/30 flex flex-col justify-between min-w-0"
                 >
-                  <div>
-                    <div className="flex items-center justify-between gap-2 mb-2.5">
-                      <span className="font-mono text-[11px] font-semibold text-[#96CC28] tabular-nums">
+                  <button
+                    type="button"
+                    onClick={() => onOpenArticle(item.id)}
+                    className="group w-full text-left flex flex-col cursor-pointer"
+                  >
+                    <div className="flex items-center justify-between gap-2 flex-wrap mb-2.5">
+                      <span className="font-mono text-[11px] font-semibold text-[#FFFFFF] tracking-tight tabular-nums">
                         {item.chartSymbol ?? 'HOSE:VNINDEX'}
                       </span>
-                      <span className="font-mono text-[11px] text-[#A8AAAD] tabular-nums">
-                        TradingView
-                      </span>
+
+                      <div className="flex items-center gap-1.5 font-mono text-[11px] tabular-nums">
+                        {item.price && (
+                          <span className="text-[#FFFFFF] font-semibold">
+                            {item.price}
+                          </span>
+                        )}
+                        <span
+                          className={`px-1.5 py-0.5 text-[10.5px] font-semibold border ${
+                            isPositive
+                              ? 'text-[#96CC28] border-[#96CC28]/70 bg-[#96CC28]/10'
+                              : 'text-[#FF767C] border-[#FF767C]/70 bg-[#FF767C]/10'
+                          }`}
+                        >
+                          {formatSignedPercent(changeVal)}
+                        </span>
+                      </div>
                     </div>
 
-                    <ChartMiniGraphic variant={idx} />
+                    <ChartMiniGraphic variant={idx} isPositive={isPositive} />
 
                     <p className="mt-3 text-[11px] font-semibold text-[#A8AAAD]">
                       {item.kicker}
@@ -941,17 +866,22 @@ export function FTFrontPage({
                     <h3 className="mt-1 font-serif text-base font-bold leading-snug text-[#FFFFFF] group-hover:text-[#A8AAAD] transition-colors">
                       {item.title}
                     </h3>
-                  </div>
+                  </button>
 
-                  <div className="mt-4 pt-3 border-t border-[#51555C] flex items-center justify-between text-xs text-[#A8AAAD]">
+                  <div className="mt-4 pt-3 border-t border-[#51555C] flex items-center justify-between gap-2 text-xs text-[#A8AAAD]">
                     <span className="font-mono tabular-nums">{item.date}</span>
-                    <span className="text-[#FFFFFF] font-semibold group-hover:underline">
-                      Mở biểu đồ →
-                    </span>
+                    <a
+                      href={chartLink}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-[#FFFFFF] font-semibold hover:underline whitespace-nowrap inline-flex items-center gap-1"
+                    >
+                      <span>Mở biểu đồ →</span>
+                    </a>
                   </div>
-                </button>
-              </article>
-            ))}
+                </article>
+              );
+            })}
           </div>
         </div>
       </section>
@@ -1017,12 +947,23 @@ export function FTFrontPage({
                   {siteConfig.brand.name}.
                 </p>
 
-                <form onSubmit={handleNewsletterSubmit} noValidate className="mt-4 space-y-2.5">
+                <form
+                  action={newsletterActionUrl}
+                  method="GET"
+                  target="_blank"
+                  onSubmit={handleNewsletterSubmit}
+                  noValidate
+                  className="mt-4 space-y-2.5"
+                >
+                  {newsletterUtmEntries.map(([key, value]) => (
+                    <input key={key} type="hidden" name={key} value={value} />
+                  ))}
                   <label htmlFor="band4-newsletter-email" className="sr-only">
                     Địa chỉ email nhận bản tin
                   </label>
                   <input
                     id="band4-newsletter-email"
+                    name="email"
                     type="email"
                     value={email}
                     onChange={(e) => {
@@ -1031,14 +972,14 @@ export function FTFrontPage({
                       if (emailSubmitted) setEmailSubmitted(false);
                     }}
                     placeholder="Nhập email của bạn..."
-                    className="w-full h-10 px-3 bg-[#FFFFFF] border border-[#CCC1B7] text-sm text-[#33302E] placeholder:text-[#66605C]/75 focus:border-[#0A5E66]"
+                    className="w-full min-w-0 h-10 px-3 bg-[#FFFFFF] border border-[#CCC1B7] text-sm text-[#33302E] placeholder:text-[#66605C]/75 focus:border-[#0A5E66]"
                   />
                   {emailError && (
                     <p className="text-xs font-semibold text-[#990F3D]">{emailError}</p>
                   )}
                   <button
                     type="submit"
-                    className="w-full min-h-[42px] px-4 py-2 text-xs font-semibold bg-[#262A33] hover:bg-[#515257] text-[#FFFFFF] transition-colors cursor-pointer"
+                    className="w-full min-h-[42px] px-4 py-2 text-xs font-semibold bg-[#262A33] hover:bg-[#515257] text-[#FFFFFF] transition-colors cursor-pointer text-center"
                   >
                     Đăng ký Bản tin Chủ Nhật
                   </button>
@@ -1047,7 +988,7 @@ export function FTFrontPage({
                 {emailSubmitted && (
                   <div className="mt-3 p-3 bg-[#FFF1E5] border border-[#CCC1B7]">
                     <p className="text-xs leading-relaxed text-[#33302E]">
-                      Đã ghi nhận email. Mở Substack để hoàn tất xác nhận:
+                      Đang mở Substack để hoàn tất đăng ký bản tin:
                     </p>
                     <a
                       href={siteConfig.navLinks.newsletter.url}
