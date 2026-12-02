@@ -1,9 +1,43 @@
-import { useEffect, useState } from 'react';
-import { ArrowUpRight, BarChart3, X } from 'lucide-react';
+import { useEffect, useRef, useState } from 'react';
+import { ArrowUpRight, BarChart3, Check, Share2, X } from 'lucide-react';
 import { buildTrackedUrl, siteConfig, type FTArticle } from '../config/siteConfig';
 import { EditorialMedia } from './EditorialMedia';
 
 const SCROLL_CTA_DISMISSED_KEY = 'hpnews_scroll_cta_dismissed';
+const READER_FONT_SIZE_KEY = 'hpnews_reader_font_size';
+const FONT_SIZE_STEPS = [16, 18, 20] as const;
+type ReaderFontSize = (typeof FONT_SIZE_STEPS)[number];
+
+function extractKeyTakeaways(article: FTArticle): string[] {
+  const takeaways: string[] = [];
+  if (article.summary?.trim()) {
+    takeaways.push(article.summary.trim());
+  }
+
+  for (const sec of article.contentSections) {
+    if (takeaways.length >= 3) break;
+    if (sec.type === 'heading') {
+      const cleaned = sec.text.replace(/^\d+\.\s*/, '').trim();
+      if (cleaned && !takeaways.includes(cleaned)) {
+        takeaways.push(cleaned);
+      }
+    }
+  }
+
+  if (takeaways.length < 2) {
+    for (const sec of article.contentSections) {
+      if (takeaways.length >= 3) break;
+      if (sec.type === 'paragraph') {
+        const firstSentence = sec.text.split(/(?<=[.!?])\s+/)[0]?.trim();
+        if (firstSentence && firstSentence !== article.summary?.trim() && !takeaways.includes(firstSentence)) {
+          takeaways.push(firstSentence);
+        }
+      }
+    }
+  }
+
+  return takeaways.slice(0, 3);
+}
 
 function formatSeriesValue(value: number): string {
   const hasDecimals = Math.abs(value) < 5000 && !Number.isInteger(value);
@@ -259,6 +293,16 @@ export function FTArticleReader({
   onSelectArticle,
 }: FTArticleReaderProps) {
   const [progress, setProgress] = useState(0);
+  const [fontSize, setFontSize] = useState<ReaderFontSize>(() => {
+    try {
+      const saved = Number(window.localStorage.getItem(READER_FONT_SIZE_KEY));
+      return (FONT_SIZE_STEPS.includes(saved as ReaderFontSize) ? saved : 16) as ReaderFontSize;
+    } catch {
+      return 16;
+    }
+  });
+  const [copiedShare, setCopiedShare] = useState(false);
+  const copyTimerRef = useRef<number | null>(null);
   const [scrollCtaDismissed, setScrollCtaDismissed] = useState<boolean>(() => {
     try {
       return window.sessionStorage.getItem(SCROLL_CTA_DISMISSED_KEY) === '1';
@@ -266,6 +310,58 @@ export function FTArticleReader({
       return false;
     }
   });
+
+  useEffect(() => {
+    return () => {
+      if (copyTimerRef.current) window.clearTimeout(copyTimerRef.current);
+    };
+  }, []);
+
+  const updateFontSize = (nextSize: ReaderFontSize) => {
+    setFontSize(nextSize);
+    try {
+      window.localStorage.setItem(READER_FONT_SIZE_KEY, String(nextSize));
+    } catch {
+      // ignore storage restriction
+    }
+  };
+
+  const shareUrl = (() => {
+    const base =
+      typeof window !== 'undefined'
+        ? `${window.location.origin}${window.location.pathname}?article=${encodeURIComponent(article.slug)}`
+        : `${siteConfig.substackUrl}?article=${encodeURIComponent(article.slug)}`;
+    return buildTrackedUrl(base, {
+      medium: 'article_share',
+      campaign: 'reader_referral',
+      content: 'copy_link',
+    });
+  })();
+
+  const handleCopyShareUrl = async () => {
+    try {
+      if (navigator.clipboard?.writeText) {
+        await navigator.clipboard.writeText(shareUrl);
+      } else {
+        const area = document.createElement('textarea');
+        area.value = shareUrl;
+        area.setAttribute('readonly', '');
+        area.style.position = 'fixed';
+        area.style.opacity = '0';
+        document.body.appendChild(area);
+        area.select();
+        document.execCommand('copy');
+        document.body.removeChild(area);
+      }
+    } catch {
+      // fallback: still show confirmation state if clipboard is blocked by permissions
+    }
+    setCopiedShare(true);
+    if (copyTimerRef.current) window.clearTimeout(copyTimerRef.current);
+    copyTimerRef.current = window.setTimeout(() => {
+      setCopiedShare(false);
+    }, 2000);
+  };
 
   const handleDismissScrollCta = () => {
     setScrollCtaDismissed(true);
@@ -308,20 +404,25 @@ export function FTArticleReader({
 
   const progressPercent = Math.round(progress * 100);
   const showScrollCta = progress >= 0.65 && !scrollCtaDismissed;
+  const takeaways = extractKeyTakeaways(article);
+  const firstParagraphIdx = article.contentSections.findIndex(
+    (section) => section.type === 'paragraph'
+  );
+  const fontSizeIdx = FONT_SIZE_STEPS.indexOf(fontSize);
 
   return (
     <div className="bg-[#FFF1E5] pb-24 lg:pb-16">
-      {/* Reading Progress Bar (#0A5E66 FT Oxford Teal) pinned at the top edge */}
+      {/* Reading Progress Bar (2px #990F3D) pinned at top viewport edge */}
       <div
         role="progressbar"
         aria-label="Tiến độ đọc bài viết"
         aria-valuemin={0}
         aria-valuemax={100}
         aria-valuenow={progressPercent}
-        className="fixed top-0 left-0 right-0 z-50 h-[3px] bg-[#E6D9CE] pointer-events-none"
+        className="fixed top-0 left-0 right-0 z-50 h-[2px] bg-[#E6D9CE]/80 pointer-events-none"
       >
         <div
-          className="h-full bg-[#0A5E66] origin-left will-change-transform"
+          className="h-full bg-[#990F3D] origin-left will-change-transform"
           style={{ transform: `scaleX(${progress})` }}
         />
       </div>
@@ -359,11 +460,96 @@ export function FTArticleReader({
                 {article.summary}
               </p>
 
-              <div className="mt-5 pb-5 border-b border-[#CCC1B7] flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs text-[#66605C]">
-                <time className="font-mono tabular-nums">{article.date}</time>
-                <span aria-hidden="true">·</span>
-                <span>{article.category}</span>
+              <div className="mt-5 pb-4 border-b border-[#CCC1B7] flex flex-wrap items-center justify-between gap-3 text-xs text-[#66605C]">
+                <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1">
+                  <time className="font-mono tabular-nums">{article.date}</time>
+                  <span aria-hidden="true">·</span>
+                  <span>{article.category}</span>
+                </div>
+
+                {/* Minimal Reading Toolbar: A- / A+ & Share */}
+                <div className="flex items-center gap-1.5">
+                  <div
+                    role="group"
+                    aria-label="Điều chỉnh cỡ chữ"
+                    className="inline-flex items-center border border-[#CCC1B7] bg-[#FFF1E5]"
+                  >
+                    <button
+                      type="button"
+                      disabled={fontSizeIdx <= 0}
+                      onClick={() => {
+                        if (fontSizeIdx > 0) updateFontSize(FONT_SIZE_STEPS[fontSizeIdx - 1]);
+                      }}
+                      aria-label="Giảm cỡ chữ"
+                      className="min-h-[44px] min-w-[44px] lg:min-h-[30px] lg:min-w-[32px] px-2 inline-flex items-center justify-center font-serif text-xs font-bold text-[#33302E] hover:bg-[#F2DFCE] disabled:opacity-40 disabled:cursor-not-allowed transition-colors cursor-pointer"
+                    >
+                      A-
+                    </button>
+                    <span className="px-1.5 font-mono text-[11px] text-[#66605C] border-x border-[#E6D9CE] tabular-nums">
+                      {fontSize}px
+                    </span>
+                    <button
+                      type="button"
+                      disabled={fontSizeIdx >= FONT_SIZE_STEPS.length - 1}
+                      onClick={() => {
+                        if (fontSizeIdx < FONT_SIZE_STEPS.length - 1) {
+                          updateFontSize(FONT_SIZE_STEPS[fontSizeIdx + 1]);
+                        }
+                      }}
+                      aria-label="Tăng cỡ chữ"
+                      className="min-h-[44px] min-w-[44px] lg:min-h-[30px] lg:min-w-[32px] px-2 inline-flex items-center justify-center font-serif text-xs font-bold text-[#33302E] hover:bg-[#F2DFCE] disabled:opacity-40 disabled:cursor-not-allowed transition-colors cursor-pointer"
+                    >
+                      A+
+                    </button>
+                  </div>
+
+                  <button
+                    type="button"
+                    onClick={handleCopyShareUrl}
+                    data-share-url={shareUrl}
+                    className={`min-h-[44px] min-w-[44px] lg:min-h-[30px] lg:min-w-0 px-3 inline-flex items-center justify-center gap-1.5 border text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap ${
+                      copiedShare
+                        ? 'bg-[#0A5E66] text-[#FFFFFF] border-[#0A5E66]'
+                        : 'bg-[#FFF1E5] text-[#33302E] border-[#CCC1B7] hover:border-[#0A5E66] hover:text-[#0A5E66]'
+                    }`}
+                  >
+                    {copiedShare ? (
+                      <>
+                        <Check className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                        <span>Đã sao chép ✓</span>
+                      </>
+                    ) : (
+                      <>
+                        <Share2 className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                        <span>Chia sẻ</span>
+                      </>
+                    )}
+                  </button>
+                </div>
               </div>
+
+              {/* 30-Second Key Takeaways Box */}
+              {takeaways.length > 0 && (
+                <aside
+                  aria-label="Điểm nhấn chính (30 giây)"
+                  className="my-6 bg-[#F7E8D8] border-l-[3px] border-[#0A5E66] px-4 py-3.5 sm:px-5 sm:py-4"
+                >
+                  <p className="text-xs font-bold tracking-wider uppercase text-[#0A5E66]">
+                    Điểm nhấn chính (30 giây)
+                  </p>
+                  <ul className="mt-2 space-y-1.5 text-sm leading-relaxed text-[#33302E]">
+                    {takeaways.map((point, idx) => (
+                      <li key={idx} className="flex items-start gap-2">
+                        <span
+                          aria-hidden="true"
+                          className="mt-2 w-1.5 h-1.5 rounded-full bg-[#990F3D] shrink-0"
+                        />
+                        <span>{point}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </aside>
+              )}
 
               {/* Lead Image if available */}
               {article.imagePlaceholder.src && (
@@ -403,10 +589,16 @@ export function FTArticleReader({
                     );
                   }
 
+                  const isOpeningParagraph = idx === firstParagraphIdx;
                   return (
                     <p
                       key={`p-${idx}`}
-                      className="mb-4 text-[16px] leading-[1.78] text-[#33302E]"
+                      style={{ fontSize: `${fontSize}px` }}
+                      className={`mb-4 leading-[1.78] text-[#33302E] ${
+                        isOpeningParagraph
+                          ? 'lg:first-letter:float-left lg:first-letter:font-serif lg:first-letter:font-bold lg:first-letter:text-[46px] lg:first-letter:leading-[0.82] lg:first-letter:mr-2.5 lg:first-letter:mt-1 lg:first-letter:text-[#990F3D]'
+                          : ''
+                      }`}
                     >
                       {section.text}
                     </p>
