@@ -37,8 +37,7 @@ function mapStaticIndustryArticles(
       const cleanSummary =
         rawExcerpt.length > 220
           ? `${rawExcerpt.slice(0, 217).trim()}...`
-          : rawExcerpt ||
-            `Bản tin chính thức từ ${item.sourceDomain || item.sourceName} thuộc ngành ${industry.name}.`;
+          : rawExcerpt;
 
       const normalizedDomain =
         normalizeDomain(item.sourceDomain || item.url) ||
@@ -75,12 +74,14 @@ function mapStaticIndustryArticles(
           label: industry.name,
         },
         relatedIds: [],
-        contentSections: [
-          {
-            type: 'paragraph' as const,
-            text: cleanSummary,
-          },
-        ],
+        contentSections: cleanSummary
+          ? [
+              {
+                type: 'paragraph' as const,
+                text: cleanSummary,
+              },
+            ]
+          : [],
       };
     })
     .filter((article) => {

@@ -40,15 +40,28 @@ export function FTHeader({
   const desktopIndustryRef = useRef<HTMLDivElement>(null);
   const stickyIndustryRef = useRef<HTMLDivElement>(null);
   const mobileNavRef = useRef<HTMLDivElement>(null);
+  const desktopCloseTimerRef = useRef<number | null>(null);
+  const stickyCloseTimerRef = useRef<number | null>(null);
+  const desktopPinnedRef = useRef<boolean>(false);
+  const stickyPinnedRef = useRef<boolean>(false);
+
+  useEffect(() => {
+    return () => {
+      if (desktopCloseTimerRef.current) window.clearTimeout(desktopCloseTimerRef.current);
+      if (stickyCloseTimerRef.current) window.clearTimeout(stickyCloseTimerRef.current);
+    };
+  }, []);
 
   useEffect(() => {
     const handleScroll = () => {
       const compact = window.scrollY > 150;
       setIsCompactSticky(compact);
       if (compact) {
+        desktopPinnedRef.current = false;
         setDesktopIndustryOpen(false);
         setMobileNavIndustryOpen(false);
       } else {
+        stickyPinnedRef.current = false;
         setStickyIndustryOpen(false);
       }
     };
@@ -75,6 +88,7 @@ export function FTHeader({
         desktopIndustryRef.current &&
         !desktopIndustryRef.current.contains(target)
       ) {
+        desktopPinnedRef.current = false;
         setDesktopIndustryOpen(false);
       }
       if (
@@ -82,6 +96,7 @@ export function FTHeader({
         stickyIndustryRef.current &&
         !stickyIndustryRef.current.contains(target)
       ) {
+        stickyPinnedRef.current = false;
         setStickyIndustryOpen(false);
       }
       if (
@@ -95,6 +110,8 @@ export function FTHeader({
 
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === 'Escape') {
+        desktopPinnedRef.current = false;
+        stickyPinnedRef.current = false;
         setDesktopIndustryOpen(false);
         setStickyIndustryOpen(false);
         setMobileNavIndustryOpen(false);
@@ -126,6 +143,8 @@ export function FTHeader({
   }, [drawerOpen]);
 
   const closeAllIndustryMenus = () => {
+    desktopPinnedRef.current = false;
+    stickyPinnedRef.current = false;
     setDesktopIndustryOpen(false);
     setStickyIndustryOpen(false);
     setMobileNavIndustryOpen(false);
@@ -149,8 +168,70 @@ export function FTHeader({
     onSelectSection(section);
   };
 
+  const industryById = new Map(siteConfig.industryFeeds.map((ind) => [ind.id, ind]));
+
+  const handleDesktopIndustryEnter = () => {
+    if (desktopCloseTimerRef.current) {
+      window.clearTimeout(desktopCloseTimerRef.current);
+      desktopCloseTimerRef.current = null;
+    }
+    setDesktopIndustryOpen(true);
+  };
+
+  const handleDesktopIndustryLeave = () => {
+    if (desktopCloseTimerRef.current) window.clearTimeout(desktopCloseTimerRef.current);
+    desktopCloseTimerRef.current = window.setTimeout(() => {
+      desktopPinnedRef.current = false;
+      setDesktopIndustryOpen(false);
+    }, 150);
+  };
+
+  const handleDesktopIndustryClick = () => {
+    if (desktopCloseTimerRef.current) {
+      window.clearTimeout(desktopCloseTimerRef.current);
+      desktopCloseTimerRef.current = null;
+    }
+    if (desktopPinnedRef.current) {
+      desktopPinnedRef.current = false;
+      setDesktopIndustryOpen(false);
+    } else {
+      desktopPinnedRef.current = true;
+      setDesktopIndustryOpen(true);
+    }
+  };
+
+  const handleStickyIndustryEnter = () => {
+    if (stickyCloseTimerRef.current) {
+      window.clearTimeout(stickyCloseTimerRef.current);
+      stickyCloseTimerRef.current = null;
+    }
+    setStickyIndustryOpen(true);
+  };
+
+  const handleStickyIndustryLeave = () => {
+    if (stickyCloseTimerRef.current) window.clearTimeout(stickyCloseTimerRef.current);
+    stickyCloseTimerRef.current = window.setTimeout(() => {
+      stickyPinnedRef.current = false;
+      setStickyIndustryOpen(false);
+    }, 150);
+  };
+
+  const handleStickyIndustryClick = () => {
+    if (stickyCloseTimerRef.current) {
+      window.clearTimeout(stickyCloseTimerRef.current);
+      stickyCloseTimerRef.current = null;
+    }
+    if (stickyPinnedRef.current) {
+      stickyPinnedRef.current = false;
+      setStickyIndustryOpen(false);
+    } else {
+      stickyPinnedRef.current = true;
+      setStickyIndustryOpen(true);
+    }
+  };
+
   const renderDesktopMegaMenu = () => (
-    <div className="absolute left-1/2 -translate-x-1/2 top-full pt-0 z-50 w-[560px] max-w-[calc(100vw-2rem)]">
+    <div className="absolute left-1/2 -translate-x-1/2 top-full pt-0 z-50 w-[620px] max-w-[calc(100vw-2rem)]">
       <div
         role="menu"
         aria-label="Danh sách 18 ngành"
@@ -164,28 +245,39 @@ export function FTHeader({
             Chọn ngành để xem bản tin
           </span>
         </div>
-        <div className="grid grid-cols-3 p-2 gap-1">
-          {siteConfig.industryFeeds.map((industry) => {
-            const isSelected =
-              !isReadingArticle &&
-              activeSection === 'Ngành' &&
-              selectedIndustryId === industry.id;
-            return (
-              <button
-                key={industry.id}
-                type="button"
-                role="menuitem"
-                onClick={() => handleIndustryPick(industry.id)}
-                className={`w-full text-left px-3 py-2 text-[13px] transition-colors cursor-pointer border-l-2 truncate ${
-                  isSelected
-                    ? 'bg-[#F2DFCE] text-[#0A5E66] border-[#0A5E66] font-bold'
-                    : 'bg-transparent text-[#33302E] border-transparent hover:bg-[#F2DFCE]/80 hover:text-[#0A5E66] font-medium'
-                }`}
-              >
-                {industry.name}
-              </button>
-            );
-          })}
+        <div className="grid grid-cols-2 gap-x-5 gap-y-4 p-4">
+          {siteConfig.industryGroups.map((group) => (
+            <div key={group.id} className="min-w-0">
+              <p className="text-[11px] font-bold tracking-wider uppercase text-[#990F3D] pb-1.5 mb-1.5 border-b border-[#E6D9CE]">
+                {group.label}
+              </p>
+              <div className="grid grid-cols-2 gap-x-2 gap-y-0.5">
+                {group.industryIds.map((indId) => {
+                  const industry = industryById.get(indId);
+                  if (!industry) return null;
+                  const isSelected =
+                    !isReadingArticle &&
+                    activeSection === 'Ngành' &&
+                    selectedIndustryId === industry.id;
+                  return (
+                    <button
+                      key={industry.id}
+                      type="button"
+                      role="menuitem"
+                      onClick={() => handleIndustryPick(industry.id)}
+                      className={`w-full text-left px-2 py-1.5 text-[13px] transition-colors cursor-pointer border-l-2 truncate ${
+                        isSelected
+                          ? 'bg-[#F2DFCE] text-[#0A5E66] border-[#0A5E66] font-bold'
+                          : 'bg-transparent text-[#33302E] border-transparent hover:bg-[#F2DFCE]/80 hover:text-[#0A5E66] font-medium'
+                      }`}
+                    >
+                      {industry.name}
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+          ))}
         </div>
       </div>
     </div>
@@ -193,25 +285,26 @@ export function FTHeader({
 
   return (
     <>
-      {/* 1. MARKET TICKER STRIP (#262A33): 4 indices on Desktop, 2 indices on Mobile */}
+      {/* 1. MARKET TICKER STRIP (#262A33): 4 indices in 2x2 grid on Mobile, single row on Desktop */}
       <div
         aria-label="Chỉ số thị trường"
         className="bg-[#262A33] text-[#FFFFFF] border-b border-[#51555C]"
       >
-        <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 h-10 flex items-center justify-between gap-4 overflow-x-auto">
-          <div className="flex items-center gap-5 sm:gap-7">
-            {siteConfig.marketTicker.map((item, idx) => {
+        <div className="max-w-[1280px] mx-auto px-3 sm:px-6 lg:px-8 py-2 lg:py-0 lg:h-10 flex items-center">
+          <div className="w-full grid grid-cols-2 gap-x-2.5 gap-y-1.5 lg:flex lg:items-center lg:gap-7">
+            {siteConfig.marketTicker.map((item) => {
               const isUp = item.status === 'up';
-              const mobileVisibility = idx >= 2 ? 'hidden lg:inline-flex' : 'inline-flex';
               return (
                 <div
                   key={item.id}
-                  className={`${mobileVisibility} items-center gap-2 text-xs whitespace-nowrap shrink-0`}
+                  className="inline-flex items-center justify-between lg:justify-start gap-1 lg:gap-2 text-[10.5px] lg:text-xs whitespace-nowrap min-w-0"
                 >
-                  <span className="font-semibold text-[#FFFFFF]">{item.name}</span>
-                  <span className="font-mono tabular-nums text-[#A8AAAD]">{item.value}</span>
+                  <div className="inline-flex items-center gap-1 lg:gap-1.5 min-w-0">
+                    <span className="font-semibold text-[#FFFFFF]">{item.name}</span>
+                    <span className="font-mono tabular-nums text-[#A8AAAD]">{item.value}</span>
+                  </div>
                   <span
-                    className={`font-mono text-[11px] font-semibold tabular-nums px-1.5 py-0.5 border ${
+                    className={`font-mono text-[10px] lg:text-[11px] font-semibold tabular-nums px-1 lg:px-1.5 py-0.5 border shrink-0 ${
                       isUp
                         ? 'text-[#96CC28] border-[#96CC28]'
                         : 'text-[#FF767C] border-[#FF767C]'
@@ -241,7 +334,7 @@ export function FTHeader({
                 }}
                 aria-expanded={drawerOpen}
                 aria-label="Mở menu chuyên mục"
-                className="inline-flex items-center justify-center w-10 h-10 text-[#33302E] hover:text-[#0A5E66] transition-colors cursor-pointer"
+                className="inline-flex items-center justify-center w-11 h-11 lg:w-10 lg:h-10 text-[#33302E] hover:text-[#0A5E66] transition-colors cursor-pointer"
               >
                 <Menu className="w-5 h-5" aria-hidden="true" />
               </button>
@@ -251,7 +344,7 @@ export function FTHeader({
                 onClick={() => onToggleSearch(!searchOpen)}
                 aria-expanded={searchOpen}
                 aria-label={searchOpen ? 'Đóng tìm kiếm' : 'Mở tìm kiếm bài viết'}
-                className={`inline-flex items-center justify-center w-10 h-10 transition-colors cursor-pointer ${
+                className={`inline-flex items-center justify-center w-11 h-11 lg:w-10 lg:h-10 transition-colors cursor-pointer ${
                   searchOpen || searchQuery
                     ? 'text-[#0A5E66]'
                     : 'text-[#33302E] hover:text-[#0A5E66]'
@@ -282,7 +375,7 @@ export function FTHeader({
             {/* Right CTAs */}
             <div className="flex items-center justify-end gap-3 sm:gap-4">
               <a
-                href={siteConfig.navLinks.zalo.url}
+                href={siteConfig.ctaLinks.header.zalo}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="hidden sm:inline-flex items-center text-xs lg:text-sm font-semibold text-[#33302E] hover:text-[#0A5E66] transition-colors whitespace-nowrap shrink-0"
@@ -290,10 +383,10 @@ export function FTHeader({
                 {siteConfig.navLinks.zalo.label}
               </a>
               <a
-                href={siteConfig.navLinks.newsletter.url}
+                href={siteConfig.ctaLinks.header.newsletter}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center justify-center px-3 sm:px-4 py-2 text-xs lg:text-sm font-semibold bg-[#262A33] hover:bg-[#515257] text-[#FFFFFF] transition-colors whitespace-nowrap shrink-0"
+                className="inline-flex items-center justify-center min-h-[44px] min-w-[44px] lg:min-h-0 lg:min-w-0 px-3 sm:px-4 py-2 text-xs lg:text-sm font-semibold bg-[#262A33] hover:bg-[#515257] text-[#FFFFFF] transition-colors whitespace-nowrap shrink-0"
               >
                 {siteConfig.navLinks.newsletter.label}
               </a>
@@ -331,15 +424,15 @@ export function FTHeader({
                     key={item.id}
                     ref={desktopIndustryRef}
                     className="relative"
-                    onMouseEnter={() => setDesktopIndustryOpen(true)}
-                    onMouseLeave={() => setDesktopIndustryOpen(false)}
+                    onMouseEnter={handleDesktopIndustryEnter}
+                    onMouseLeave={handleDesktopIndustryLeave}
                   >
                     <button
                       type="button"
                       aria-haspopup="menu"
                       aria-expanded={desktopIndustryOpen}
                       aria-current={isActive ? 'page' : undefined}
-                      onClick={() => setDesktopIndustryOpen((prev) => !prev)}
+                      onClick={handleDesktopIndustryClick}
                       className={`py-3 inline-flex items-center gap-1 text-[13px] font-semibold tracking-wide transition-colors border-b-2 -mb-[1px] cursor-pointer whitespace-nowrap shrink-0 ${
                         isActive || desktopIndustryOpen
                           ? 'text-[#0A5E66] border-[#0A5E66]'
@@ -398,7 +491,7 @@ export function FTHeader({
                     href={item.externalUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="py-2.5 px-1 inline-flex items-center gap-0.5 text-xs font-semibold text-[#33302E] hover:text-[#0A5E66] border-b-2 border-transparent -mb-[1px] whitespace-nowrap shrink-0"
+                    className="min-h-[44px] min-w-[44px] py-2.5 px-1.5 inline-flex items-center justify-center gap-0.5 text-xs font-semibold text-[#33302E] hover:text-[#0A5E66] border-b-2 border-transparent -mb-[1px] whitespace-nowrap shrink-0"
                   >
                     <span>{item.label}</span>
                     <ArrowUpRight className="w-3 h-3 shrink-0" aria-hidden="true" />
@@ -416,7 +509,7 @@ export function FTHeader({
                     aria-expanded={mobileNavIndustryOpen}
                     aria-current={isActive ? 'page' : undefined}
                     onClick={() => setMobileNavIndustryOpen((prev) => !prev)}
-                    className={`py-2.5 px-1 inline-flex items-center gap-1 text-xs font-semibold border-b-2 -mb-[1px] cursor-pointer whitespace-nowrap shrink-0 transition-colors ${
+                    className={`min-h-[44px] min-w-[44px] py-2.5 px-1.5 inline-flex items-center justify-center gap-1 text-xs font-semibold border-b-2 -mb-[1px] cursor-pointer whitespace-nowrap shrink-0 transition-colors ${
                       isActive || mobileNavIndustryOpen
                         ? 'text-[#0A5E66] border-[#0A5E66]'
                         : 'text-[#33302E] border-transparent hover:text-[#0A5E66]'
@@ -441,7 +534,7 @@ export function FTHeader({
                   type="button"
                   aria-current={isActive ? 'page' : undefined}
                   onClick={() => item.section && handleSectionSelect(item.section)}
-                  className={`py-2.5 px-1 text-xs font-semibold border-b-2 -mb-[1px] cursor-pointer whitespace-nowrap shrink-0 transition-colors ${
+                  className={`min-h-[44px] min-w-[44px] py-2.5 px-1.5 inline-flex items-center justify-center text-xs font-semibold border-b-2 -mb-[1px] cursor-pointer whitespace-nowrap shrink-0 transition-colors ${
                     isActive
                       ? 'text-[#0A5E66] border-[#0A5E66]'
                       : 'text-[#33302E] border-transparent hover:text-[#0A5E66]'
@@ -460,7 +553,7 @@ export function FTHeader({
               aria-label="Chọn 18 ngành trên di động"
               className="border-t border-[#CCC1B7] bg-[#FFF1E5]"
             >
-              <div className="px-4 py-2 bg-[#F2DFCE]/65 border-b border-[#E6D9CE] flex items-center justify-between gap-2">
+              <div className="px-4 py-1.5 bg-[#F2DFCE]/65 border-b border-[#E6D9CE] flex items-center justify-between gap-2">
                 <span className="text-[11px] font-bold tracking-wider uppercase text-[#990F3D]">
                   Chọn ngành (18)
                 </span>
@@ -468,12 +561,12 @@ export function FTHeader({
                   type="button"
                   onClick={() => setMobileNavIndustryOpen(false)}
                   aria-label="Đóng danh sách ngành"
-                  className="inline-flex items-center justify-center w-7 h-7 text-[#33302E] hover:text-[#0A5E66] cursor-pointer shrink-0"
+                  className="inline-flex items-center justify-center w-11 h-11 text-[#33302E] hover:text-[#0A5E66] cursor-pointer shrink-0"
                 >
                   <X className="w-4 h-4" aria-hidden="true" />
                 </button>
               </div>
-              <div className="grid grid-cols-2 gap-1.5 p-3">
+              <div className="grid grid-cols-2 gap-2 p-3">
                 {siteConfig.industryFeeds.map((industry) => {
                   const isSelected =
                     !isReadingArticle &&
@@ -484,7 +577,7 @@ export function FTHeader({
                       key={industry.id}
                       type="button"
                       onClick={() => handleIndustryPick(industry.id)}
-                      className={`w-full text-left px-3 py-2 text-xs transition-colors cursor-pointer border truncate ${
+                      className={`w-full min-h-[44px] min-w-[44px] flex items-center text-left px-3 py-2 text-xs transition-colors cursor-pointer border truncate ${
                         isSelected
                           ? 'bg-[#F2DFCE] text-[#0A5E66] border-[#0A5E66] font-bold'
                           : 'bg-[#FFF1E5] text-[#33302E] border-[#E6D9CE] hover:bg-[#F2DFCE]/70 hover:text-[#0A5E66] font-medium'
@@ -614,15 +707,15 @@ export function FTHeader({
                       key={item.id}
                       ref={stickyIndustryRef}
                       className="relative"
-                      onMouseEnter={() => setStickyIndustryOpen(true)}
-                      onMouseLeave={() => setStickyIndustryOpen(false)}
+                      onMouseEnter={handleStickyIndustryEnter}
+                      onMouseLeave={handleStickyIndustryLeave}
                     >
                       <button
                         type="button"
                         aria-haspopup="menu"
                         aria-expanded={stickyIndustryOpen}
                         aria-current={isActive ? 'page' : undefined}
-                        onClick={() => setStickyIndustryOpen((prev) => !prev)}
+                        onClick={handleStickyIndustryClick}
                         className={`h-12 inline-flex items-center gap-1 text-xs font-semibold border-b-2 transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
                           isActive || stickyIndustryOpen
                             ? 'text-[#0A5E66] border-[#0A5E66]'
@@ -666,7 +759,7 @@ export function FTHeader({
             {/* Right: Compact Subscribe CTA */}
             <div className="flex items-center gap-3 shrink-0">
               <a
-                href={siteConfig.navLinks.zalo.url}
+                href={siteConfig.ctaLinks.header.zalo}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="hidden sm:inline-flex items-center text-xs font-semibold text-[#33302E] hover:text-[#0A5E66] whitespace-nowrap"
@@ -674,10 +767,10 @@ export function FTHeader({
                 {siteConfig.navLinks.zalo.label}
               </a>
               <a
-                href={siteConfig.navLinks.newsletter.url}
+                href={siteConfig.ctaLinks.header.newsletter}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center justify-center px-3 py-1.5 text-xs font-semibold bg-[#262A33] hover:bg-[#515257] text-[#FFFFFF] transition-colors whitespace-nowrap"
+                className="inline-flex items-center justify-center min-h-[44px] min-w-[44px] lg:min-h-0 lg:min-w-0 px-3 py-1.5 text-xs font-semibold bg-[#262A33] hover:bg-[#515257] text-[#FFFFFF] transition-colors whitespace-nowrap"
               >
                 {siteConfig.navLinks.newsletter.label}
               </a>
@@ -801,7 +894,11 @@ export function FTHeader({
                   return (
                     <a
                       key={item.id}
-                      href={item.externalUrl}
+                      href={
+                        item.id === 'chuyen-sau'
+                          ? siteConfig.ctaLinks.drawer.chuyenSau
+                          : item.externalUrl
+                      }
                       target="_blank"
                       rel="noopener noreferrer"
                       onClick={() => setDrawerOpen(false)}
@@ -846,7 +943,7 @@ export function FTHeader({
                       </button>
 
                       {drawerIndustryOpen && (
-                        <div className="grid grid-cols-2 gap-1.5 pb-3 pt-1">
+                        <div className="grid grid-cols-2 gap-2 pb-3 pt-1">
                           {siteConfig.industryFeeds.map((industry) => {
                             const isSelected =
                               !isReadingArticle &&
@@ -857,7 +954,7 @@ export function FTHeader({
                                 key={industry.id}
                                 type="button"
                                 onClick={() => handleIndustryPick(industry.id)}
-                                className={`w-full text-left px-2.5 py-2 text-xs transition-colors cursor-pointer border truncate ${
+                                className={`w-full min-h-[44px] min-w-[44px] flex items-center text-left px-2.5 py-2 text-xs transition-colors cursor-pointer border truncate ${
                                   isSelected
                                     ? 'bg-[#F2DFCE] text-[#0A5E66] border-[#0A5E66] font-bold'
                                     : 'bg-[#FFF1E5] text-[#33302E] border-[#E6D9CE] hover:bg-[#F2DFCE]/70 hover:text-[#0A5E66] font-medium'
@@ -901,7 +998,7 @@ export function FTHeader({
                 {siteConfig.brand.tagline}
               </p>
               <a
-                href={siteConfig.navLinks.newsletter.url}
+                href={siteConfig.ctaLinks.drawer.newsletter}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="w-full min-h-[42px] inline-flex items-center justify-center gap-1.5 px-4 py-2 text-xs font-semibold bg-[#262A33] hover:bg-[#515257] text-[#FFFFFF] transition-colors"
@@ -911,7 +1008,7 @@ export function FTHeader({
               </a>
               <div className="flex items-center justify-between pt-1 text-xs font-semibold">
                 <a
-                  href={siteConfig.navLinks.zalo.url}
+                  href={siteConfig.ctaLinks.drawer.zalo}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="text-[#33302E] hover:text-[#0A5E66] inline-flex items-center gap-1"

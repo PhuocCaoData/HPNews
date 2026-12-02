@@ -9,7 +9,14 @@ const PER_INDUSTRY_LIMIT = 80;
 
 const JUNK_TITLE_REGEX = /^(tin tức|trang chủ|thông báo|giới thiệu|sự kiện|chuyên mục)$/i;
 const ADMIN_BLACKLIST_REGEX =
-  /(đảng ủy|xây dựng đảng|công tác đảng|chi bộ|đoàn thanh niên|công đoàn|hội phụ nữ|học tập và làm theo|đại hội đảng|thi đua yêu nước)/i;
+  /(đảng ủy|xây dựng đảng|công tác đảng|chi bộ|đoàn thanh niên|công đoàn|hội phụ nữ|học tập và làm theo|đại hội đảng|thi đua yêu nước|đoàn thể|mặt trận tổ quốc)/i;
+const GENERAL_NOISE_REGEX =
+  /(tai nạn|tử vong|va chạm giao thông|cháy nổ|hình sự|khởi tố|bắt tạm giam|truy nã|công an điều tra|bóng đá|thể thao|sea games|world cup|văn nghệ|ca sĩ|hoa hậu|lễ hội|hội khỏe)/i;
+
+const INDUSTRY_BLACKLIST_REGEX = {
+  thep: /(bộ đội|đặc công|quân khu|chiến sĩ|diễn tập|quốc phòng|triển lãm quốc phòng|bản lĩnh thép|tinh thần thép|ý chí thép)/i,
+  'ngan-hang': /(heo hơi|lợn hơi|giá heo|giá lợn|nvidia|xe điện|ra mắt xe)/i,
+};
 
 // 18 ngành chuẩn chuỗi giá trị SSI — mỗi nguồn fetch riêng để không bị 1 nguồn độc chiếm
 const INDUSTRIES = [
@@ -37,9 +44,9 @@ const INDUSTRIES = [
     fallbackId: 'ngan-hang',
     name: 'Ngân hàng',
     sources: [
-      { domain: 'sbv.gov.vn', name: 'Ngân hàng Nhà nước', q: 'site:sbv.gov.vn', lang: 'vi' },
-      { domain: 'thoibaonganhang.vn', name: 'Thời báo Ngân hàng', q: 'site:thoibaonganhang.vn ("tín dụng" OR "lãi suất" OR "tỷ giá" OR "nợ xấu")', lang: 'vi' },
-      { domain: 'thoibaotaichinhvietnam.vn', name: 'Thời báo Tài chính VN', q: 'site:thoibaotaichinhvietnam.vn ("ngân hàng" OR "lãi suất" OR "tín dụng")', lang: 'vi' },
+      { domain: 'sbv.gov.vn', name: 'Ngân hàng Nhà nước', q: 'site:sbv.gov.vn -"heo hơi" -"lợn hơi" -nvidia -"xe điện"', lang: 'vi' },
+      { domain: 'thoibaonganhang.vn', name: 'Thời báo Ngân hàng', q: 'site:thoibaonganhang.vn ("tín dụng" OR "lãi suất" OR "tỷ giá" OR "nợ xấu") -"heo hơi" -"lợn hơi" -nvidia -"xe điện" -"ra mắt xe"', lang: 'vi' },
+      { domain: 'thoibaotaichinhvietnam.vn', name: 'Thời báo Tài chính VN', q: 'site:thoibaotaichinhvietnam.vn ("ngân hàng" OR "lãi suất" OR "tín dụng") -"heo hơi" -"lợn hơi" -nvidia -"xe điện" -"ra mắt xe"', lang: 'vi' },
       { domain: 'imf.org', name: 'IMF', q: 'site:imf.org (Vietnam OR banking OR monetary)', lang: 'en' },
       { domain: 'bis.org', name: 'BIS', q: 'site:bis.org (banking OR credit OR central bank)', lang: 'en' },
     ],
@@ -68,9 +75,9 @@ const INDUSTRIES = [
     fallbackId: 'thep',
     name: 'Thép',
     sources: [
-      { domain: 'vsa.com.vn', name: 'Hiệp hội Thép VN', q: 'site:vsa.com.vn', lang: 'vi' },
-      { domain: 'congthuong.vn', name: 'Báo Công Thương', q: 'site:congthuong.vn ("thép" OR "HRC" OR "chống bán phá giá thép")', lang: 'vi' },
-      { domain: 'baochinhphu.vn', name: 'Báo Chính phủ', q: 'site:baochinhphu.vn ("ngành thép" OR "xuất khẩu thép")', lang: 'vi' },
+      { domain: 'vsa.com.vn', name: 'Hiệp hội Thép VN', q: 'site:vsa.com.vn ("ngành thép" OR "giá thép" OR "thép xây dựng" OR "HRC" OR "tôn mạ" OR "Hòa Phát") -"bộ đội" -"đặc công" -"quân khu" -"chiến sĩ" -"diễn tập"', lang: 'vi' },
+      { domain: 'congthuong.vn', name: 'Báo Công Thương', q: 'site:congthuong.vn ("ngành thép" OR "giá thép" OR "thép xây dựng" OR "HRC" OR "tôn mạ" OR "Hòa Phát") -"bộ đội" -"đặc công" -"quân khu" -"chiến sĩ" -"diễn tập"', lang: 'vi' },
+      { domain: 'baochinhphu.vn', name: 'Báo Chính phủ', q: 'site:baochinhphu.vn ("ngành thép" OR "giá thép" OR "thép xây dựng" OR "HRC" OR "tôn mạ" OR "Hòa Phát") -"bộ đội" -"đặc công" -"quân khu" -"chiến sĩ" -"diễn tập"', lang: 'vi' },
       { domain: 'worldsteel.org', name: 'Worldsteel', q: 'site:worldsteel.org (steel OR crude steel)', lang: 'en' },
     ],
   },
@@ -231,17 +238,22 @@ function cleanExcerpt(raw = '', title = '') {
   ) {
     return '';
   }
-  const titlePrefix = title.slice(0, 25).toLowerCase();
-  if (titlePrefix && stripped.toLowerCase().startsWith(titlePrefix)) {
+  const norm = (s) => s.toLowerCase().replace(/[^a-z0-9\u00c0-\u1ef9]+/g, '');
+  const normTitle = norm(title);
+  const normStripped = norm(stripped);
+  if (!normStripped || (normTitle && (normStripped === normTitle || normStripped.startsWith(normTitle.slice(0, 28))))) {
     return '';
   }
   return stripped.slice(0, 180);
 }
 
-function isValidIndustryTitle(title = '') {
+function isValidIndustryTitle(title = '', industryKey = '') {
   if (!title || title.length < 18) return false;
   if (JUNK_TITLE_REGEX.test(title)) return false;
   if (ADMIN_BLACKLIST_REGEX.test(title)) return false;
+  if (GENERAL_NOISE_REGEX.test(title)) return false;
+  const industryRegex = INDUSTRY_BLACKLIST_REGEX[industryKey];
+  if (industryRegex && industryRegex.test(title)) return false;
   return true;
 }
 
@@ -250,7 +262,7 @@ function getTag(xml, tag) {
   return m ? m[1] : '';
 }
 
-function parseRssXml(xml, { filterJunk = true } = {}) {
+function parseRssXml(xml, { filterJunk = true, industryKey = '' } = {}) {
   const items = [];
   const matches = xml.match(/<item\b[\s\S]*?<\/item>/gi) || [];
   for (const block of matches) {
@@ -274,7 +286,7 @@ function parseRssXml(xml, { filterJunk = true } = {}) {
         ? rawTitle.slice(0, -(sourceName.length + 3)).trim()
         : rawTitle;
 
-    if (filterJunk && !isValidIndustryTitle(cleanTitle)) continue;
+    if (filterJunk && !isValidIndustryTitle(cleanTitle, industryKey)) continue;
 
     items.push({
       title: cleanTitle,
@@ -328,12 +340,12 @@ function buildGoogleNewsUrl(q, lang) {
   return `https://news.google.com/rss/search?q=${encodeURIComponent(fullQ)}&${params}`;
 }
 
-function dedupeAndSort(items, maxCount, { filterJunk = true } = {}) {
+function dedupeAndSort(items, maxCount, { filterJunk = true, industryKey = '' } = {}) {
   const cutoff = Date.now() - MAX_AGE_DAYS * 86400 * 1000;
   const seen = new Set();
   const result = [];
   for (const it of items) {
-    if (filterJunk && !isValidIndustryTitle(it.title)) continue;
+    if (filterJunk && !isValidIndustryTitle(it.title, industryKey)) continue;
     const ts = Date.parse(it.pubDate || '');
     if (!Number.isNaN(ts) && ts < cutoff) continue;
     const key = it.title.toLowerCase().replace(/[^a-z0-9\u00c0-\u1ef9]+/g, '').slice(0, 60);
@@ -381,7 +393,7 @@ async function main() {
     for (const src of ind.sources) {
       const url = buildGoogleNewsUrl(src.q, src.lang);
       const xml = await fetchXml(url);
-      const parsed = parseRssXml(xml, { filterJunk: true })
+      const parsed = parseRssXml(xml, { filterJunk: true, industryKey: key })
         .slice(0, PER_SOURCE_LIMIT)
         .map((it, i) => ({
           id: `${key}-${src.domain}-${i}-${Date.parse(it.pubDate)}`,
@@ -398,7 +410,7 @@ async function main() {
     const merged = dedupeAndSort(
       [...collected, ...(industriesOut[key] || [])],
       PER_INDUSTRY_LIMIT,
-      { filterJunk: true }
+      { filterJunk: true, industryKey: key }
     );
     industriesOut[key] = merged;
     console.log(`[${key}] ${ind.name}: ${merged.length} bài`);

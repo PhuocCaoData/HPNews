@@ -35,7 +35,11 @@ export function FTFooter({ onSelectSection, onGoHome }: FTFooterProps) {
                 <li key={item.id}>
                   {item.externalUrl ? (
                     <a
-                      href={item.externalUrl}
+                      href={
+                        item.id === 'chuyen-sau'
+                          ? siteConfig.ctaLinks.footer.chuyenSau
+                          : item.externalUrl
+                      }
                       target="_blank"
                       rel="noopener noreferrer"
                       className="inline-flex items-center gap-1 text-[#A8AAAD] hover:text-[#FFFFFF] transition-colors"
@@ -65,7 +69,7 @@ export function FTFooter({ onSelectSection, onGoHome }: FTFooterProps) {
             <ul className="mt-3 space-y-2.5 text-sm">
               <li>
                 <a
-                  href={siteConfig.navLinks.newsletter.url}
+                  href={siteConfig.ctaLinks.footer.newsletter}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-1 text-[#A8AAAD] hover:text-[#FFFFFF] transition-colors"
@@ -76,7 +80,7 @@ export function FTFooter({ onSelectSection, onGoHome }: FTFooterProps) {
               </li>
               <li>
                 <a
-                  href={siteConfig.navLinks.zalo.url}
+                  href={siteConfig.ctaLinks.footer.zalo}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-1 text-[#A8AAAD] hover:text-[#FFFFFF] transition-colors"
@@ -87,7 +91,7 @@ export function FTFooter({ onSelectSection, onGoHome }: FTFooterProps) {
               </li>
               <li>
                 <a
-                  href={siteConfig.navLinks.openAccount.url}
+                  href={siteConfig.ctaLinks.footer.openAccount}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-1 text-[#A8AAAD] hover:text-[#FFFFFF] transition-colors"

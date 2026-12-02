@@ -58,6 +58,12 @@ export interface ArticleImageMeta {
   label: string;
 }
 
+export interface IndustryGroup {
+  id: string;
+  label: string;
+  industryIds: string[];
+}
+
 export interface IndustryFeed {
   id: string;
   name: string;
@@ -85,6 +91,9 @@ export interface FTArticle {
   chartSymbol?: string;
   price?: string;
   changePercent?: number;
+  series?: number[];
+  timeframe?: string;
+  updatedLabel?: string;
   chartUrl?: string;
   mostReadRank?: number;
   externalUrl?: string;
@@ -97,18 +106,30 @@ export interface FTArticle {
 export const substackUrl = 'https://hpnews.substack.com';
 export const substackRssUrl = 'https://hpnews.substack.com/feed';
 export const defaultUtm = 'utm_source=hpnews_web&utm_medium=feed&utm_campaign=daily';
-export const deepDiveUtm =
-  'utm_source=hpnews_web&utm_medium=top_nav&utm_campaign=deep_dive&utm_content=chuyen_sau';
+
+export interface UtmTrackingOptions {
+  medium: string;
+  campaign: string;
+  content: string;
+  source?: string;
+}
+
+export function buildTrackedUrl(
+  baseUrl: string,
+  { medium, campaign, content, source = 'hpnews_web' }: UtmTrackingOptions
+): string {
+  const url = new URL(baseUrl);
+  url.searchParams.set('utm_source', source);
+  url.searchParams.set('utm_medium', medium);
+  url.searchParams.set('utm_campaign', campaign);
+  url.searchParams.set('utm_content', content);
+  return url.toString();
+}
 
 function appendDefaultUtm(baseUrl: string, extraParams = ''): string {
   const separator = baseUrl.includes('?') ? '&' : '?';
   const suffix = extraParams ? `${defaultUtm}&${extraParams}` : defaultUtm;
   return `${baseUrl}${separator}${suffix}`;
-}
-
-function appendCustomUtm(baseUrl: string, utmParams: string): string {
-  const cleanBase = baseUrl.split('?')[0];
-  return `${cleanBase}?${utmParams}`;
 }
 
 export function buildGoogleNewsRssUrl(
@@ -414,10 +435,18 @@ export const fallbackArticles: FTArticle[] = [
     chartSymbol: 'HOSE:VNFIN',
     price: '1.631,40',
     changePercent: -0.48,
-    chartUrl: appendDefaultUtm(
-      'https://www.tradingview.com/chart/?symbol=HOSE%3AVNFIN',
-      'utm_content=chart_vnfin'
-    ),
+    timeframe: '30 phiên',
+    updatedLabel: '29/11/2026',
+    series: [
+      1648.2, 1654.6, 1661.0, 1658.4, 1665.8,
+      1669.5, 1663.2, 1655.0, 1649.8, 1653.4,
+      1646.1, 1641.5, 1637.8, 1639.2, 1631.4,
+    ],
+    chartUrl: buildTrackedUrl('https://www.tradingview.com/chart/?symbol=HOSE%3AVNFIN', {
+      medium: 'chart_strip',
+      campaign: 'market_pulse',
+      content: 'chart_vnfin',
+    }),
     imagePlaceholder: {
       src: '/src/assets/images/ft_banking_architecture_1796026341649.jpg',
       alt: 'Trụ sở định chế ngân hàng hiện đại',
@@ -466,10 +495,18 @@ export const fallbackArticles: FTArticle[] = [
     chartSymbol: 'HOSE:GMD',
     price: '68.400',
     changePercent: 2.15,
-    chartUrl: appendDefaultUtm(
-      'https://www.tradingview.com/chart/?symbol=HOSE%3AGMD',
-      'utm_content=chart_gmd'
-    ),
+    timeframe: '30 phiên',
+    updatedLabel: '28/11/2026',
+    series: [
+      63200, 63600, 63400, 64100, 64800,
+      64500, 65200, 65900, 65700, 66400,
+      66900, 66800, 67300, 67000, 68400,
+    ],
+    chartUrl: buildTrackedUrl('https://www.tradingview.com/chart/?symbol=HOSE%3AGMD', {
+      medium: 'chart_strip',
+      campaign: 'market_pulse',
+      content: 'chart_gmd',
+    }),
     imagePlaceholder: {
       src: '/src/assets/images/ft_industrial_port_1796026343129.jpg',
       alt: 'Cảng container nước sâu và cần trục thép lúc hoàng hôn',
@@ -552,10 +589,18 @@ export const fallbackArticles: FTArticle[] = [
     chartSymbol: 'HOSE:HPG',
     price: '27.350',
     changePercent: -0.73,
-    chartUrl: appendDefaultUtm(
-      'https://www.tradingview.com/chart/?symbol=HOSE%3AHPG',
-      'utm_content=chart_hpg'
-    ),
+    timeframe: '30 phiên',
+    updatedLabel: '25/11/2026',
+    series: [
+      27900, 28350, 28500, 28100, 27750,
+      27950, 28150, 27800, 27600, 27700,
+      27450, 27650, 27500, 27550, 27350,
+    ],
+    chartUrl: buildTrackedUrl('https://www.tradingview.com/chart/?symbol=HOSE%3AHPG', {
+      medium: 'chart_strip',
+      campaign: 'market_pulse',
+      content: 'chart_hpg',
+    }),
     imagePlaceholder: {
       src: '/src/assets/images/ft_industrial_port_1796026343129.jpg',
       alt: 'Khu vực bến cảng công nghiệp vận chuyển nguyên liệu và thép',
@@ -638,10 +683,18 @@ export const fallbackArticles: FTArticle[] = [
     chartSymbol: 'HOSE:VNINDEX',
     price: '1.268,45',
     changePercent: 0.64,
-    chartUrl: appendDefaultUtm(
-      'https://www.tradingview.com/chart/?symbol=HOSE%3AVNINDEX',
-      'utm_content=chart_vnindex'
-    ),
+    timeframe: '30 phiên',
+    updatedLabel: '24/11/2026',
+    series: [
+      1258.4, 1255.2, 1251.8, 1249.5, 1253.1,
+      1256.8, 1254.4, 1257.9, 1261.2, 1259.6,
+      1262.8, 1264.5, 1263.1, 1260.4, 1268.45,
+    ],
+    chartUrl: buildTrackedUrl('https://www.tradingview.com/chart/?symbol=HOSE%3AVNINDEX', {
+      medium: 'chart_strip',
+      campaign: 'market_pulse',
+      content: 'chart_vnindex',
+    }),
     imagePlaceholder: {
       src: '/src/assets/images/ft_big_read_macro_1796026340092.jpg',
       alt: 'Toàn cảnh trung tâm tài chính TP.HCM',
@@ -946,23 +999,113 @@ export const siteConfig = {
     editionLabel: 'Ấn bản Việt Nam',
     editor: 'HP News',
     clarityProjectId: '',
-    substackUrl: appendDefaultUtm(substackUrl),
-    zaloUrl: appendDefaultUtm('https://zalo.me/0359545097'),
-    openAccountUrl: appendDefaultUtm('https://zalo.me/0359545097', 'intent=open_account'),
+    substackUrl: buildTrackedUrl(substackUrl, {
+      medium: 'feed',
+      campaign: 'daily',
+      content: 'brand_substack',
+    }),
+    zaloUrl: buildTrackedUrl('https://zalo.me/0359545097', {
+      medium: 'feed',
+      campaign: 'daily',
+      content: 'brand_room_zalo',
+    }),
+    openAccountUrl: buildTrackedUrl('https://zalo.me/0359545097?intent=open_account', {
+      medium: 'feed',
+      campaign: 'account_opening',
+      content: 'brand_mo_tai_khoan',
+    }),
+  },
+
+  ctaLinks: {
+    header: {
+      zalo: buildTrackedUrl('https://zalo.me/0359545097', {
+        medium: 'header',
+        campaign: 'daily',
+        content: 'header_room_zalo',
+      }),
+      newsletter: buildTrackedUrl(substackUrl, {
+        medium: 'header',
+        campaign: 'daily',
+        content: 'header_nhan_ban_tin',
+      }),
+      chuyenSau: buildTrackedUrl(substackUrl, {
+        medium: 'top_nav',
+        campaign: 'deep_dive',
+        content: 'nav_chuyen_sau',
+      }),
+    },
+    substackCard: {
+      signup: buildTrackedUrl(substackUrl, {
+        medium: 'substack_card',
+        campaign: 'sunday_newsletter',
+        content: 'card_substack_signup',
+      }),
+    },
+    footer: {
+      newsletter: buildTrackedUrl(substackUrl, {
+        medium: 'footer',
+        campaign: 'sunday_newsletter',
+        content: 'footer_nhan_ban_tin',
+      }),
+      zalo: buildTrackedUrl('https://zalo.me/0359545097', {
+        medium: 'footer',
+        campaign: 'daily',
+        content: 'footer_room_zalo',
+      }),
+      chuyenSau: buildTrackedUrl(substackUrl, {
+        medium: 'footer',
+        campaign: 'deep_dive',
+        content: 'footer_chuyen_sau',
+      }),
+      openAccount: buildTrackedUrl('https://zalo.me/0359545097?intent=open_account', {
+        medium: 'footer',
+        campaign: 'account_opening',
+        content: 'footer_mo_tai_khoan',
+      }),
+    },
+    drawer: {
+      zalo: buildTrackedUrl('https://zalo.me/0359545097', {
+        medium: 'mobile_drawer',
+        campaign: 'daily',
+        content: 'drawer_room_zalo',
+      }),
+      newsletter: buildTrackedUrl(substackUrl, {
+        medium: 'mobile_drawer',
+        campaign: 'sunday_newsletter',
+        content: 'drawer_nhan_ban_tin',
+      }),
+      chuyenSau: buildTrackedUrl(substackUrl, {
+        medium: 'mobile_drawer',
+        campaign: 'deep_dive',
+        content: 'drawer_chuyen_sau',
+      }),
+    },
   },
 
   navLinks: {
     zalo: {
       label: 'Room Zalo',
-      url: appendDefaultUtm('https://zalo.me/0359545097'),
+      url: buildTrackedUrl('https://zalo.me/0359545097', {
+        medium: 'article_reader',
+        campaign: 'daily',
+        content: 'reader_room_zalo',
+      }),
     } as NavActionLink,
     newsletter: {
       label: 'Nhận Bản Tin',
-      url: appendDefaultUtm(substackUrl),
+      url: buildTrackedUrl(substackUrl, {
+        medium: 'article_reader',
+        campaign: 'daily',
+        content: 'reader_nhan_ban_tin',
+      }),
     } as NavActionLink,
     openAccount: {
       label: 'Mở Tài Khoản',
-      url: appendDefaultUtm('https://zalo.me/0359545097', 'intent=open_account'),
+      url: buildTrackedUrl('https://zalo.me/0359545097?intent=open_account', {
+        medium: 'article_reader',
+        campaign: 'account_opening',
+        content: 'reader_mo_tai_khoan',
+      }),
     } as NavActionLink,
   },
 
@@ -1012,10 +1155,36 @@ export const siteConfig = {
     {
       id: 'chuyen-sau',
       label: 'Chuyên sâu',
-      externalUrl: appendCustomUtm(substackUrl, deepDiveUtm),
+      externalUrl: buildTrackedUrl(substackUrl, {
+        medium: 'top_nav',
+        campaign: 'deep_dive',
+        content: 'nav_chuyen_sau',
+      }),
     },
   ] as readonly MainNavItem[],
 
+  industryGroups: [
+    {
+      id: 'tai-chinh-bds',
+      label: 'Tài chính – BĐS',
+      industryIds: ['ngan-hang', 'chung-khoan', 'bat-dong-san'],
+    },
+    {
+      id: 'vat-lieu-cong-nghiep',
+      label: 'Vật liệu – Công nghiệp',
+      industryIds: ['thep', 'hoa-chat', 'nhua', 'phan-bon', 'det-may'],
+    },
+    {
+      id: 'nang-luong-ha-tang',
+      label: 'Năng lượng – Hạ tầng',
+      industryIds: ['dien', 'dau-khi', 'xay-dung', 'van-tai-bien', 'hang-khong'],
+    },
+    {
+      id: 'tieu-dung-nong-nghiep',
+      label: 'Tiêu dùng – Nông nghiệp',
+      industryIds: ['bia', 'ca-tra', 'chan-nuoi', 'cao-su', 'duong'],
+    },
+  ] as readonly IndustryGroup[],
   industryFeeds,
   fallbackArticles,
   editorsPicks,

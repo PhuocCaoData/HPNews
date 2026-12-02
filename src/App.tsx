@@ -55,10 +55,24 @@ export default function App() {
   }, [substackFeed.allArticles, activeSection, normalizedQuery]);
 
   const mostReadArticles: FTArticle[] = useMemo(() => {
-    return [...siteConfig.articles]
-      .filter((article) => typeof article.mostReadRank === 'number')
-      .sort((a, b) => (a.mostReadRank ?? 99) - (b.mostReadRank ?? 99));
-  }, []);
+    const heroIds = new Set<string>([
+      substackFeed.bigReadArticle.id,
+      substackFeed.leadArticle.id,
+      ...substackFeed.leftSubArticles.map((a) => a.id),
+      ...substackFeed.editorsPicks.map((a) => a.id),
+    ]);
+
+    return [...substackFeed.allArticles]
+      .filter((article) => !heroIds.has(article.id))
+      .sort((a, b) => (a.mostReadRank ?? 99) - (b.mostReadRank ?? 99))
+      .slice(0, 5);
+  }, [
+    substackFeed.allArticles,
+    substackFeed.bigReadArticle.id,
+    substackFeed.leadArticle.id,
+    substackFeed.leftSubArticles,
+    substackFeed.editorsPicks,
+  ]);
 
   const activeArticle: FTArticle | null = useMemo(
     () => substackFeed.allArticles.find((item) => item.id === activeArticleId) ?? null,
