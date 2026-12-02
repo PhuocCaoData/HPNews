@@ -1,0 +1,1 @@
+Mỗi khi hoàn tất bất kỳ yêu cầu chỉnh sửa code hoặc giao diện nào trong dự án này, Agent BẮT BUỘC tự động chạy `npm run build` để kiểm tra 0 lỗi, sau đó tự động chạy `git pull --rebase origin main && git add . && git commit -m "chore: auto update from antigravity" && git push origin main` để cập nhật thẳng lên Vercel mà không cần người dùng gõ lệnh Git.
