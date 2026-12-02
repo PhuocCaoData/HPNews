@@ -29,6 +29,7 @@ type IndustryTimeRange = '180d' | '30d' | '7d';
 const HERO_INDUSTRY_LIMIT = 4;
 const INITIAL_ARCHIVE_VISIBLE = 9;
 const INDUSTRY_LOAD_MORE_STEP = 9;
+const READ_INDUSTRY_IDS_KEY = 'hpnews_read_industry_article_ids';
 
 const TIME_RANGE_OPTIONS: {
   id: IndustryTimeRange;
@@ -44,11 +45,13 @@ const TIME_RANGE_OPTIONS: {
 function ArticleTrigger({
   article,
   onOpenArticle,
+  onBeforeOpen,
   className,
   children,
 }: {
   article: FTArticle;
   onOpenArticle: (articleId: string) => void;
+  onBeforeOpen?: (articleId: string) => void;
   className: string;
   children: ReactNode;
 }) {
@@ -61,6 +64,7 @@ function ArticleTrigger({
         href={article.externalUrl}
         target="_blank"
         rel="noopener noreferrer"
+        onClick={() => onBeforeOpen?.(article.id)}
         className={anchorClass}
       >
         {children}
@@ -70,7 +74,10 @@ function ArticleTrigger({
   return (
     <button
       type="button"
-      onClick={() => onOpenArticle(article.id)}
+      onClick={() => {
+        onBeforeOpen?.(article.id);
+        onOpenArticle(article.id);
+      }}
       className={className}
     >
       {children}
@@ -269,6 +276,35 @@ export function FTFrontPage({
     INITIAL_ARCHIVE_VISIBLE
   );
   const [selectedTopicTag, setSelectedTopicTag] = useState<string>('ALL');
+  const [readArticleIds, setReadArticleIds] = useState<Set<string>>(() => {
+    try {
+      const raw = window.localStorage.getItem(READ_INDUSTRY_IDS_KEY);
+      if (!raw) return new Set<string>();
+      const parsed = JSON.parse(raw);
+      return Array.isArray(parsed)
+        ? new Set<string>(parsed.map(String))
+        : new Set<string>();
+    } catch {
+      return new Set<string>();
+    }
+  });
+
+  const markIndustryArticleRead = (articleId: string) => {
+    setReadArticleIds((prev) => {
+      if (prev.has(articleId)) return prev;
+      const next = new Set(prev);
+      next.add(articleId);
+      try {
+        window.localStorage.setItem(
+          READ_INDUSTRY_IDS_KEY,
+          JSON.stringify(Array.from(next).slice(-300))
+        );
+      } catch {
+        // ignore storage restriction
+      }
+      return next;
+    });
+  };
 
   useEffect(() => {
     setIndustryTimeRange('180d');
@@ -767,9 +803,29 @@ export function FTFrontPage({
           >
             <div>
               {isIndustryTab && industryFeed.isLoading && (
-                <p className="mb-3 px-2.5 py-1.5 text-[11px] text-[#66605C] bg-[#F2DFCE]/75 border border-[#CCC1B7]">
-                  Đang tải kho bản tin 6 tháng từ nguồn chính thức ngành {selectedIndustry.name}...
-                </p>
+                <div
+                  aria-label="Đang tải bản tin ngành"
+                  className="space-y-4 min-h-[583px]"
+                >
+                  <div className="pb-5 border-b border-[#E6D9CE] space-y-2.5 animate-pulse">
+                    <div className="h-3 w-24 bg-[#F2E5D5]" />
+                    <div className="h-7 w-full bg-[#F2E5D5]" />
+                    <div className="h-7 w-4/5 bg-[#F2E5D5]" />
+                    <div className="h-3.5 w-full bg-[#F2E5D5]" />
+                    <div className="h-3 w-20 bg-[#F2E5D5]" />
+                  </div>
+                  {[0, 1, 2].map((skeletonIdx) => (
+                    <div
+                      key={skeletonIdx}
+                      className="py-3 border-b border-[#E6D9CE] last:border-b-0 space-y-2 animate-pulse"
+                    >
+                      <div className="h-3 w-20 bg-[#F2E5D5]" />
+                      <div className="h-4 w-full bg-[#F2E5D5]" />
+                      <div className="h-4 w-3/4 bg-[#F2E5D5]" />
+                      <div className="h-3 w-16 bg-[#F2E5D5]" />
+                    </div>
+                  ))}
+                </div>
               )}
 
               {isIndustryTab && !industryFeed.isLoading && industryFeed.notice && (
@@ -801,59 +857,95 @@ export function FTFrontPage({
                   </div>
                 )}
 
-              {activeLeadArticle && (
-                <article className="pb-5 border-b border-[#E6D9CE]">
-                  <ArticleTrigger
-                    article={activeLeadArticle}
-                    onOpenArticle={onOpenArticle}
-                    className="group w-full text-left cursor-pointer"
-                  >
-                    <p className="text-xs font-bold tracking-wide text-[#990F3D]">
-                      {activeLeadArticle.kicker}
-                    </p>
-                    <h1 className="mt-2 font-serif text-2xl sm:text-[28px] font-bold leading-[1.22] text-[#000000] group-hover:text-[#66605C] transition-colors text-balance line-clamp-3">
-                      {activeLeadArticle.title}
-                    </h1>
-                    {activeLeadArticle.summary && (
-                      <p className="mt-3 text-sm leading-relaxed text-[#66605C] line-clamp-3">
-                        {activeLeadArticle.summary}
-                      </p>
-                    )}
-                    <div className="mt-3 flex items-center gap-2 text-xs text-[#66605C]">
-                      <time className="font-mono tabular-nums">{activeLeadArticle.date}</time>
-                    </div>
-                  </ArticleTrigger>
-                </article>
-              )}
+              {!(isIndustryTab && industryFeed.isLoading) && activeLeadArticle && (() => {
+                const isLeadRead =
+                  isIndustryTab && readArticleIds.has(activeLeadArticle.id);
+                return (
+                  <article className="pb-5 border-b border-[#E6D9CE]">
+                    <ArticleTrigger
+                      article={activeLeadArticle}
+                      onOpenArticle={onOpenArticle}
+                      onBeforeOpen={isIndustryTab ? markIndustryArticleRead : undefined}
+                      className="group w-full text-left cursor-pointer"
+                    >
+                      <div className="flex items-center justify-between gap-2">
+                        <p className="text-xs font-bold tracking-wide text-[#990F3D]">
+                          {activeLeadArticle.kicker}
+                        </p>
+                        {isLeadRead && (
+                          <span className="text-[10px] font-mono font-medium text-[#7A7269] border border-[#CCC1B7] px-1.5 py-0.5 leading-none shrink-0">
+                            Đã xem
+                          </span>
+                        )}
+                      </div>
+                      <h1
+                        className={`mt-2 font-serif text-2xl sm:text-[28px] leading-[1.22] group-hover:text-[#66605C] transition-colors text-balance line-clamp-3 ${
+                          isLeadRead
+                            ? 'font-semibold text-[#57514D]'
+                            : 'font-bold text-[#000000]'
+                        }`}
+                      >
+                        {activeLeadArticle.title}
+                      </h1>
+                      {activeLeadArticle.summary && (
+                        <p className="mt-3 text-sm leading-relaxed text-[#66605C] line-clamp-3">
+                          {activeLeadArticle.summary}
+                        </p>
+                      )}
+                      <div className="mt-3 flex items-center gap-2 text-xs text-[#66605C]">
+                        <time className="font-mono tabular-nums">{activeLeadArticle.date}</time>
+                      </div>
+                    </ArticleTrigger>
+                  </article>
+                );
+              })()}
             </div>
 
             {/* Related Stories / Tối đa 3 bản tin ngành bên dưới tin chính */}
-            {leadRelatedArticles.length > 0 && (
+            {!(isIndustryTab && industryFeed.isLoading) && leadRelatedArticles.length > 0 && (
               <div className="divide-y divide-[#E6D9CE] pt-1">
-                {leadRelatedArticles.map((related) => (
-                  <article key={related.id} className="py-4 last:pb-0">
-                    <ArticleTrigger
-                      article={related}
-                      onOpenArticle={onOpenArticle}
-                      className="group w-full text-left cursor-pointer"
-                    >
-                      <p className="text-[11px] font-bold text-[#990F3D]">{related.kicker}</p>
-                      <h2 className="mt-1 font-serif text-[15px] font-bold leading-snug text-[#000000] group-hover:text-[#66605C] transition-colors line-clamp-2">
-                        {related.title}
-                      </h2>
-                      {related.summary && (
-                        <p className="mt-1.5 text-xs leading-relaxed text-[#66605C] line-clamp-2">
-                          {related.summary}
-                        </p>
-                      )}
-                      {related.date && (
-                        <time className="mt-1.5 block text-[11px] text-[#66605C] font-mono tabular-nums">
-                          {related.date}
-                        </time>
-                      )}
-                    </ArticleTrigger>
-                  </article>
-                ))}
+                {leadRelatedArticles.map((related) => {
+                  const isRelatedRead =
+                    isIndustryTab && readArticleIds.has(related.id);
+                  return (
+                    <article key={related.id} className="py-4 last:pb-0">
+                      <ArticleTrigger
+                        article={related}
+                        onOpenArticle={onOpenArticle}
+                        onBeforeOpen={isIndustryTab ? markIndustryArticleRead : undefined}
+                        className="group w-full text-left cursor-pointer"
+                      >
+                        <div className="flex items-center justify-between gap-2">
+                          <p className="text-[11px] font-bold text-[#990F3D]">{related.kicker}</p>
+                          {isRelatedRead && (
+                            <span className="text-[10px] font-mono font-medium text-[#7A7269] border border-[#CCC1B7] px-1.5 py-0.5 leading-none shrink-0">
+                              Đã xem
+                            </span>
+                          )}
+                        </div>
+                        <h2
+                          className={`mt-1 font-serif text-[15px] leading-snug group-hover:text-[#66605C] transition-colors line-clamp-2 ${
+                            isRelatedRead
+                              ? 'font-medium text-[#57514D]'
+                              : 'font-bold text-[#000000]'
+                          }`}
+                        >
+                          {related.title}
+                        </h2>
+                        {related.summary && (
+                          <p className="mt-1.5 text-xs leading-relaxed text-[#66605C] line-clamp-2">
+                            {related.summary}
+                          </p>
+                        )}
+                        {related.date && (
+                          <time className="mt-1.5 block text-[11px] text-[#66605C] font-mono tabular-nums">
+                            {related.date}
+                          </time>
+                        )}
+                      </ArticleTrigger>
+                    </article>
+                  );
+                })}
               </div>
             )}
           </div>
@@ -970,7 +1062,32 @@ export function FTFrontPage({
       </section>
 
       {/* KHO LƯU TRỮ BẢN TIN NGÀNH (6 THÁNG) — DÀN RỘNG 3 CỘT DESKTOP / 1 CỘT MOBILE */}
-      {isIndustryTab && visibleArchiveArticles.length > 0 && (
+      {isIndustryTab && industryFeed.isLoading && (
+        <section
+          aria-label="Đang tải Kho Lưu Trữ Bản Tin Ngành"
+          className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 py-8 ft-dotted-divider"
+        >
+          <div className="pb-4 mb-6 border-b border-[#CCC1B7] flex items-center justify-between gap-2 animate-pulse">
+            <div className="h-6 w-64 bg-[#F2E5D5]" />
+            <div className="h-4 w-32 bg-[#F2E5D5]" />
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-6">
+            {[0, 1, 2, 3, 4, 5].map((idx) => (
+              <div
+                key={idx}
+                className="pb-5 border-b border-[#E6D9CE] space-y-2 animate-pulse"
+              >
+                <div className="h-3 w-24 bg-[#F2E5D5]" />
+                <div className="h-5 w-full bg-[#F2E5D5]" />
+                <div className="h-5 w-4/5 bg-[#F2E5D5]" />
+                <div className="h-3 w-16 bg-[#F2E5D5]" />
+              </div>
+            ))}
+          </div>
+        </section>
+      )}
+
+      {isIndustryTab && !industryFeed.isLoading && visibleArchiveArticles.length > 0 && (
         <section
           aria-label="Kho Lưu Trữ Bản Tin Ngành (6 Tháng)"
           className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 py-8 ft-dotted-divider"
@@ -985,35 +1102,52 @@ export function FTFrontPage({
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-6">
-            {visibleArchiveArticles.map((article) => (
-              <article
-                key={article.id}
-                className="pb-5 border-b border-[#E6D9CE] min-w-0"
-              >
-                <ArticleTrigger
-                  article={article}
-                  onOpenArticle={onOpenArticle}
-                  className="group w-full text-left cursor-pointer"
+            {visibleArchiveArticles.map((article) => {
+              const isRead = readArticleIds.has(article.id);
+              return (
+                <article
+                  key={article.id}
+                  className="pb-5 border-b border-[#E6D9CE] min-w-0"
                 >
-                  <p className="text-[11px] font-bold text-[#990F3D] truncate">
-                    {article.kicker}
-                  </p>
-                  <h3 className="mt-1.5 font-serif text-base font-bold leading-snug text-[#000000] group-hover:text-[#66605C] transition-colors line-clamp-2">
-                    {article.title}
-                  </h3>
-                  {article.summary && (
-                    <p className="mt-2 text-xs leading-relaxed text-[#66605C] line-clamp-2">
-                      {article.summary}
-                    </p>
-                  )}
-                  {article.date && (
-                    <time className="mt-2 block text-[11px] text-[#66605C] font-mono tabular-nums">
-                      {article.date}
-                    </time>
-                  )}
-                </ArticleTrigger>
-              </article>
-            ))}
+                  <ArticleTrigger
+                    article={article}
+                    onOpenArticle={onOpenArticle}
+                    onBeforeOpen={markIndustryArticleRead}
+                    className="group w-full text-left cursor-pointer"
+                  >
+                    <div className="flex items-center justify-between gap-2">
+                      <p className="text-[11px] font-bold text-[#990F3D] truncate">
+                        {article.kicker}
+                      </p>
+                      {isRead && (
+                        <span className="text-[10px] font-mono font-medium text-[#7A7269] border border-[#CCC1B7] px-1.5 py-0.5 leading-none shrink-0">
+                          Đã xem
+                        </span>
+                      )}
+                    </div>
+                    <h3
+                      className={`mt-1.5 font-serif text-base leading-snug group-hover:text-[#66605C] transition-colors line-clamp-2 ${
+                        isRead
+                          ? 'font-medium text-[#57514D]'
+                          : 'font-bold text-[#000000]'
+                      }`}
+                    >
+                      {article.title}
+                    </h3>
+                    {article.summary && (
+                      <p className="mt-2 text-xs leading-relaxed text-[#66605C] line-clamp-2">
+                        {article.summary}
+                      </p>
+                    )}
+                    {article.date && (
+                      <time className="mt-2 block text-[11px] text-[#66605C] font-mono tabular-nums">
+                        {article.date}
+                      </time>
+                    )}
+                  </ArticleTrigger>
+                </article>
+              );
+            })}
           </div>
 
           {remainingIndustryCount > 0 && (

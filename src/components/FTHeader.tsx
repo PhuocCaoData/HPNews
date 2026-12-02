@@ -35,6 +35,7 @@ export function FTHeader({
   const [stickyIndustryOpen, setStickyIndustryOpen] = useState(false);
   const [mobileNavIndustryOpen, setMobileNavIndustryOpen] = useState(false);
   const [drawerIndustryOpen, setDrawerIndustryOpen] = useState(false);
+  const [stickyArticleTitle, setStickyArticleTitle] = useState('');
 
   const searchInputRef = useRef<HTMLInputElement>(null);
   const desktopIndustryRef = useRef<HTMLDivElement>(null);
@@ -167,6 +168,28 @@ export function FTHeader({
     setDrawerOpen(false);
     onSelectSection(section);
   };
+
+  useEffect(() => {
+    if (!isReadingArticle) {
+      setStickyArticleTitle('');
+      return;
+    }
+    const rafId = requestAnimationFrame(() => {
+      const h1Text =
+        document.querySelector('main article h1')?.textContent?.trim() ?? '';
+      setStickyArticleTitle(h1Text);
+    });
+    return () => cancelAnimationFrame(rafId);
+  }, [isReadingArticle, activeSection, selectedIndustryId]);
+
+  const activeIndustryName =
+    activeSection === 'Ngành'
+      ? siteConfig.industryFeeds.find((ind) => ind.id === selectedIndustryId)?.name ?? ''
+      : '';
+
+  const stickyContextLabel = isReadingArticle
+    ? stickyArticleTitle
+    : activeIndustryName;
 
   const industryById = new Map(siteConfig.industryFeeds.map((ind) => [ind.id, ind]));
 
@@ -679,6 +702,14 @@ export function FTHeader({
               >
                 {siteConfig.brand.wordmark}
               </button>
+              {stickyContextLabel && (
+                <span
+                  title={stickyContextLabel}
+                  className="hidden xl:inline-block pl-2.5 ml-1 border-l border-[#CCC1B7] text-xs font-medium text-[#66605C] max-w-[190px] truncate"
+                >
+                  {stickyContextLabel}
+                </span>
+              )}
             </div>
 
             {/* Center: Compact Desktop Sections (5 items + Mega-Menu) */}
