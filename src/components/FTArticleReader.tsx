@@ -1,7 +1,245 @@
 import { useEffect, useState } from 'react';
 import { ArrowUpRight, BarChart3 } from 'lucide-react';
-import { siteConfig, type FTArticle } from '../config/siteConfig';
+import { buildTrackedUrl, siteConfig, type FTArticle } from '../config/siteConfig';
 import { EditorialMedia } from './EditorialMedia';
+
+function formatSeriesValue(value: number): string {
+  const hasDecimals = Math.abs(value) < 5000 && !Number.isInteger(value);
+  return value.toLocaleString('vi-VN', {
+    minimumFractionDigits: hasDecimals ? 2 : 0,
+    maximumFractionDigits: hasDecimals ? 2 : 0,
+  });
+}
+
+function resolveChartSpotlight(symbol: string): FTArticle | undefined {
+  const chartPool = siteConfig.articles.filter(
+    (item) => Array.isArray(item.series) && item.series.length >= 2
+  );
+  const primary = symbol.split('·')[0].trim().toUpperCase();
+  const exact = chartPool.find(
+    (item) => item.chartSymbol?.toUpperCase() === primary
+  );
+  if (exact) return exact;
+
+  const shortToken = primary.replace(/^[^:]+:/, '');
+  const partial = chartPool.find((item) => {
+    const candidate = (item.chartSymbol ?? '').toUpperCase();
+    return shortToken && (candidate.endsWith(`:${shortToken}`) || symbol.toUpperCase().includes(candidate));
+  });
+  if (partial) return partial;
+
+  return (
+    chartPool.find((item) => item.chartSymbol === 'HOSE:VNINDEX') ??
+    chartPool[0]
+  );
+}
+
+function InlineArticleChart({
+  symbol,
+  title,
+  caption,
+}: {
+  symbol: string;
+  title: string;
+  caption: string;
+}) {
+  const [activeIndex, setActiveIndex] = useState<number | null>(null);
+  const matched = resolveChartSpotlight(symbol);
+  const series = matched?.series ?? [1258.4, 1261.2, 1268.45];
+  const timeframe = matched?.timeframe ?? '30 phiên';
+  const isPositive = (matched?.changePercent ?? 0) >= 0;
+  const strokeColor = isPositive ? '#96CC28' : '#FF767C';
+
+  const targetSymbol = matched?.chartSymbol ?? 'HOSE:VNINDEX';
+  const slugSymbol = targetSymbol
+    .replace(/^[^:]+:/, '')
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '_');
+
+  const chartHref = buildTrackedUrl(
+    `https://www.tradingview.com/chart/?symbol=${encodeURIComponent(targetSymbol)}`,
+    {
+      medium: 'article_reader',
+      campaign: 'chart_deep_dive',
+      content: `chart_${slugSymbol}`,
+    }
+  );
+
+  const minVal = Math.min(...series);
+  const maxVal = Math.max(...series);
+  const span = maxVal - minVal || 1;
+
+  const width = 280;
+  const height = 88;
+  const padX = 10;
+  const padY = 12;
+  const plotW = width - padX * 2;
+  const plotH = height - padY * 2;
+
+  const points = series.map((val, idx) => {
+    const x =
+      series.length === 1
+        ? width / 2
+        : padX + (idx / (series.length - 1)) * plotW;
+    const y = padY + (1 - (val - minVal) / span) * plotH;
+    return { x, y, val };
+  });
+
+  const linePath = points
+    .map((pt, idx) => `${idx === 0 ? 'M' : 'L'} ${pt.x.toFixed(2)} ${pt.y.toFixed(2)}`)
+    .join(' ');
+  const areaPath = `${linePath} L ${points[points.length - 1].x.toFixed(2)} ${height - 4} L ${points[0].x.toFixed(2)} ${height - 4} Z`;
+
+  const displayIdx = activeIndex !== null ? activeIndex : points.length - 1;
+  const activePt = points[displayIdx];
+  const sliceW = plotW / Math.max(points.length, 1);
+  const tooltipAlignClass =
+    activeIndex === null
+      ? 'right-2'
+      : activePt.x < width * 0.32
+        ? 'left-2'
+        : activePt.x > width * 0.68
+          ? 'right-2'
+          : 'left-1/2 -translate-x-1/2';
+
+  const signedPercent =
+    typeof matched?.changePercent === 'number'
+      ? `${matched.changePercent > 0 ? '+' : ''}${matched.changePercent.toFixed(2).replace('.', ',')}%`
+      : null;
+
+  return (
+    <figure className="my-7 bg-[#262A33] text-[#FFFFFF] border border-[#51555C] p-4 sm:p-5 max-w-full overflow-hidden">
+      <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-[#51555C]">
+        <div className="flex items-center gap-2 min-w-0">
+          <BarChart3 className="w-4 h-4 shrink-0 text-[#96CC28]" aria-hidden="true" />
+          <span className="font-mono text-xs font-semibold text-[#FFFFFF] truncate tabular-nums">
+            {symbol}
+          </span>
+        </div>
+
+        <div className="flex items-center gap-2 font-mono text-[11px] tabular-nums">
+          {matched?.price && (
+            <span className="text-[#FFFFFF] font-semibold">{matched.price}</span>
+          )}
+          {signedPercent && (
+            <span
+              className={`px-1.5 py-0.5 text-[10px] font-semibold border ${
+                isPositive
+                  ? 'text-[#96CC28] border-[#96CC28]/70 bg-[#96CC28]/10'
+                  : 'text-[#FF767C] border-[#FF767C]/70 bg-[#FF767C]/10'
+              }`}
+            >
+              {signedPercent}
+            </span>
+          )}
+        </div>
+      </div>
+
+      <div
+        className="mt-3.5 relative bg-[#1E222A] border border-[#51555C] p-2.5 select-none"
+        onMouseLeave={() => setActiveIndex(null)}
+      >
+        <div className="flex items-center justify-between gap-2 mb-1.5 font-mono text-[10px] text-[#A8AAAD] tabular-nums">
+          <span>Khung: {timeframe}</span>
+          <span>
+            Max {formatSeriesValue(maxVal)} · Min {formatSeriesValue(minVal)}
+          </span>
+        </div>
+
+        <div className="relative">
+          <svg
+            viewBox={`0 0 ${width} ${height}`}
+            role="img"
+            aria-label={`Biểu đồ ${symbol} (${timeframe})`}
+            className="w-full h-24 sm:h-28 overflow-visible block touch-pan-y"
+          >
+            <line x1="0" y1="22" x2={width} y2="22" stroke="#51555C" strokeWidth="0.6" strokeDasharray="2 3" />
+            <line x1="0" y1="44" x2={width} y2="44" stroke="#51555C" strokeWidth="0.6" strokeDasharray="2 3" />
+            <line x1="0" y1="66" x2={width} y2="66" stroke="#51555C" strokeWidth="0.6" strokeDasharray="2 3" />
+
+            <path d={areaPath} fill={strokeColor} fillOpacity="0.10" />
+            <path
+              d={linePath}
+              fill="none"
+              stroke={strokeColor}
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+
+            {activeIndex !== null && (
+              <line
+                x1={activePt.x}
+                y1="6"
+                x2={activePt.x}
+                y2={height - 4}
+                stroke="#A8AAAD"
+                strokeWidth="0.8"
+                strokeDasharray="2 2"
+              />
+            )}
+
+            <circle
+              cx={activePt.x}
+              cy={activePt.y}
+              r={activeIndex !== null ? 4 : 3}
+              fill={strokeColor}
+              stroke="#1E222A"
+              strokeWidth="1.2"
+            />
+
+            {points.map((pt, idx) => (
+              <rect
+                key={idx}
+                x={Math.max(0, pt.x - sliceW / 2)}
+                y={0}
+                width={sliceW}
+                height={height}
+                fill="transparent"
+                className="cursor-crosshair"
+                onMouseEnter={() => setActiveIndex(idx)}
+                onClick={(e) => {
+                  e.stopPropagation();
+                  setActiveIndex(idx);
+                }}
+              />
+            ))}
+          </svg>
+
+          {activeIndex !== null && (
+            <div
+              className={`pointer-events-none absolute top-0.5 ${tooltipAlignClass} bg-[#262A33]/95 border border-[#51555C] px-1.5 py-0.5 text-[10px] font-mono text-[#FFFFFF] whitespace-nowrap tabular-nums z-10`}
+            >
+              <span className="text-[#A8AAAD]">#{activeIndex + 1}: </span>
+              <span className="font-semibold">{formatSeriesValue(activePt.val)}</span>
+            </div>
+          )}
+        </div>
+      </div>
+
+      <p className="mt-3 font-serif text-sm sm:text-base font-bold leading-snug text-[#FFFFFF]">
+        {title}
+      </p>
+      <figcaption className="mt-1.5 text-xs leading-relaxed text-[#A8AAAD]">
+        {caption}
+      </figcaption>
+
+      <div className="mt-3 pt-3 border-t border-[#51555C] flex flex-wrap items-center justify-between gap-2 text-xs">
+        <span className="font-mono text-[10.5px] text-[#A8AAAD] tabular-nums">
+          {matched?.updatedLabel ? `Cập nhật ${matched.updatedLabel}` : targetSymbol}
+        </span>
+        <a
+          href={chartHref}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="min-h-[44px] lg:min-h-0 inline-flex items-center gap-1 font-semibold text-[#FFFFFF] hover:text-[#96CC28] transition-colors whitespace-nowrap"
+        >
+          <span>Mở biểu đồ TradingView →</span>
+        </a>
+      </div>
+    </figure>
+  );
+}
 
 interface FTArticleReaderProps {
   article: FTArticle;
@@ -89,7 +327,7 @@ export function FTArticleReader({
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-y-10 lg:gap-y-0">
           {/* LEFT 8 COLUMNS: Article Reading Canvas */}
           <article className="lg:col-span-8 lg:pr-10 lg:border-r lg:border-[#E6D9CE]">
-            <div className="max-w-[65ch]">
+            <div className="max-w-[58ch]">
               <p className="text-xs font-bold tracking-wide text-[#990F3D]">
                 {article.kicker}
               </p>
@@ -137,40 +375,19 @@ export function FTArticleReader({
 
                   if (section.type === 'chart') {
                     return (
-                      <figure
+                      <InlineArticleChart
                         key={`chart-${idx}`}
-                        className="my-7 bg-[#F2DFCE] border border-[#CCC1B7] p-5"
-                      >
-                        <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-[#CCC1B7]">
-                          <span className="inline-flex items-center gap-1.5 text-xs font-bold text-[#990F3D]">
-                            <BarChart3 className="w-4 h-4 shrink-0" aria-hidden="true" />
-                            <span>[Chart TradingView]</span>
-                          </span>
-                          <span className="font-mono text-xs font-semibold text-[#33302E] tabular-nums">
-                            {section.symbol}
-                          </span>
-                        </div>
-
-                        <div className="mt-4 h-44 sm:h-52 bg-[#FFF1E5] border border-dashed border-[#CCC1B7] flex flex-col items-center justify-center px-4 text-center">
-                          <p className="font-serif text-sm sm:text-base font-bold text-[#000000]">
-                            {section.title}
-                          </p>
-                          <p className="mt-1.5 font-mono text-xs text-[#66605C]">
-                            [Chart TradingView — Khung biểu đồ phân tích kỹ thuật &amp; vĩ mô]
-                          </p>
-                        </div>
-
-                        <figcaption className="mt-3 text-xs leading-relaxed text-[#66605C]">
-                          {section.caption}
-                        </figcaption>
-                      </figure>
+                        symbol={section.symbol}
+                        title={section.title}
+                        caption={section.caption}
+                      />
                     );
                   }
 
                   return (
                     <p
                       key={`p-${idx}`}
-                      className="mb-4 text-[16px] leading-[1.75] text-[#33302E]"
+                      className="mb-4 text-[16px] leading-[1.78] text-[#33302E]"
                     >
                       {section.text}
                     </p>
