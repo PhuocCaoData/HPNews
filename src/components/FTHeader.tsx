@@ -343,7 +343,7 @@ export function FTHeader({
                 type="button"
                 onClick={() => onToggleSearch(!searchOpen)}
                 aria-expanded={searchOpen}
-                aria-label={searchOpen ? 'Đóng tìm kiếm' : 'Mở tìm kiếm bài viết'}
+                aria-label="Tìm kiếm bài viết"
                 className={`inline-flex items-center justify-center w-11 h-11 lg:w-10 lg:h-10 transition-colors cursor-pointer ${
                   searchOpen || searchQuery
                     ? 'text-[#0A5E66]'
@@ -943,7 +943,7 @@ export function FTHeader({
                       </button>
 
                       {drawerIndustryOpen && (
-                        <div className="grid grid-cols-2 gap-2 pb-3 pt-1">
+                        <div className="max-h-[240px] overflow-y-auto overscroll-contain grid grid-cols-2 gap-2 pb-3 pt-1 pr-0.5">
                           {siteConfig.industryFeeds.map((industry) => {
                             const isSelected =
                               !isReadingArticle &&
@@ -990,7 +990,7 @@ export function FTHeader({
             </nav>
 
             {/* Drawer CTA Block */}
-            <div className="mt-auto p-5 bg-[#F2DFCE] border-t border-[#CCC1B7] space-y-2.5">
+            <div className="mt-auto p-4 bg-[#F2DFCE] border-t border-[#CCC1B7] space-y-1.5">
               <p className="font-serif text-sm font-bold text-[#000000]">
                 Bản tin 08:00 Chủ Nhật
               </p>
@@ -1001,7 +1001,7 @@ export function FTHeader({
                 href={siteConfig.ctaLinks.drawer.newsletter}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-full min-h-[42px] inline-flex items-center justify-center gap-1.5 px-4 py-2 text-xs font-semibold bg-[#262A33] hover:bg-[#515257] text-[#FFFFFF] transition-colors"
+                className="w-full min-h-[44px] flex items-center justify-center gap-1.5 px-4 py-2 text-xs font-semibold bg-[#262A33] hover:bg-[#515257] text-[#FFFFFF] transition-colors"
               >
                 <span>{siteConfig.navLinks.newsletter.label} qua Substack</span>
                 <ArrowUpRight className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
@@ -1011,7 +1011,7 @@ export function FTHeader({
                   href={siteConfig.ctaLinks.drawer.zalo}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-[#33302E] hover:text-[#0A5E66] inline-flex items-center gap-1"
+                  className="min-h-[44px] flex items-center gap-1 text-[#33302E] hover:text-[#0A5E66]"
                 >
                   <span>{siteConfig.navLinks.zalo.label}</span>
                   <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
@@ -1020,7 +1020,7 @@ export function FTHeader({
                   href={siteConfig.navLinks.openAccount.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-[#33302E] hover:text-[#0A5E66] inline-flex items-center gap-1"
+                  className="min-h-[44px] flex items-center gap-1 text-[#33302E] hover:text-[#0A5E66]"
                 >
                   <span>{siteConfig.navLinks.openAccount.label}</span>
                   <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />

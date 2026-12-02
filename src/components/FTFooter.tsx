@@ -30,7 +30,7 @@ export function FTFooter({ onSelectSection, onGoHome }: FTFooterProps) {
             <p className="text-xs font-bold tracking-wider text-[#FFFFFF] pb-2 border-b border-[#51555C]">
               Chuyên mục
             </p>
-            <ul className="mt-3 space-y-2 text-sm">
+            <ul className="mt-2 lg:mt-3 space-y-0.5 lg:space-y-2 text-sm">
               {siteConfig.mainNavItems.map((item) => (
                 <li key={item.id}>
                   {item.externalUrl ? (
@@ -42,7 +42,7 @@ export function FTFooter({ onSelectSection, onGoHome }: FTFooterProps) {
                       }
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1 text-[#A8AAAD] hover:text-[#FFFFFF] transition-colors"
+                      className="min-h-[44px] lg:min-h-0 inline-flex items-center gap-1 text-[#A8AAAD] hover:text-[#FFFFFF] transition-colors"
                     >
                       <span>{item.label}</span>
                       <ArrowUpRight className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
@@ -51,7 +51,7 @@ export function FTFooter({ onSelectSection, onGoHome }: FTFooterProps) {
                     <button
                       type="button"
                       onClick={() => item.section && onSelectSection(item.section)}
-                      className="text-[#A8AAAD] hover:text-[#FFFFFF] transition-colors cursor-pointer"
+                      className="min-h-[44px] lg:min-h-0 inline-flex items-center text-[#A8AAAD] hover:text-[#FFFFFF] transition-colors cursor-pointer"
                     >
                       {item.label}
                     </button>
@@ -66,13 +66,13 @@ export function FTFooter({ onSelectSection, onGoHome }: FTFooterProps) {
             <p className="text-xs font-bold tracking-wider text-[#FFFFFF] pb-2 border-b border-[#51555C]">
               Bản tin &amp; Kết nối
             </p>
-            <ul className="mt-3 space-y-2.5 text-sm">
+            <ul className="mt-2 lg:mt-3 space-y-0.5 lg:space-y-2.5 text-sm">
               <li>
                 <a
                   href={siteConfig.ctaLinks.footer.newsletter}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 text-[#A8AAAD] hover:text-[#FFFFFF] transition-colors"
+                  className="min-h-[44px] lg:min-h-0 inline-flex items-center gap-1 text-[#A8AAAD] hover:text-[#FFFFFF] transition-colors"
                 >
                   <span>{siteConfig.navLinks.newsletter.label} 08:00 Chủ Nhật (Substack)</span>
                   <ArrowUpRight className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
@@ -83,7 +83,7 @@ export function FTFooter({ onSelectSection, onGoHome }: FTFooterProps) {
                   href={siteConfig.ctaLinks.footer.zalo}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 text-[#A8AAAD] hover:text-[#FFFFFF] transition-colors"
+                  className="min-h-[44px] lg:min-h-0 inline-flex items-center gap-1 text-[#A8AAAD] hover:text-[#FFFFFF] transition-colors"
                 >
                   <span>Vào {siteConfig.navLinks.zalo.label} trao đổi thị trường</span>
                   <ArrowUpRight className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
@@ -94,7 +94,7 @@ export function FTFooter({ onSelectSection, onGoHome }: FTFooterProps) {
                   href={siteConfig.ctaLinks.footer.openAccount}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 text-[#A8AAAD] hover:text-[#FFFFFF] transition-colors"
+                  className="min-h-[44px] lg:min-h-0 inline-flex items-center gap-1 text-[#A8AAAD] hover:text-[#FFFFFF] transition-colors"
                 >
                   <span>Hỗ trợ {siteConfig.navLinks.openAccount.label} Chứng khoán</span>
                   <ArrowUpRight className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
@@ -107,7 +107,7 @@ export function FTFooter({ onSelectSection, onGoHome }: FTFooterProps) {
         {/* Legal Disclaimer Box */}
         <div className="pt-6 space-y-3">
           <div className="border border-[#51555C] p-4 bg-[#1E222A]">
-            <p className="text-xs leading-relaxed text-[#A8AAAD]">{siteConfig.disclaimer}</p>
+            <p className="text-xs leading-[1.65] lg:leading-relaxed text-[#A8AAAD]">{siteConfig.disclaimer}</p>
           </div>
           <p className="text-xs text-[#A8AAAD]">
             © {new Date().getFullYear()} {siteConfig.brand.name}

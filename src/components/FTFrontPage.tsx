@@ -744,7 +744,7 @@ export function FTFrontPage({
               <button
                 type="button"
                 onClick={() => onSelectSection('Góc nhìn')}
-                className="text-xs font-semibold text-[#0A5E66] hover:underline cursor-pointer"
+                className="min-h-[44px] lg:min-h-0 inline-flex items-center text-xs font-semibold text-[#0A5E66] hover:underline cursor-pointer"
               >
                 Góc nhìn →
               </button>
@@ -882,7 +882,7 @@ export function FTFrontPage({
           <button
             type="button"
             onClick={() => onSelectSection('Ngành')}
-            className="text-xs font-semibold text-[#0A5E66] hover:underline cursor-pointer whitespace-nowrap"
+            className="min-h-[44px] lg:min-h-0 inline-flex items-center text-xs font-semibold text-[#0A5E66] hover:underline cursor-pointer whitespace-nowrap"
           >
             Xem chuyên mục Ngành →
           </button>
@@ -1184,7 +1184,7 @@ export function FTFrontPage({
                   href={siteConfig.ctaLinks.substackCard.signup}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="font-semibold text-[#0A5E66] hover:underline inline-flex items-center gap-1"
+                  className="min-h-[44px] lg:min-h-0 inline-flex items-center gap-1 font-semibold text-[#0A5E66] hover:underline"
                 >
                   <span>Đọc trên Substack</span>
                   <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
