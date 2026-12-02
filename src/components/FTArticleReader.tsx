@@ -1,7 +1,9 @@
 import { useEffect, useState } from 'react';
-import { ArrowUpRight, BarChart3 } from 'lucide-react';
+import { ArrowUpRight, BarChart3, X } from 'lucide-react';
 import { buildTrackedUrl, siteConfig, type FTArticle } from '../config/siteConfig';
 import { EditorialMedia } from './EditorialMedia';
+
+const SCROLL_CTA_DISMISSED_KEY = 'hpnews_scroll_cta_dismissed';
 
 function formatSeriesValue(value: number): string {
   const hasDecimals = Math.abs(value) < 5000 && !Number.isInteger(value);
@@ -257,6 +259,22 @@ export function FTArticleReader({
   onSelectArticle,
 }: FTArticleReaderProps) {
   const [progress, setProgress] = useState(0);
+  const [scrollCtaDismissed, setScrollCtaDismissed] = useState<boolean>(() => {
+    try {
+      return window.sessionStorage.getItem(SCROLL_CTA_DISMISSED_KEY) === '1';
+    } catch {
+      return false;
+    }
+  });
+
+  const handleDismissScrollCta = () => {
+    setScrollCtaDismissed(true);
+    try {
+      window.sessionStorage.setItem(SCROLL_CTA_DISMISSED_KEY, '1');
+    } catch {
+      // ignore storage restriction
+    }
+  };
 
   useEffect(() => {
     let rafId = 0;
@@ -289,9 +307,10 @@ export function FTArticleReader({
   }, [article.id]);
 
   const progressPercent = Math.round(progress * 100);
+  const showScrollCta = progress >= 0.65 && !scrollCtaDismissed;
 
   return (
-    <div className="bg-[#FFF1E5] pb-20 lg:pb-12">
+    <div className="bg-[#FFF1E5] pb-24 lg:pb-16">
       {/* Reading Progress Bar (#0A5E66 FT Oxford Teal) pinned at the top edge */}
       <div
         role="progressbar"
@@ -523,27 +542,69 @@ export function FTArticleReader({
       </div>
 
       {/* MOBILE STICKY BOTTOM BAR (< 1024px) while reading (#262A33, #FFFFFF) */}
-      <div
-        aria-label="Thanh hành động nhanh trên di động"
-        className="lg:hidden fixed bottom-0 inset-x-0 z-40 h-14 bg-[#262A33] text-[#FFFFFF] border-t border-[#51555C] px-3 flex items-center gap-2.5"
+      {!showScrollCta && (
+        <div
+          aria-label="Thanh hành động nhanh trên di động"
+          className="lg:hidden fixed bottom-0 inset-x-0 z-40 h-14 bg-[#262A33] text-[#FFFFFF] border-t border-[#51555C] px-3 flex items-center gap-2.5"
+        >
+          <a
+            href={siteConfig.navLinks.zalo.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="flex-1 min-h-[40px] inline-flex items-center justify-center px-3 text-xs font-semibold bg-[#515257] hover:bg-[#51555C] text-[#FFFFFF] transition-colors whitespace-nowrap"
+          >
+            {siteConfig.navLinks.zalo.label}
+          </a>
+          <a
+            href={siteConfig.navLinks.newsletter.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="flex-1 min-h-[40px] inline-flex items-center justify-center px-3 text-xs font-semibold bg-[#FFF1E5] text-[#262A33] hover:bg-[#F2DFCE] transition-colors whitespace-nowrap"
+          >
+            {siteConfig.navLinks.newsletter.label}
+          </a>
+        </div>
+      )}
+
+      {/* 65% SCROLL CONVERSION BAR (#262A33, border-t #990F3D, max 56px on Desktop) */}
+      <aside
+        aria-label="Mời nhận bản tin cuối tuần"
+        aria-hidden={!showScrollCta}
+        className={`fixed bottom-0 inset-x-0 z-50 bg-[#262A33] text-[#FFFFFF] border-t-2 border-[#990F3D] lg:h-[56px] transition-transform duration-300 ${
+          showScrollCta
+            ? 'translate-y-0'
+            : 'translate-y-full pointer-events-none'
+        }`}
       >
-        <a
-          href={siteConfig.navLinks.zalo.url}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="flex-1 min-h-[40px] inline-flex items-center justify-center px-3 text-xs font-semibold bg-[#515257] hover:bg-[#51555C] text-[#FFFFFF] transition-colors whitespace-nowrap"
-        >
-          {siteConfig.navLinks.zalo.label}
-        </a>
-        <a
-          href={siteConfig.navLinks.newsletter.url}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="flex-1 min-h-[40px] inline-flex items-center justify-center px-3 text-xs font-semibold bg-[#FFF1E5] text-[#262A33] hover:bg-[#F2DFCE] transition-colors whitespace-nowrap"
-        >
-          {siteConfig.navLinks.newsletter.label}
-        </a>
-      </div>
+        <div className="max-w-[1280px] mx-auto h-full px-3 sm:px-6 lg:px-8 py-2 lg:py-0 flex items-center justify-between gap-2 sm:gap-4">
+          <p className="font-serif text-xs sm:text-sm font-semibold text-[#FFFFFF] truncate min-w-0">
+            Bản tin 08:00 Chủ Nhật — Tác động Chính sách tới BCTC
+          </p>
+
+          <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
+            <a
+              href={siteConfig.ctaLinks.articleScrollCta}
+              target="_blank"
+              rel="noopener noreferrer"
+              tabIndex={showScrollCta ? 0 : -1}
+              className="min-h-[44px] lg:min-h-0 px-3 sm:px-4 py-1.5 inline-flex items-center gap-1 text-xs font-semibold bg-[#FFF1E5] hover:bg-[#F2DFCE] text-[#262A33] transition-colors whitespace-nowrap"
+            >
+              <span>{siteConfig.navLinks.newsletter.label}</span>
+              <ArrowUpRight className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+            </a>
+
+            <button
+              type="button"
+              onClick={handleDismissScrollCta}
+              tabIndex={showScrollCta ? 0 : -1}
+              aria-label="Đóng thanh mời nhận bản tin"
+              className="min-h-[44px] min-w-[44px] lg:min-h-0 lg:min-w-0 lg:w-8 lg:h-8 inline-flex items-center justify-center text-[#A8AAAD] hover:text-[#FFFFFF] transition-colors cursor-pointer"
+            >
+              <X className="w-4 h-4" aria-hidden="true" />
+            </button>
+          </div>
+        </div>
+      </aside>
     </div>
   );
 }

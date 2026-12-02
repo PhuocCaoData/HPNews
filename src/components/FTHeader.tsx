@@ -1017,7 +1017,7 @@ export function FTHeader({
                   <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
                 </a>
                 <a
-                  href={siteConfig.navLinks.openAccount.url}
+                  href={siteConfig.ctaLinks.drawer.openAccount}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="min-h-[44px] flex items-center gap-1 text-[#33302E] hover:text-[#0A5E66]"

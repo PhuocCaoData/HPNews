@@ -1079,7 +1079,17 @@ export const siteConfig = {
         campaign: 'deep_dive',
         content: 'drawer_chuyen_sau',
       }),
+      openAccount: buildTrackedUrl('https://zalo.me/0359545097?intent=open_account', {
+        medium: 'drawer',
+        campaign: 'account_opening',
+        content: 'drawer_mo_tai_khoan',
+      }),
     },
+    articleScrollCta: buildTrackedUrl(substackUrl, {
+      medium: 'article_scroll_cta',
+      campaign: 'sunday_briefing',
+      content: 'scroll_65_bar',
+    }),
   },
 
   navLinks: {
