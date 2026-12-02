@@ -131,6 +131,7 @@ function ChartMiniGraphic({
 
   const displayIdx = activeIndex !== null ? activeIndex : points.length - 1;
   const activePt = points[displayIdx];
+  const baselineY = points[0].y;
   const sliceW = plotW / Math.max(points.length, 1);
   const tooltipAlignClass =
     activeIndex === null
@@ -146,9 +147,15 @@ function ChartMiniGraphic({
       className="relative w-full bg-[#1E222A] border border-[#51555C] p-2 select-none"
       onMouseLeave={() => setActiveIndex(null)}
     >
-      <div className="flex items-center justify-between gap-2 mb-1 text-[10px] font-mono text-[#A8AAAD] tabular-nums">
+      <div className="flex items-center justify-between gap-2 mb-0.5 text-[10px] font-mono text-[#A8AAAD] tabular-nums">
         <span>{timeframe}</span>
         <span>{updatedLabel ? `Cập nhật ${updatedLabel}` : symbol}</span>
+      </div>
+
+      <div className="flex items-center justify-end gap-1.5 mb-1 text-[10px] font-mono text-[#A8AAAD] tabular-nums">
+        <span>Max {formatSeriesValue(maxVal)}</span>
+        <span aria-hidden="true">·</span>
+        <span>Min {formatSeriesValue(minVal)}</span>
       </div>
 
       <div className="relative">
@@ -161,6 +168,16 @@ function ChartMiniGraphic({
           <line x1="0" y1="16" x2={width} y2="16" stroke="#51555C" strokeWidth="0.6" strokeDasharray="2 3" />
           <line x1="0" y1="32" x2={width} y2="32" stroke="#51555C" strokeWidth="0.6" strokeDasharray="2 3" />
           <line x1="0" y1="48" x2={width} y2="48" stroke="#51555C" strokeWidth="0.6" strokeDasharray="2 3" />
+          <line
+            x1="0"
+            y1={baselineY}
+            x2={width}
+            y2={baselineY}
+            stroke="#A8AAAD"
+            strokeOpacity="0.45"
+            strokeWidth="0.75"
+            strokeDasharray="3 3"
+          />
 
           <path d={areaPath} fill={strokeColor} fillOpacity="0.09" />
           <path
@@ -251,11 +268,16 @@ export function FTFrontPage({
   const [archiveVisibleCount, setArchiveVisibleCount] = useState(
     INITIAL_ARCHIVE_VISIBLE
   );
+  const [selectedTopicTag, setSelectedTopicTag] = useState<string>('ALL');
 
   useEffect(() => {
     setIndustryTimeRange('180d');
     setArchiveVisibleCount(INITIAL_ARCHIVE_VISIBLE);
   }, [selectedIndustryId]);
+
+  useEffect(() => {
+    setSelectedTopicTag('ALL');
+  }, [activeSection, searchQuery]);
 
   const isIndustryTab = activeSection === 'Ngành' && searchQuery.trim().length === 0;
   const isFilteredView =
@@ -291,8 +313,63 @@ export function FTFrontPage({
 
   // SECTION OR SEARCH FILTERED VIEW (in-place without reload)
   if (isFilteredView) {
-    const leadFiltered = filteredArticles[0];
-    const remainingFiltered = filteredArticles.slice(1);
+    const isPillarCategory =
+      !searchQuery.trim() && (activeSection === 'Vĩ mô' || activeSection === 'Cổ phiếu');
+
+    const topicTags: string[] = (() => {
+      if (!isPillarCategory) return [];
+      const seen = new Set<string>();
+      for (const item of filteredArticles) {
+        if (activeSection === 'Cổ phiếu' && item.chartSymbol) {
+          const ticker = item.chartSymbol.split('·')[0].trim().replace(/^[^:]+:/, '');
+          if (ticker) seen.add(ticker);
+        }
+        const parts = item.kicker
+          .split('·')
+          .map((p) => p.trim())
+          .filter((p) => p && p !== activeSection && p !== 'The Big Read');
+        for (const p of parts) seen.add(p);
+      }
+      return Array.from(seen).slice(0, 6);
+    })();
+
+    const topicFilteredArticles =
+      selectedTopicTag === 'ALL'
+        ? filteredArticles
+        : filteredArticles.filter((item) => {
+            const haystack = `${item.kicker} ${item.chartSymbol ?? ''} ${item.title}`.toLowerCase();
+            return haystack.includes(selectedTopicTag.toLowerCase());
+          });
+
+    const leadFiltered = topicFilteredArticles[0];
+    const remainingFiltered = topicFilteredArticles.slice(1);
+
+    const cyclicalRelatedArticles: FTArticle[] = (() => {
+      if (!isPillarCategory) return [];
+      const shownIds = new Set(topicFilteredArticles.map((a) => a.id));
+      const byId = new Map(siteConfig.articles.map((a) => [a.id, a]));
+      const collected: FTArticle[] = [];
+
+      for (const item of filteredArticles) {
+        for (const relId of item.relatedIds) {
+          const found = byId.get(relId);
+          if (found && !shownIds.has(found.id) && !collected.some((c) => c.id === found.id)) {
+            collected.push(found);
+          }
+        }
+      }
+
+      if (collected.length < 3) {
+        for (const candidate of siteConfig.articles) {
+          if (collected.length >= 3) break;
+          if (!shownIds.has(candidate.id) && !collected.some((c) => c.id === candidate.id)) {
+            collected.push(candidate);
+          }
+        }
+      }
+
+      return collected.slice(0, 3);
+    })();
 
     return (
       <section className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 py-8">
@@ -309,7 +386,7 @@ export function FTFrontPage({
             <p className="mt-1 text-xs text-[#66605C]">
               Hiển thị{' '}
               <span className="font-mono font-semibold text-[#33302E] tabular-nums">
-                {filteredArticles.length}
+                {topicFilteredArticles.length}
               </span>{' '}
               bài viết
               {activeSection !== 'Trang chủ' && searchQuery.trim()
@@ -322,15 +399,54 @@ export function FTFrontPage({
           <button
             type="button"
             onClick={onResetFilters}
-            className="px-4 py-2 text-xs font-semibold bg-[#262A33] hover:bg-[#515257] text-[#FFFFFF] transition-colors cursor-pointer whitespace-nowrap"
+            className="min-h-[44px] lg:min-h-0 px-4 py-2 text-xs font-semibold bg-[#262A33] hover:bg-[#515257] text-[#FFFFFF] transition-colors cursor-pointer whitespace-nowrap"
           >
             ← Quay lại Trang chủ
           </button>
         </div>
 
+        {isPillarCategory && topicTags.length > 0 && (
+          <div
+            role="group"
+            aria-label={`Lọc nhanh theo chủ đề ${activeSection}`}
+            className="mt-4 pb-4 border-b border-[#E6D9CE] flex items-center gap-2 overflow-x-auto ft-no-scrollbar"
+          >
+            <button
+              type="button"
+              aria-pressed={selectedTopicTag === 'ALL'}
+              onClick={() => setSelectedTopicTag('ALL')}
+              className={`shrink-0 whitespace-nowrap min-h-[44px] lg:min-h-0 px-3 lg:px-2.5 py-2 lg:py-1 text-xs transition-colors cursor-pointer border ${
+                selectedTopicTag === 'ALL'
+                  ? 'bg-[#0A5E66] text-[#FFFFFF] border-[#0A5E66] font-semibold'
+                  : 'bg-[#FFF1E5] text-[#66605C] border-[#CCC1B7] hover:border-[#0A5E66] hover:text-[#33302E] font-medium'
+              }`}
+            >
+              Tất cả ({filteredArticles.length})
+            </button>
+            {topicTags.map((tag) => {
+              const active = selectedTopicTag === tag;
+              return (
+                <button
+                  key={tag}
+                  type="button"
+                  aria-pressed={active}
+                  onClick={() => setSelectedTopicTag(tag)}
+                  className={`shrink-0 whitespace-nowrap min-h-[44px] lg:min-h-0 px-3 lg:px-2.5 py-2 lg:py-1 text-xs transition-colors cursor-pointer border ${
+                    active
+                      ? 'bg-[#0A5E66] text-[#FFFFFF] border-[#0A5E66] font-semibold'
+                      : 'bg-[#FFF1E5] text-[#66605C] border-[#CCC1B7] hover:border-[#0A5E66] hover:text-[#33302E] font-medium'
+                  }`}
+                >
+                  {tag}
+                </button>
+              );
+            })}
+          </div>
+        )}
+
         <div className="mt-7 grid grid-cols-1 lg:grid-cols-12 gap-8">
           <div className="lg:col-span-8 lg:pr-8 lg:border-r lg:border-[#E6D9CE]">
-            {filteredArticles.length === 0 ? (
+            {topicFilteredArticles.length === 0 ? (
               <div className="bg-[#F2DFCE] border border-[#CCC1B7] p-8 text-center">
                 <p className="font-serif text-lg font-bold text-[#000000]">
                   Không tìm thấy bài viết phù hợp
@@ -440,6 +556,51 @@ export function FTFrontPage({
             </ol>
           </aside>
         </div>
+
+        {isPillarCategory && cyclicalRelatedArticles.length > 0 && (
+          <div className="mt-10 pt-8 border-t border-[#CCC1B7]">
+            <div className="flex flex-wrap items-baseline justify-between gap-2 pb-4 mb-6 border-b border-[#E6D9CE]">
+              <h2 className="font-serif text-xl font-bold text-[#000000]">
+                Bài phân tích liên quan theo chu kỳ
+              </h2>
+              <span className="text-xs font-mono text-[#66605C]">
+                Đọc nối tiếp · {activeSection}
+              </span>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+              {cyclicalRelatedArticles.map((related) => (
+                <article
+                  key={related.id}
+                  className="pb-5 border-b border-[#E6D9CE] min-w-0"
+                >
+                  <ArticleTrigger
+                    article={related}
+                    onOpenArticle={onOpenArticle}
+                    className="group w-full text-left cursor-pointer"
+                  >
+                    <p className="text-[11px] font-bold text-[#990F3D] truncate">
+                      {related.kicker}
+                    </p>
+                    <h3 className="mt-1.5 font-serif text-base font-bold leading-snug text-[#000000] group-hover:text-[#66605C] transition-colors line-clamp-2">
+                      {related.title}
+                    </h3>
+                    {related.summary && (
+                      <p className="mt-2 text-xs leading-relaxed text-[#66605C] line-clamp-2">
+                        {related.summary}
+                      </p>
+                    )}
+                    {related.date && (
+                      <time className="mt-2 block text-[11px] text-[#66605C] font-mono tabular-nums">
+                        {related.date}
+                      </time>
+                    )}
+                  </ArticleTrigger>
+                </article>
+              ))}
+            </div>
+          </div>
+        )}
       </section>
     );
   }
