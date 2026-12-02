@@ -1,6 +1,63 @@
-import { useEffect, useRef, useState } from 'react';
+import { type ReactNode, useEffect, useMemo, useRef, useState } from 'react';
 import { ArrowUpRight, Menu, Search, X } from 'lucide-react';
 import { siteConfig, type NavSection } from '../config/siteConfig';
+import {
+  formatVietnameseDate,
+  loadStaticNews,
+  parseDateTimestamp,
+  stripHtmlTags,
+  type StaticNewsPayload,
+} from '../utils/staticNewsLoader';
+
+const QUICK_SEARCH_CHIPS = [
+  'HPG',
+  'Ngân hàng',
+  'Thép',
+  'Đầu tư công',
+  'Lãi suất',
+  'Tỷ giá',
+] as const;
+
+function normalizeSearchText(text: string): string {
+  return text
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/đ/g, 'd');
+}
+
+function renderHighlightedText(text: string, rawQuery: string): ReactNode {
+  const normQuery = normalizeSearchText(rawQuery.trim());
+  if (!normQuery) return text;
+
+  const chars = Array.from(text);
+  let normJoined = '';
+  const charStartIndex: number[] = [];
+
+  for (let i = 0; i < chars.length; i += 1) {
+    const normChar = normalizeSearchText(chars[i]);
+    for (let j = 0; j < normChar.length; j += 1) {
+      charStartIndex.push(i);
+    }
+    normJoined += normChar;
+  }
+
+  const matchStart = normJoined.indexOf(normQuery);
+  if (matchStart === -1) return text;
+
+  const origStart = charStartIndex[matchStart];
+  const origEnd = charStartIndex[matchStart + normQuery.length - 1] + 1;
+
+  return (
+    <>
+      {chars.slice(0, origStart).join('')}
+      <mark className="bg-[#F2DFCE] text-[#990F3D] font-bold px-0.5 rounded-[2px]">
+        {chars.slice(origStart, origEnd).join('')}
+      </mark>
+      {chars.slice(origEnd).join('')}
+    </>
+  );
+}
 
 interface FTHeaderProps {
   activeSection: NavSection;
@@ -13,6 +70,7 @@ interface FTHeaderProps {
   onSelectIndustry: (industryId: string) => void;
   onSearchChange: (query: string) => void;
   onToggleSearch: (open: boolean) => void;
+  onOpenArticle?: (articleId: string) => void;
   onGoHome: () => void;
 }
 
@@ -27,6 +85,7 @@ export function FTHeader({
   onSelectIndustry,
   onSearchChange,
   onToggleSearch,
+  onOpenArticle,
   onGoHome,
 }: FTHeaderProps) {
   const [drawerOpen, setDrawerOpen] = useState(false);
@@ -36,6 +95,8 @@ export function FTHeader({
   const [mobileNavIndustryOpen, setMobileNavIndustryOpen] = useState(false);
   const [drawerIndustryOpen, setDrawerIndustryOpen] = useState(false);
   const [stickyArticleTitle, setStickyArticleTitle] = useState('');
+  const [paletteQuery, setPaletteQuery] = useState(searchQuery);
+  const [staticNews, setStaticNews] = useState<StaticNewsPayload | null>(null);
 
   const searchInputRef = useRef<HTMLInputElement>(null);
   const desktopIndustryRef = useRef<HTMLDivElement>(null);
@@ -72,12 +133,124 @@ export function FTHeader({
   }, []);
 
   useEffect(() => {
-    if (searchOpen) {
-      requestAnimationFrame(() => {
-        searchInputRef.current?.focus();
+    const handleGlobalKeyDown = (event: KeyboardEvent) => {
+      if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'k') {
+        event.preventDefault();
+        setDrawerOpen(false);
+        setDesktopIndustryOpen(false);
+        setStickyIndustryOpen(false);
+        setMobileNavIndustryOpen(false);
+        onToggleSearch(!searchOpen);
+      } else if (event.key === 'Escape' && searchOpen) {
+        event.preventDefault();
+        onToggleSearch(false);
+      }
+    };
+    window.addEventListener('keydown', handleGlobalKeyDown);
+    return () => window.removeEventListener('keydown', handleGlobalKeyDown);
+  }, [searchOpen, onToggleSearch]);
+
+  useEffect(() => {
+    if (!searchOpen) return;
+    setPaletteQuery(searchQuery);
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+
+    requestAnimationFrame(() => {
+      searchInputRef.current?.focus();
+    });
+
+    if (!staticNews) {
+      loadStaticNews().then((data) => {
+        if (data) setStaticNews(data);
       });
     }
-  }, [searchOpen]);
+
+    return () => {
+      document.body.style.overflow = previousOverflow;
+    };
+  }, [searchOpen, searchQuery, staticNews]);
+
+  const industrySearchPool = useMemo(() => {
+    const industries = staticNews?.industries;
+    if (!industries) return [];
+
+    const feedById = new Map(siteConfig.industryFeeds.map((f) => [f.id, f]));
+    const rows: {
+      id: string;
+      industryId: string;
+      industryName: string;
+      tickers: string[];
+      title: string;
+      sourceName: string;
+      date: string;
+      url: string;
+      searchBlob: string;
+      ts: number;
+    }[] = [];
+
+    for (const [industryId, items] of Object.entries(industries)) {
+      if (!Array.isArray(items)) continue;
+      const meta = feedById.get(industryId);
+      const industryName = meta?.name ?? industryId;
+      const tickers = meta?.tickers ?? [];
+
+      for (const item of items) {
+        if (!item?.title) continue;
+        const cleanTitle = stripHtmlTags(item.title);
+        const ts = parseDateTimestamp(item.pubDate);
+        rows.push({
+          id: item.id,
+          industryId,
+          industryName,
+          tickers,
+          title: cleanTitle,
+          sourceName: stripHtmlTags(item.sourceName || '') || industryName,
+          date: formatVietnameseDate(ts) || item.pubDate || '',
+          url: item.url,
+          searchBlob: normalizeSearchText(
+            `${cleanTitle} ${industryName} ${tickers.join(' ')} ${item.sourceName ?? ''} ${item.excerpt ?? ''}`
+          ),
+          ts,
+        });
+      }
+    }
+
+    return rows.sort((a, b) => b.ts - a.ts);
+  }, [staticNews]);
+
+  const { matchedDeepDive, matchedIndustryNews, totalDeepDiveMatches, totalIndustryMatches } =
+    useMemo(() => {
+      const normQ = normalizeSearchText(paletteQuery.trim());
+      const deepDiveCandidates = siteConfig.articles;
+
+      if (!normQ) {
+        return {
+          matchedDeepDive: deepDiveCandidates.slice(0, 4),
+          matchedIndustryNews: industrySearchPool.slice(0, 6),
+          totalDeepDiveMatches: deepDiveCandidates.length,
+          totalIndustryMatches: industrySearchPool.length,
+        };
+      }
+
+      const deepDiveHits = deepDiveCandidates.filter((article) => {
+        const blob = normalizeSearchText(
+          `${article.title} ${article.kicker} ${article.summary} ${article.category} ${article.chartSymbol ?? ''}`
+        );
+        return blob.includes(normQ);
+      });
+
+      const industryHits = industrySearchPool.filter((row) =>
+        row.searchBlob.includes(normQ)
+      );
+
+      return {
+        matchedDeepDive: deepDiveHits.slice(0, 6),
+        matchedIndustryNews: industryHits.slice(0, 10),
+        totalDeepDiveMatches: deepDiveHits.length,
+        totalIndustryMatches: industryHits.length,
+      };
+    }, [paletteQuery, industrySearchPool]);
 
   useEffect(() => {
     if (!desktopIndustryOpen && !stickyIndustryOpen && !mobileNavIndustryOpen) return;
@@ -614,47 +787,6 @@ export function FTHeader({
             </div>
           )}
         </div>
-
-        {/* Expandable Inline Search Bar (when not in sticky compact bar) */}
-        {searchOpen && !isCompactSticky && (
-          <div className="bg-[#FFF1E5] border-b border-[#CCC1B7]">
-            <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 py-3">
-              <div className="max-w-2xl mx-auto flex items-center gap-3">
-                <div className="relative flex-1">
-                  <Search
-                    className="w-4 h-4 text-[#66605C] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"
-                    aria-hidden="true"
-                  />
-                  <input
-                    ref={searchInputRef}
-                    type="text"
-                    value={searchQuery}
-                    onChange={(e) => onSearchChange(e.target.value)}
-                    placeholder="Tìm kiếm bài phân tích theo tiêu đề, chuyên mục, mã cổ phiếu..."
-                    aria-label="Tìm kiếm bài viết HP News"
-                    className="w-full h-10 pl-9 pr-9 bg-[#FFFFFF] border border-[#CCC1B7] text-sm text-[#33302E] placeholder:text-[#66605C]/75 focus:border-[#0A5E66]"
-                  />
-                  {searchQuery && (
-                    <button
-                      type="button"
-                      onClick={() => onSearchChange('')}
-                      aria-label="Xóa từ khóa tìm kiếm"
-                      className="absolute right-2 top-1/2 -translate-y-1/2 p-1 text-[#66605C] hover:text-[#000000] cursor-pointer"
-                    >
-                      <X className="w-4 h-4" aria-hidden="true" />
-                    </button>
-                  )}
-                </div>
-
-                {searchQuery.trim() && (
-                  <span className="font-mono text-xs tabular-nums text-[#66605C] whitespace-nowrap shrink-0">
-                    {matchCount} kết quả
-                  </span>
-                )}
-              </div>
-            </div>
-          </div>
-        )}
       </header>
 
       {/* 3. STICKY COMPACT NAV (Appears smoothly on scroll past full Ticker + Masthead) */}
@@ -807,46 +939,6 @@ export function FTHeader({
               </a>
             </div>
           </div>
-
-          {/* Inline Search inside Compact Sticky Bar */}
-          {searchOpen && (
-            <div className="bg-[#FFF1E5] border-t border-[#CCC1B7]">
-              <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 py-2.5">
-                <div className="max-w-2xl mx-auto flex items-center gap-3">
-                  <div className="relative flex-1">
-                    <Search
-                      className="w-4 h-4 text-[#66605C] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"
-                      aria-hidden="true"
-                    />
-                    <input
-                      ref={searchInputRef}
-                      type="text"
-                      value={searchQuery}
-                      onChange={(e) => onSearchChange(e.target.value)}
-                      placeholder="Tìm kiếm bài viết theo tiêu đề, chuyên mục, mã cổ phiếu..."
-                      aria-label="Tìm kiếm bài viết HP News"
-                      className="w-full h-9 pl-9 pr-9 bg-[#FFFFFF] border border-[#CCC1B7] text-sm text-[#33302E] placeholder:text-[#66605C]/75 focus:border-[#0A5E66]"
-                    />
-                    {searchQuery && (
-                      <button
-                        type="button"
-                        onClick={() => onSearchChange('')}
-                        aria-label="Xóa từ khóa tìm kiếm"
-                        className="absolute right-2 top-1/2 -translate-y-1/2 p-1 text-[#66605C] hover:text-[#000000] cursor-pointer"
-                      >
-                        <X className="w-4 h-4" aria-hidden="true" />
-                      </button>
-                    )}
-                  </div>
-                  {searchQuery.trim() && (
-                    <span className="font-mono text-xs tabular-nums text-[#66605C] whitespace-nowrap shrink-0">
-                      {matchCount} kết quả
-                    </span>
-                  )}
-                </div>
-              </div>
-            </div>
-          )}
         </div>
       )}
 
@@ -1057,6 +1149,203 @@ export function FTHeader({
                   <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
                 </a>
               </div>
+            </div>
+          </div>
+        </div>
+      )}
+      {/* 5. COMMAND PALETTE SEARCH MODAL (Ctrl+K / Cmd+K) */}
+      {searchOpen && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label="Tìm kiếm tức thời HP News"
+          className="fixed inset-0 z-50 flex items-start justify-center p-2 sm:p-6 pt-3 sm:pt-14"
+        >
+          <div
+            className="fixed inset-0 bg-[#262A33]/60 backdrop-blur-[1px]"
+            onClick={() => onToggleSearch(false)}
+            aria-hidden="true"
+          />
+
+          <div className="relative z-10 w-full max-w-2xl bg-[#FFF1E5] border border-[#CCC1B7] shadow-[0_20px_50px_rgba(38,42,51,0.28)] flex flex-col max-h-[calc(100dvh-1.5rem)] sm:max-h-[82vh] overflow-hidden">
+            {/* Search Input Header */}
+            <div className="px-3 sm:px-4 py-2.5 border-b border-[#CCC1B7] bg-[#FFF1E5] flex items-center gap-2 shrink-0">
+              <Search className="w-4 h-4 text-[#66605C] shrink-0" aria-hidden="true" />
+              <input
+                ref={searchInputRef}
+                type="text"
+                value={paletteQuery}
+                onChange={(e) => setPaletteQuery(e.target.value)}
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter' && paletteQuery.trim()) {
+                    onSearchChange(paletteQuery.trim());
+                    onToggleSearch(false);
+                  }
+                }}
+                placeholder="Tìm mã cổ phiếu (HPG, MBB, GMD), ngành hoặc chủ đề..."
+                aria-label="Tìm kiếm bài viết HP News"
+                className="flex-1 min-w-0 min-h-[44px] bg-transparent text-sm text-[#000000] placeholder:text-[#66605C]/80 focus:outline-none"
+              />
+              {paletteQuery && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    setPaletteQuery('');
+                    searchInputRef.current?.focus();
+                  }}
+                  aria-label="Xóa từ khóa tìm kiếm"
+                  className="min-h-[44px] min-w-[44px] inline-flex items-center justify-center text-[#66605C] hover:text-[#000000] cursor-pointer shrink-0"
+                >
+                  <X className="w-4 h-4" aria-hidden="true" />
+                </button>
+              )}
+              <span className="hidden sm:inline-flex items-center px-1.5 py-0.5 text-[10px] font-mono text-[#66605C] border border-[#CCC1B7] bg-[#F2DFCE]/70 shrink-0">
+                ESC
+              </span>
+              <button
+                type="button"
+                onClick={() => onToggleSearch(false)}
+                aria-label="Đóng hộp thoại tìm kiếm"
+                className="min-h-[44px] min-w-[44px] inline-flex items-center justify-center text-[#33302E] hover:text-[#0A5E66] border-l border-[#E6D9CE] pl-2 cursor-pointer shrink-0"
+              >
+                <X className="w-5 h-5" aria-hidden="true" />
+              </button>
+            </div>
+
+            {/* Quick Search Chips */}
+            <div className="px-3 sm:px-4 py-2.5 border-b border-[#E6D9CE] bg-[#F2DFCE]/55 flex items-center gap-1.5 overflow-x-auto ft-no-scrollbar shrink-0">
+              <span className="text-[11px] font-mono text-[#66605C] shrink-0 mr-1">
+                Tìm nhanh:
+              </span>
+              {QUICK_SEARCH_CHIPS.map((chip) => {
+                const isSelected =
+                  normalizeSearchText(paletteQuery.trim()) === normalizeSearchText(chip);
+                return (
+                  <button
+                    key={chip}
+                    type="button"
+                    onClick={() => {
+                      setPaletteQuery(chip);
+                      searchInputRef.current?.focus();
+                    }}
+                    className={`shrink-0 whitespace-nowrap min-h-[36px] sm:min-h-0 px-2.5 py-1 text-xs transition-colors cursor-pointer border ${
+                      isSelected
+                        ? 'bg-[#0A5E66] text-[#FFFFFF] border-[#0A5E66] font-semibold'
+                        : 'bg-[#FFF1E5] text-[#33302E] border-[#CCC1B7] hover:border-[#0A5E66] hover:text-[#0A5E66] font-medium'
+                    }`}
+                  >
+                    {chip}
+                  </button>
+                );
+              })}
+            </div>
+
+            {/* Independent Scrollable Results */}
+            <div className="flex-1 min-h-0 overflow-y-auto overscroll-contain divide-y divide-[#E6D9CE]">
+              {/* Group 1: Phân tích chuyên sâu */}
+              <div className="p-3 sm:p-4">
+                <div className="flex items-center justify-between gap-2 pb-2 mb-2 border-b border-[#E6D9CE]">
+                  <p className="text-[11px] font-bold tracking-wider uppercase text-[#990F3D]">
+                    Phân tích chuyên sâu
+                  </p>
+                  <span className="text-[11px] font-mono text-[#66605C] tabular-nums">
+                    {totalDeepDiveMatches} bài
+                  </span>
+                </div>
+
+                {matchedDeepDive.length === 0 ? (
+                  <p className="py-2 text-xs text-[#66605C]">
+                    Không có bài phân tích chuyên sâu khớp từ khóa &ldquo;{paletteQuery}&rdquo;.
+                  </p>
+                ) : (
+                  <ul className="divide-y divide-[#E6D9CE]/70">
+                    {matchedDeepDive.map((article) => (
+                      <li key={article.id}>
+                        <button
+                          type="button"
+                          onClick={() => {
+                            onToggleSearch(false);
+                            if (onOpenArticle) {
+                              onOpenArticle(article.id);
+                            } else {
+                              onSearchChange(article.title);
+                            }
+                          }}
+                          className="w-full text-left py-2.5 hover:bg-[#F2DFCE]/60 px-2 -mx-2 transition-colors cursor-pointer"
+                        >
+                          <div className="flex items-center justify-between gap-2 text-[11px]">
+                            <span className="font-bold text-[#990F3D] truncate">
+                              {renderHighlightedText(article.kicker, paletteQuery)}
+                            </span>
+                            <span className="font-mono text-[#66605C] shrink-0 tabular-nums">
+                              {article.date}
+                            </span>
+                          </div>
+                          <p className="mt-0.5 font-serif text-sm font-bold leading-snug text-[#000000] line-clamp-2">
+                            {renderHighlightedText(article.title, paletteQuery)}
+                          </p>
+                        </button>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </div>
+
+              {/* Group 2: Kho tin 18 ngành */}
+              <div className="p-3 sm:p-4">
+                <div className="flex items-center justify-between gap-2 pb-2 mb-2 border-b border-[#E6D9CE]">
+                  <p className="text-[11px] font-bold tracking-wider uppercase text-[#0A5E66]">
+                    Kho tin 18 ngành
+                  </p>
+                  <span className="text-[11px] font-mono text-[#66605C] tabular-nums">
+                    {totalIndustryMatches} bản tin
+                  </span>
+                </div>
+
+                {matchedIndustryNews.length === 0 ? (
+                  <p className="py-2 text-xs text-[#66605C]">
+                    {staticNews
+                      ? `Không có bản tin ngành khớp từ khóa "${paletteQuery}".`
+                      : 'Đang nạp kho tin 18 ngành...'}
+                  </p>
+                ) : (
+                  <ul className="divide-y divide-[#E6D9CE]/70">
+                    {matchedIndustryNews.map((item) => (
+                      <li key={item.id}>
+                        <a
+                          href={item.url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          onClick={() => onToggleSearch(false)}
+                          className="block py-2.5 hover:bg-[#F2DFCE]/60 px-2 -mx-2 transition-colors"
+                        >
+                          <div className="flex items-center justify-between gap-2 text-[11px]">
+                            <span className="font-semibold text-[#0A5E66] truncate">
+                              {renderHighlightedText(item.industryName, paletteQuery)} ·{' '}
+                              <span className="text-[#990F3D]">{item.sourceName}</span>
+                            </span>
+                            <span className="font-mono text-[#66605C] shrink-0 tabular-nums">
+                              {item.date}
+                            </span>
+                          </div>
+                          <p className="mt-0.5 font-serif text-sm font-bold leading-snug text-[#000000] line-clamp-2">
+                            {renderHighlightedText(item.title, paletteQuery)}
+                          </p>
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </div>
+            </div>
+
+            {/* Footer Hint */}
+            <div className="px-3 sm:px-4 py-2 border-t border-[#CCC1B7] bg-[#F2DFCE]/65 flex items-center justify-between gap-2 text-[11px] text-[#66605C] shrink-0">
+              <span className="truncate">
+                Hỗ trợ gõ không dấu (vd: <span className="font-mono text-[#33302E]">ngan hang</span>,{' '}
+                <span className="font-mono text-[#33302E]">HPG</span>)
+              </span>
+              <span className="hidden sm:inline font-mono shrink-0">Ctrl+K / Cmd+K</span>
             </div>
           </div>
         </div>

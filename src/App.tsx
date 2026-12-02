@@ -162,6 +162,7 @@ export default function App() {
         onSelectIndustry={handleSelectIndustry}
         onSearchChange={handleSearchChange}
         onToggleSearch={setSearchOpen}
+        onOpenArticle={handleOpenArticle}
         onGoHome={handleGoHome}
       />
 
