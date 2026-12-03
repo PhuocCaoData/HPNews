@@ -1,0 +1,181 @@
+{
+  "updated_at": "2026-12-03T06:14:00.181557+00:00",
+  "disclaimer": "Thông tin chỉ mang tính chất tham khảo, nghiên cứu dữ liệu công khai và đối chiếu Thuyết minh BCTC lịch sử; KHÔNG phải khuyến nghị mua/bán hay tư vấn đầu tư chứng khoán.",
+  "items": [
+    {
+      "id": "08f9950038cae9bb498451d60f9c0659070779a7d98a31e08ed3f1a514661fd1",
+      "published_at": "2026-12-03T05:59:00+07:00",
+      "detected_at": "2026-12-03T06:13:54+00:00",
+      "source_name": "ChinhPhu-XayDungChinhSach",
+      "source_url": "https://xaydungchinhsach.chinhphu.vn/toan-van-nghi-quyet-ve-dot-pha-phat-trien-khoa-hoc-cong-nghe-doi-moi-sang-tao-va-chuyen-doi-so-quoc-gia-119241224180048642.htm",
+      "title": "TOÀN VĂN: Nghị quyết 57-NQ/TW về đột phá phát triển khoa học, công nghệ, đổi mới sáng tạo và chuyển đổi số quốc gia",
+      "sector": "Công nghệ & Viễn thông",
+      "tickers": [
+        "FPT"
+      ],
+      "impact_sign": "Mixed",
+      "exposure_snapshot": "FPT (2026Q3): Vay nợ 14.3 nghìn tỷ | Tồn kho N/A | XDCB 1.1 nghìn tỷ",
+      "citation": "(FPT, 2026Q3, Tr. 40)"
+    },
+    {
+      "id": "b68545549424a2e2bf27e5430a2e3f2a9e0586af771ff485c2d252bd6d74fc1d",
+      "published_at": "2026-12-02T17:29:00+07:00",
+      "detected_at": "2026-12-03T06:13:54+00:00",
+      "source_name": "ChinhPhu-KinhTe",
+      "source_url": "https://baochinhphu.vn/ubcknn-dua-ai-vao-he-thong-giam-sat-thi-truong-chung-khoan-102261202173139851.htm",
+      "title": "UBCKNN đưa AI vào hệ thống giám sát thị trường chứng khoán",
+      "sector": "Chứng khoán",
+      "tickers": [
+        "SSI"
+      ],
+      "impact_sign": "Mixed",
+      "exposure_snapshot": "SSI (2026Q3): Vay nợ 51.9 nghìn tỷ | Tồn kho N/A | XDCB 0.0 nghìn tỷ",
+      "citation": "(SSI, 2026Q3, Tr. 55)"
+    },
+    {
+      "id": "8a8c8b2e4f89075b792748343de8a7416dbaac4afe461e60d7db9186d267e18d",
+      "published_at": "2026-12-02T14:13:00+07:00",
+      "detected_at": "2026-12-03T06:13:54+00:00",
+      "source_name": "ChinhPhu-KinhTe",
+      "source_url": "https://baochinhphu.vn/tong-giam-doc-shb-danh-cong-tai-sgx-ghi-dau-thuong-vu-phat-hanh-trai-phieu-quoc-te-tai-singapore-102261202144355606.htm",
+      "title": "Tổng Giám đốc SHB đánh cồng tại SGX, ghi dấu thương vụ phát hành trái phiếu quốc tế tại Singapore",
+      "sector": "Chứng khoán",
+      "tickers": [
+        "SHB"
+      ],
+      "impact_sign": "Mixed",
+      "exposure_snapshot": "SHB (2026Q3): Dư nợ 670.3 nghìn tỷ | Nhóm 2: 1.39% | NPL: 2.22% | LLR: 33.4%",
+      "citation": "(SHB, 2026Q3, Tr. 27)"
+    },
+    {
+      "id": "b1f3359dda31a668228f72f1c2c30460f56e6ba4d7bde59aefb907bee2bf23cf",
+      "published_at": "2026-12-02T10:09:00+07:00",
+      "detected_at": "2026-12-03T06:13:54+00:00",
+      "source_name": "ChinhPhu-KinhTe",
+      "source_url": "https://baochinhphu.vn/ket-qua-cham-diem-giai-ngan-von-dau-tu-cong-den-het-thang-11-2026-102261202101010001.htm",
+      "title": "Kết quả chấm điểm giải ngân vốn đầu tư công đến hết tháng 11/2026",
+      "sector": "Thép & VLXD",
+      "tickers": [
+        "HPG"
+      ],
+      "impact_sign": "+",
+      "exposure_snapshot": "HPG (2026Q3): Vay nợ N/A | Tồn kho 47.0 nghìn tỷ | XDCB 16.1 nghìn tỷ",
+      "citation": "(HPG, 2026Q3, Tr. 17)"
+    },
+    {
+      "id": "e3da0575a9a950b3090e1a4ccc2aba33a879b539957d4cb50aa0f88225bfcc2c",
+      "published_at": "2026-12-01T10:38:00+07:00",
+      "detected_at": "2026-12-03T06:13:54+00:00",
+      "source_name": "ChinhPhu-KinhTe",
+      "source_url": "https://baochinhphu.vn/kinh-te-nong-nghiep-huu-co-go-diem-nghen-tu-vung-trong-tin-dung-va-thi-truong-102261201102109568.htm",
+      "title": "Kinh tế nông nghiệp hữu cơ: Gỡ 'điểm nghẽn' từ vùng trồng, tín dụng và thị trường",
+      "sector": "Ngân hàng",
+      "tickers": [
+        "ACB",
+        "CTG",
+        "MBB",
+        "TCB"
+      ],
+      "impact_sign": "Mixed",
+      "exposure_snapshot": "ACB (2026Q3): Dư nợ N/A | Nhóm 2: N/A | NPL: N/A | LLR: N/A ; CTG (2026Q3): Dư nợ 2,141.5 nghìn tỷ | Nhóm 2: 1.08% | NPL: 1.20% | LLR: N/A ; MBB (2026Q3): Dư nợ 1,288.1 nghìn tỷ | Nhóm 2: 1.32% | NPL: 1.67% | LLR: 84.7% ; TCB (2026Q3): Dư nợ 868.5 nghìn tỷ | Nhóm 2: 0.88% | NPL: 1.27% | LLR: 107.1%",
+      "citation": "(ACB, 2026Q3, Tr. N/A); (CTG, 2026Q3, Tr. 40); (MBB, 2026Q3, Tr. 31); (TCB, 2026Q3, Tr. 47)"
+    },
+    {
+      "id": "200ba4b24b9624618248cafdf2c312df42d75ae749cb447cdec5cec9a4397a37",
+      "published_at": "2026-12-01T09:07:00+07:00",
+      "detected_at": "2026-12-03T06:13:54+00:00",
+      "source_name": "ChinhPhu-KinhTe",
+      "source_url": "https://baochinhphu.vn/thanh-lap-hoi-dong-tham-dinh-dieu-chinh-quy-hoach-dien-viii-102261201080348311.htm",
+      "title": "Thành lập Hội đồng thẩm định điều chỉnh Quy hoạch điện VIII",
+      "sector": "Điện & Năng lượng",
+      "tickers": [
+        "GAS",
+        "BSR"
+      ],
+      "impact_sign": "Mixed",
+      "exposure_snapshot": "GAS (2026Q3): Vay nợ 13.4 nghìn tỷ | Tồn kho 2.8 nghìn tỷ | XDCB N/A ; BSR (2026Q2): Vay nợ 12.8 nghìn tỷ | Tồn kho 1.7 nghìn tỷ | XDCB 2.2 nghìn tỷ",
+      "citation": "(GAS, 2026Q3, Tr. 29); (BSR, 2026Q2, Tr. 37)"
+    },
+    {
+      "id": "230c2aeabb56b34e5302f1b5d3e612101c81ad2f06897be21c3804c9b178db47",
+      "published_at": "2026-12-03T12:37:56+07:00",
+      "detected_at": "2026-12-03T06:13:54+00:00",
+      "source_name": "TBTC-TaiChinh",
+      "source_url": "https://thoibaotaichinhvietnam.vn/ngan-hang-chu-dong-ha-lai-suat-tiep-suc-tang-truong-kinh-te-207914.html",
+      "title": "Ngân hàng chủ động hạ lãi suất tiếp sức tăng trưởng kinh tế",
+      "sector": "Ngân hàng",
+      "tickers": [
+        "ACB",
+        "CTG",
+        "MBB",
+        "TCB"
+      ],
+      "impact_sign": "+",
+      "exposure_snapshot": "ACB (2026Q3): Dư nợ N/A | Nhóm 2: N/A | NPL: N/A | LLR: N/A ; CTG (2026Q3): Dư nợ 2,141.5 nghìn tỷ | Nhóm 2: 1.08% | NPL: 1.20% | LLR: N/A ; MBB (2026Q3): Dư nợ 1,288.1 nghìn tỷ | Nhóm 2: 1.32% | NPL: 1.67% | LLR: 84.7% ; TCB (2026Q3): Dư nợ 868.5 nghìn tỷ | Nhóm 2: 0.88% | NPL: 1.27% | LLR: 107.1%",
+      "citation": "(ACB, 2026Q3, Tr. N/A); (CTG, 2026Q3, Tr. 40); (MBB, 2026Q3, Tr. 31); (TCB, 2026Q3, Tr. 47)"
+    },
+    {
+      "id": "cd30de399aade10f4d20421db885db6456e8d690dc186d8384f98b4c6545fd55",
+      "published_at": "2026-12-03T11:06:01+07:00",
+      "detected_at": "2026-12-03T06:13:54+00:00",
+      "source_name": "TBTC-TaiChinh",
+      "source_url": "https://thoibaotaichinhvietnam.vn/von-dau-tu-cong-chua-phan-bo-diem-nghen-tu-khau-chuan-bi-du-an-207760-207760.html",
+      "title": "Vốn đầu tư công chưa phân bổ Điểm nghẽn từ khâu chuẩn bị dự án",
+      "sector": "Thép & VLXD",
+      "tickers": [
+        "HPG"
+      ],
+      "impact_sign": "Mixed",
+      "exposure_snapshot": "HPG (2026Q3): Vay nợ N/A | Tồn kho 47.0 nghìn tỷ | XDCB 16.1 nghìn tỷ",
+      "citation": "(HPG, 2026Q3, Tr. 17)"
+    },
+    {
+      "id": "f55dab01ad5d482818df78fc8a48c0c5d0754f11ab5fe1451005c2f7e74660e6",
+      "published_at": "2026-12-03T11:04:34+07:00",
+      "detected_at": "2026-12-03T06:13:54+00:00",
+      "source_name": "TBTC-TaiChinh",
+      "source_url": "https://thoibaotaichinhvietnam.vn/thi-truong-chung-khoan-tim-dong-luc-phuc-hoi-tu-vung-dinh-gia-thap-207859-207859.html",
+      "title": "Thị trường chứng khoán tìm động lực phục hồi từ vùng định giá thấp",
+      "sector": "Chứng khoán",
+      "tickers": [
+        "SSI"
+      ],
+      "impact_sign": "Mixed",
+      "exposure_snapshot": "SSI (2026Q3): Vay nợ 51.9 nghìn tỷ | Tồn kho N/A | XDCB 0.0 nghìn tỷ",
+      "citation": "(SSI, 2026Q3, Tr. 55)"
+    },
+    {
+      "id": "8a5cff9fa2a7e9ed4f51305d936719c244766182a402a624dc3a530d5b835621",
+      "published_at": "2026-12-03T11:03:45+07:00",
+      "detected_at": "2026-12-03T06:13:54+00:00",
+      "source_name": "TBTC-TaiChinh",
+      "source_url": "https://thoibaotaichinhvietnam.vn/chung-khoan-cho-gio-dong-207728-207728.html",
+      "title": "Chứng khoán chờ gió Đông",
+      "sector": "Chứng khoán",
+      "tickers": [
+        "SSI"
+      ],
+      "impact_sign": "Mixed",
+      "exposure_snapshot": "SSI (2026Q3): Vay nợ 51.9 nghìn tỷ | Tồn kho N/A | XDCB 0.0 nghìn tỷ",
+      "citation": "(SSI, 2026Q3, Tr. 55)"
+    },
+    {
+      "id": "94e40718f82436318420a1ed23448bc967349f7992b5b502c87d8590bc28e50f",
+      "published_at": "2026-12-03T09:30:26+07:00",
+      "detected_at": "2026-12-03T06:13:54+00:00",
+      "source_name": "TBTC-TaiChinh",
+      "source_url": "https://thoibaotaichinhvietnam.vn/ty-gia-usd-hom-nay-3-12-usd-ngan-hang-tang-manh-toi-200-dong-dxy-ap-sat-105-diem-truoc-du-lieu-viec-lam-my-207892.html",
+      "title": "Tỷ giá USD hôm nay 3 12 USD ngân hàng tăng mạnh tới 200 đồng DXY áp sát 105 điểm trước dữ liệu việc làm Mỹ",
+      "sector": "Ngân hàng",
+      "tickers": [
+        "ACB",
+        "CTG",
+        "MBB",
+        "TCB"
+      ],
+      "impact_sign": "Mixed",
+      "exposure_snapshot": "ACB (2026Q3): Dư nợ N/A | Nhóm 2: N/A | NPL: N/A | LLR: N/A ; CTG (2026Q3): Dư nợ 2,141.5 nghìn tỷ | Nhóm 2: 1.08% | NPL: 1.20% | LLR: N/A ; MBB (2026Q3): Dư nợ 1,288.1 nghìn tỷ | Nhóm 2: 1.32% | NPL: 1.67% | LLR: 84.7% ; TCB (2026Q3): Dư nợ 868.5 nghìn tỷ | Nhóm 2: 0.88% | NPL: 1.27% | LLR: 107.1%",
+      "citation": "(ACB, 2026Q3, Tr. N/A); (CTG, 2026Q3, Tr. 40); (MBB, 2026Q3, Tr. 31); (TCB, 2026Q3, Tr. 47)"
+    }
+  ]
+}
