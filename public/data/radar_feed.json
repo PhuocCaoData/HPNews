@@ -1,7 +1,22 @@
 {
-  "updated_at": "2026-12-03T09:56:32.863187+00:00",
+  "updated_at": "2026-12-03T10:51:23.829995+00:00",
   "disclaimer": "Thông tin chỉ mang tính chất tham khảo, nghiên cứu dữ liệu công khai và đối chiếu Thuyết minh BCTC lịch sử; KHÔNG phải khuyến nghị mua/bán hay tư vấn đầu tư chứng khoán.",
   "items": [
+    {
+      "id": "cc29d193c3a785c00fe3d935ebbd3cc128233b374359c1b46859126c484fbe80",
+      "published_at": "2026-12-03T17:50:21+07:00",
+      "detected_at": "2026-12-03T10:51:18+00:00",
+      "source_name": "TBTC-TaiChinh",
+      "source_url": "https://thoibaotaichinhvietnam.vn/chung-khoan-ngay-3-12-co-phieu-von-hoa-lon-gay-suc-ep-vn-index-lui-ve-duoi-moc-1-650-diem-207945.html",
+      "title": "Chứng khoán ngày 3 12 Cổ phiếu vốn hóa lớn gây sức ép VN Index lùi về dưới mốc 1 650 điểm",
+      "sector": "Chứng khoán",
+      "tickers": [
+        "SSI"
+      ],
+      "impact_sign": "Mixed",
+      "exposure_snapshot": "SSI (2026Q3): Vay nợ 51.9 nghìn tỷ | Tồn kho N/A | XDCB 0.0 nghìn tỷ",
+      "citation": "(SSI, 2026Q3, Tr. 55)"
+    },
     {
       "id": "01f96496365d47c90fc2b034550e27e15055688473d16e990788693fe6347515",
       "published_at": "2026-12-03T16:41:08+07:00",
