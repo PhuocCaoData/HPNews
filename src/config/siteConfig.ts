@@ -73,6 +73,41 @@ export interface IndustryFeed {
   intlQuery?: string;
 }
 
+export interface DailyWatchlistSymbol {
+  ticker: string;
+  tvSymbol: string;
+  displayName: string;
+}
+
+export interface DailyWatchlistGroup {
+  id: string;
+  label: string;
+  symbols: readonly DailyWatchlistSymbol[];
+}
+
+export interface ChartPresetItem {
+  symbol: string;
+  label: string;
+  subtitle: string;
+  dateRange?: '1D' | '1M' | '3M' | '12M' | '60M' | 'ALL';
+}
+
+export interface SectorChartPreset {
+  id: string;
+  name: string;
+  industryIds: readonly string[];
+  items: readonly ChartPresetItem[];
+}
+
+export interface ChartPresetsConfig {
+  macro: {
+    label: string;
+    subtitle: string;
+    items: readonly ChartPresetItem[];
+  };
+  sectors: readonly SectorChartPreset[];
+}
+
 export interface FTArticle {
   id: string;
   slug: string;
@@ -987,6 +1022,169 @@ export const editorsPicks: FTArticle[] = [
   },
 ];
 
+const HNX_TICKERS = new Set(['PVS', 'VGS', 'LAS', 'TNG', 'MBS', 'NTP', 'SLS']);
+const UPCOM_TICKERS = new Set(['ACV', 'BSR', 'VGT', 'QNS', 'MML', 'DDV', 'VEA']);
+
+function formatVietnamSymbol(ticker: string): string {
+  const code = ticker.trim().toUpperCase();
+  if (HNX_TICKERS.has(code)) return `HNX:${code}`;
+  if (UPCOM_TICKERS.has(code)) return `UPCOM:${code}`;
+  return `HOSE:${code}`;
+}
+
+export const chartPresets: ChartPresetsConfig = {
+  macro: {
+    label: 'Vĩ mô',
+    subtitle: 'Chỉ số Vĩ mô cập nhật hằng ngày',
+    items: [
+      {
+        symbol: 'FX_IDC:USDVND',
+        label: 'Tỷ giá USD/VND',
+        subtitle: 'Ngoại hối · Liên ngân hàng',
+      },
+      {
+        symbol: 'CAPITALCOM:DXY',
+        label: 'Chỉ số USD DXY',
+        subtitle: 'Sức mạnh đồng Đô la Mỹ',
+      },
+      {
+        symbol: 'FRED:DGS10',
+        label: 'Lợi suất TPCP Mỹ 10Y',
+        subtitle: 'Chi phí vốn chuẩn toàn cầu',
+        dateRange: '12M',
+      },
+      {
+        symbol: 'TVC:UKOIL',
+        label: 'Dầu Brent',
+        subtitle: 'Năng lượng · Hàng hóa quốc tế',
+      },
+    ],
+  },
+  sectors: [
+    {
+      id: 'ngan-hang',
+      name: 'Ngân hàng',
+      industryIds: ['ngan-hang'],
+      items: [
+        { symbol: 'HOSE:VCB', label: 'Vietcombank', subtitle: 'Ngân hàng TMCP Ngoại thương' },
+        { symbol: 'HOSE:TCB', label: 'Techcombank', subtitle: 'Ngân hàng TMCP Kỹ thương' },
+        { symbol: 'HOSE:MBB', label: 'MB Bank', subtitle: 'Ngân hàng TMCP Quân đội' },
+        { symbol: 'HOSE:CTG', label: 'VietinBank', subtitle: 'Ngân hàng TMCP Công thương' },
+      ],
+    },
+    {
+      id: 'thep-vlxd',
+      name: 'Thép/VLXD',
+      industryIds: ['thep', 'xay-dung'],
+      items: [
+        { symbol: 'HOSE:HPG', label: 'Hòa Phát', subtitle: 'Thép xây dựng & HRC' },
+        { symbol: 'HOSE:HSG', label: 'Hoa Sen', subtitle: 'Tôn mạ & Ống thép' },
+        { symbol: 'HOSE:NKG', label: 'Thép Nam Kim', subtitle: 'Tôn mạ xuất khẩu' },
+        { symbol: 'HOSE:HT1', label: 'Xi măng Hà Tiên 1', subtitle: 'Vật liệu xây dựng' },
+      ],
+    },
+    {
+      id: 'bat-dong-san',
+      name: 'Bất động sản',
+      industryIds: ['bat-dong-san'],
+      items: [
+        { symbol: 'HOSE:VHM', label: 'Vinhomes', subtitle: 'Đại đô thị & Nhà ở' },
+        { symbol: 'HOSE:NLG', label: 'Nam Long', subtitle: 'Nhà ở vừa túi tiền' },
+        { symbol: 'HOSE:KDH', label: 'Khang Điền', subtitle: 'Bất động sản TP.HCM' },
+        { symbol: 'HOSE:PDR', label: 'Phát Đạt', subtitle: 'Phát triển dự án nhà ở' },
+      ],
+    },
+    {
+      id: 'chung-khoan',
+      name: 'Chứng khoán',
+      industryIds: ['chung-khoan'],
+      items: [
+        { symbol: 'HOSE:SSI', label: 'Chứng khoán SSI', subtitle: 'Môi giới & Cho vay margin' },
+        { symbol: 'HOSE:VCI', label: 'Vietcap', subtitle: 'Ngân hàng đầu tư & Khối ngoại' },
+        { symbol: 'HOSE:HCM', label: 'Chứng khoán HSC', subtitle: 'Môi giới tổ chức' },
+        { symbol: 'HOSE:VND', label: 'VNDirect', subtitle: 'Bán lẻ & Trái phiếu' },
+      ],
+    },
+    {
+      id: 'cong-nghe-logistics',
+      name: 'Công nghệ / Logistics',
+      industryIds: ['van-tai-bien', 'hang-khong'],
+      items: [
+        { symbol: 'HOSE:FPT', label: 'FPT Corp', subtitle: 'Công nghệ & Xuất khẩu phần mềm' },
+        { symbol: 'HOSE:CMG', label: 'CMC Corp', subtitle: 'Hạ tầng số & Viễn thông' },
+        { symbol: 'HOSE:GMD', label: 'Gemadept', subtitle: 'Cảng nước sâu & Logistics' },
+        { symbol: 'HOSE:HAH', label: 'Hải An', subtitle: 'Vận tải container' },
+      ],
+    },
+  ],
+};
+
+export function resolveSectorChartPreset(sectorOrIndustryId: string): SectorChartPreset | null {
+  const direct = chartPresets.sectors.find(
+    (preset) =>
+      preset.id === sectorOrIndustryId ||
+      preset.industryIds.includes(sectorOrIndustryId)
+  );
+  if (direct) return direct;
+
+  const feed = industryFeeds.find((item) => item.id === sectorOrIndustryId);
+  if (!feed) return null;
+
+  return {
+    id: feed.id,
+    name: feed.name,
+    industryIds: [feed.id],
+    items: feed.tickers.slice(0, 4).map((ticker) => ({
+      symbol: formatVietnamSymbol(ticker),
+      label: ticker,
+      subtitle: `Cổ phiếu ngành ${feed.name}`,
+    })),
+  };
+}
+
+export const dailyWatchlistGroups: readonly DailyWatchlistGroup[] = [
+  {
+    id: 'ngan-hang',
+    label: 'Ngân hàng',
+    symbols: [
+      { ticker: 'VCB', tvSymbol: 'HOSE:VCB', displayName: 'VCB · Vietcombank' },
+      { ticker: 'CTG', tvSymbol: 'HOSE:CTG', displayName: 'CTG · VietinBank' },
+      { ticker: 'MBB', tvSymbol: 'HOSE:MBB', displayName: 'MBB · MBBank' },
+      { ticker: 'TCB', tvSymbol: 'HOSE:TCB', displayName: 'TCB · Techcombank' },
+    ],
+  },
+  {
+    id: 'thep-vlxd',
+    label: 'Thép/VLXD',
+    symbols: [
+      { ticker: 'HPG', tvSymbol: 'HOSE:HPG', displayName: 'HPG · Hòa Phát' },
+      { ticker: 'HSG', tvSymbol: 'HOSE:HSG', displayName: 'HSG · Hoa Sen' },
+      { ticker: 'NKG', tvSymbol: 'HOSE:NKG', displayName: 'NKG · Nam Kim' },
+      { ticker: 'VCG', tvSymbol: 'HOSE:VCG', displayName: 'VCG · Vinaconex' },
+    ],
+  },
+  {
+    id: 'bat-dong-san',
+    label: 'BĐS',
+    symbols: [
+      { ticker: 'VHM', tvSymbol: 'HOSE:VHM', displayName: 'VHM · Vinhomes' },
+      { ticker: 'VIC', tvSymbol: 'HOSE:VIC', displayName: 'VIC · Vingroup' },
+      { ticker: 'NLG', tvSymbol: 'HOSE:NLG', displayName: 'NLG · Nam Long' },
+      { ticker: 'KDH', tvSymbol: 'HOSE:KDH', displayName: 'KDH · Khang Điền' },
+    ],
+  },
+  {
+    id: 'chung-khoan-cong-nghe',
+    label: 'Chứng khoán & Công nghệ',
+    symbols: [
+      { ticker: 'SSI', tvSymbol: 'HOSE:SSI', displayName: 'SSI · Chứng khoán SSI' },
+      { ticker: 'VCI', tvSymbol: 'HOSE:VCI', displayName: 'VCI · Vietcap' },
+      { ticker: 'HCM', tvSymbol: 'HOSE:HCM', displayName: 'HCM · Chứng khoán HSC' },
+      { ticker: 'FPT', tvSymbol: 'HOSE:FPT', displayName: 'FPT · Tập đoàn FPT' },
+    ],
+  },
+];
+
 export const siteConfig = {
   substackUrl,
   substackRssUrl,
@@ -1199,6 +1397,8 @@ export const siteConfig = {
     },
   ] as readonly IndustryGroup[],
   industryFeeds,
+  dailyWatchlistGroups,
+  chartPresets,
   fallbackArticles,
   editorsPicks,
 

@@ -1,7 +1,69 @@
 {
-  "updated_at": "2026-12-03T06:14:00.181557+00:00",
+  "updated_at": "2026-12-03T09:56:32.863187+00:00",
   "disclaimer": "Thông tin chỉ mang tính chất tham khảo, nghiên cứu dữ liệu công khai và đối chiếu Thuyết minh BCTC lịch sử; KHÔNG phải khuyến nghị mua/bán hay tư vấn đầu tư chứng khoán.",
   "items": [
+    {
+      "id": "01f96496365d47c90fc2b034550e27e15055688473d16e990788693fe6347515",
+      "published_at": "2026-12-03T16:41:08+07:00",
+      "detected_at": "2026-12-03T09:56:25+00:00",
+      "source_name": "TBTC-TaiChinh",
+      "source_url": "https://thoibaotaichinhvietnam.vn/chung-khoan-phai-sinh-ngay-3-12-chenh-lech-dao-chieu-sang-duong-207941.html",
+      "title": "Chứng khoán phái sinh ngày 3 12 Chênh lệch đảo chiều sang dương",
+      "sector": "Chứng khoán",
+      "tickers": [
+        "SSI"
+      ],
+      "impact_sign": "Mixed",
+      "exposure_snapshot": "SSI (2026Q3): Vay nợ 51.9 nghìn tỷ | Tồn kho N/A | XDCB 0.0 nghìn tỷ",
+      "citation": "(SSI, 2026Q3, Tr. 55)"
+    },
+    {
+      "id": "18f9d75a0737a0fe77cf629c03ee0619528643c04920fbb893d04a490aeb441b",
+      "published_at": "2026-12-03T15:08:17+07:00",
+      "detected_at": "2026-12-03T09:26:25+00:00",
+      "source_name": "TBTC-TaiChinh",
+      "source_url": "https://thoibaotaichinhvietnam.vn/bo-truong-bo-tai-chinh-ngo-van-tuan-doi-moi-co-che-ppp-de-thu-hut-dau-tu-cho-ha-tang-ket-noi-gms-207929.html",
+      "title": "Bộ trưởng Bộ Tài chính Ngô Văn Tuấn Đổi mới cơ chế PPP để thu hút đầu tư cho hạ tầng kết nối GMS",
+      "sector": "Thép & VLXD",
+      "tickers": [
+        "HPG"
+      ],
+      "impact_sign": "Mixed",
+      "exposure_snapshot": "HPG (2026Q3): Vay nợ N/A | Tồn kho 47.0 nghìn tỷ | XDCB 16.1 nghìn tỷ",
+      "citation": "(HPG, 2026Q3, Tr. 17)"
+    },
+    {
+      "id": "4ee171c378ca1eb651710e3b487c592354e10b1efeec1f17fef3160d9b046c83",
+      "published_at": "2026-12-03T14:15:08+07:00",
+      "detected_at": "2026-12-03T07:26:26+00:00",
+      "source_name": "TBTC-TaiChinh",
+      "source_url": "https://thoibaotaichinhvietnam.vn/thue-tinh-phu-tho-tang-cuong-phong-chong-gian-lan-mua-ban-su-dung-trai-phep-hoa-don-dien-tu-207918.html",
+      "title": "Thuế tỉnh Phú Thọ tăng cường phòng chống gian lận mua bán sử dụng trái phép hóa đơn điện tử",
+      "sector": "Bán lẻ & Tiêu dùng",
+      "tickers": [
+        "MSN",
+        "MWG",
+        "VNM"
+      ],
+      "impact_sign": "Mixed",
+      "exposure_snapshot": "MSN (2026Q3): Vay nợ 35.9 nghìn tỷ | Tồn kho 17.6 nghìn tỷ | XDCB 1.2 nghìn tỷ ; MWG (2026Q3): Vay nợ 29.9 nghìn tỷ | Tồn kho 35.8 nghìn tỷ | XDCB N/A ; VNM (2026Q3): Vay nợ 8.4 nghìn tỷ | Tồn kho 7.5 nghìn tỷ | XDCB 1.1 nghìn tỷ",
+      "citation": "(MSN, 2026Q3, Tr. 62); (MWG, 2026Q3, Tr. 37); (VNM, 2026Q3, Tr. 52)"
+    },
+    {
+      "id": "c7d975ed6883bfc989acf5f49ef77683290315a530a7298579e4a459560d9c5f",
+      "published_at": "2026-12-03T14:14:35+07:00",
+      "detected_at": "2026-12-03T07:26:26+00:00",
+      "source_name": "TBTC-TaiChinh",
+      "source_url": "https://thoibaotaichinhvietnam.vn/cham-diem-giai-ngan-dau-tu-cong-thang-11-mot-so-bo-nganh-dia-phuong-giai-ngan-chua-tot-207920.html",
+      "title": "Chấm điểm giải ngân đầu tư công tháng 11 Một số bộ ngành địa phương giải ngân chưa tốt",
+      "sector": "Thép & VLXD",
+      "tickers": [
+        "HPG"
+      ],
+      "impact_sign": "+",
+      "exposure_snapshot": "HPG (2026Q3): Vay nợ N/A | Tồn kho 47.0 nghìn tỷ | XDCB 16.1 nghìn tỷ",
+      "citation": "(HPG, 2026Q3, Tr. 17)"
+    },
     {
       "id": "08f9950038cae9bb498451d60f9c0659070779a7d98a31e08ed3f1a514661fd1",
       "published_at": "2026-12-03T05:59:00+07:00",

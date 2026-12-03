@@ -2,9 +2,11 @@ import { useEffect, useMemo, useState } from 'react';
 import { ArrowUpRight, Radio, RefreshCw } from 'lucide-react';
 import { siteConfig } from '../config/siteConfig';
 import { formatVnDateTime, type UseRadarFeedState } from '../hooks/useRadarFeed';
+import { radarItemToArchiveItem, type Archive7DaysScope } from '../utils/rolling7Days';
 
 interface LivePolicyRadarSectionProps {
   radarState: UseRadarFeedState;
+  onOpenArchive7Days?: (scope: Archive7DaysScope) => void;
 }
 
 function getImpactBadge(sign: string): { label: string; cls: string } {
@@ -13,7 +15,7 @@ function getImpactBadge(sign: string): { label: string; cls: string } {
   return { label: 'Mixed · Hỗn hợp', cls: 'bg-amber-50 text-amber-800 border-amber-300' };
 }
 
-export function LivePolicyRadarSection({ radarState }: LivePolicyRadarSectionProps) {
+export function LivePolicyRadarSection({ radarState, onOpenArchive7Days }: LivePolicyRadarSectionProps) {
   const { feed, loading, isRefreshing, error, errorDetail, lastCheckedAt, refresh } = radarState;
   const [activeSector, setActiveSector] = useState<string>('Tất cả');
 
@@ -24,22 +26,16 @@ export function LivePolicyRadarSection({ radarState }: LivePolicyRadarSectionPro
       const sec = it.sector || 'Vĩ mô & Chính sách';
       counts.set(sec, (counts.get(sec) ?? 0) + 1);
     }
-    return [
-      { name: 'Tất cả', count: items.length },
-      ...Array.from(counts.entries()).map(([name, count]) => ({ name, count })),
-    ];
+    return [{ name: 'Tất cả', count: items.length }, ...Array.from(counts.entries()).map(([name, count]) => ({ name, count }))];
   }, [feed]);
 
   useEffect(() => {
-    if (activeSector !== 'Tất cả' && !sectorTabs.some((t) => t.name === activeSector)) {
-      setActiveSector('Tất cả');
-    }
+    if (activeSector !== 'Tất cả' && !sectorTabs.some((t) => t.name === activeSector)) setActiveSector('Tất cả');
   }, [activeSector, sectorTabs]);
 
   const visibleItems = useMemo(() => {
     const items = feed?.items ?? [];
-    if (activeSector === 'Tất cả') return items;
-    return items.filter((it) => (it.sector || 'Vĩ mô & Chính sách') === activeSector);
+    return activeSector === 'Tất cả' ? items : items.filter((it) => (it.sector || 'Vĩ mô & Chính sách') === activeSector);
   }, [feed, activeSector]);
 
   const renderRefreshButton = (testId: string) => (
@@ -56,10 +52,7 @@ export function LivePolicyRadarSection({ radarState }: LivePolicyRadarSectionPro
   );
 
   return (
-    <section
-      aria-label="Live Policy-to-P&L Radar"
-      className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 py-9 border-b border-[#CCC1B7]"
-    >
+    <section aria-label="Live Policy-to-P&L Radar" className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 py-9 border-b border-[#CCC1B7]">
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 pb-4 border-b border-[#CCC1B7]">
         <div className="min-w-0">
           <p className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#990F3D]">
@@ -74,14 +67,30 @@ export function LivePolicyRadarSection({ radarState }: LivePolicyRadarSectionPro
             {lastCheckedAt ? ` · Kiểm tra lúc ${lastCheckedAt}` : ''}
           </p>
         </div>
-        <div className="self-start sm:self-auto shrink-0">{renderRefreshButton('radar-refresh-header')}</div>
+        <div className="flex flex-wrap items-center gap-2 self-start sm:self-auto shrink-0">
+          {onOpenArchive7Days && (
+            <button
+              type="button"
+              data-testid="archive-7d-radar"
+              onClick={() =>
+                onOpenArchive7Days({
+                  title: activeSector === 'Tất cả' ? 'Live Policy-to-P&L Radar' : `Live Policy-to-P&L Radar · ${activeSector}`,
+                  subtitle: 'Tín hiệu Chính sách & Phơi nhiễm BCTC',
+                  items: visibleItems.map(radarItemToArchiveItem),
+                })
+              }
+              className="min-h-[40px] px-3 py-2 inline-flex items-center text-xs font-semibold text-[#0A5E66] bg-[#F7E8D8] hover:bg-[#0A5E66] hover:text-[#FFFFFF] border border-[#0A5E66] transition-colors cursor-pointer whitespace-nowrap"
+            >
+              Xem thêm (7 ngày) →
+            </button>
+          )}
+          {renderRefreshButton('radar-refresh-header')}
+        </div>
       </div>
 
       {loading && !feed && !error && (
         <div className="mt-5 grid grid-cols-1 md:grid-cols-2 gap-4">
-          {[0, 1].map((k) => (
-            <div key={k} className="h-44 bg-[#F2E5D5] border border-[#E6D9CE] animate-pulse" />
-          ))}
+          {[0, 1].map((k) => <div key={k} className="h-44 bg-[#F2E5D5] border border-[#E6D9CE] animate-pulse" />)}
         </div>
       )}
 
@@ -90,11 +99,7 @@ export function LivePolicyRadarSection({ radarState }: LivePolicyRadarSectionPro
           <p className="text-sm font-semibold text-[#33302E]">
             Không thể tải dữ liệu Radar mới nhất — vui lòng bấm Làm mới ngay
           </p>
-          {errorDetail && (
-            <p className="text-[11px] font-mono text-[#990F3D] break-words">
-              Chi tiết kỹ thuật: {errorDetail}
-            </p>
-          )}
+          {errorDetail && <p className="text-[11px] font-mono text-[#990F3D] break-words">Chi tiết kỹ thuật: {errorDetail}</p>}
           <div className="pt-1 flex justify-center">{renderRefreshButton('radar-refresh-error')}</div>
         </div>
       )}
@@ -102,82 +107,48 @@ export function LivePolicyRadarSection({ radarState }: LivePolicyRadarSectionPro
       {!loading && !error && feed && (
         <>
           <div className="mt-4 -mx-4 px-4 sm:mx-0 sm:px-0 overflow-x-auto flex items-center gap-2 pb-1">
-            {sectorTabs.map((tab) => {
-              const active = activeSector === tab.name;
-              return (
-                <button
-                  key={tab.name}
-                  type="button"
-                  onClick={() => setActiveSector(tab.name)}
-                  className={`min-h-[38px] px-3 py-1.5 text-xs font-semibold whitespace-nowrap border transition-colors cursor-pointer shrink-0 ${
-                    active
-                      ? 'bg-[#262A33] text-[#FFFFFF] border-[#262A33]'
-                      : 'bg-[#F7E8D8] text-[#33302E] border-[#CCC1B7] hover:bg-[#F2DFCE]'
-                  }`}
-                >
-                  {tab.name} ({tab.count})
-                </button>
-              );
-            })}
+            {sectorTabs.map((tab) => (
+              <button
+                key={tab.name}
+                type="button"
+                onClick={() => setActiveSector(tab.name)}
+                className={`min-h-[38px] px-3 py-1.5 text-xs font-semibold whitespace-nowrap border transition-colors cursor-pointer shrink-0 ${
+                  activeSector === tab.name ? 'bg-[#262A33] text-[#FFFFFF] border-[#262A33]' : 'bg-[#F7E8D8] text-[#33302E] border-[#CCC1B7] hover:bg-[#F2DFCE]'
+                }`}
+              >
+                {tab.name} ({tab.count})
+              </button>
+            ))}
           </div>
 
           <div className="mt-5 grid grid-cols-1 md:grid-cols-2 gap-5">
             {visibleItems.map((item) => {
               const badge = getImpactBadge(item.impact_sign);
-              const snapshotLines = (item.exposure_snapshot || '')
-                .split(';')
-                .map((s) => s.trim())
-                .filter(Boolean);
+              const snapshotLines = (item.exposure_snapshot || '').split(';').map((s) => s.trim()).filter(Boolean);
               return (
-                <article
-                  key={item.id}
-                  className="min-w-0 bg-[#FDF7F1] border border-[#CCC1B7] p-4 sm:p-5 flex flex-col justify-between gap-3"
-                >
+                <article key={item.id} className="min-w-0 bg-[#FDF7F1] border border-[#CCC1B7] p-4 sm:p-5 flex flex-col justify-between gap-3">
                   <div className="min-w-0">
                     <div className="flex flex-wrap items-center justify-between gap-2">
-                      <span className={`px-2 py-0.5 text-[11px] font-bold border ${badge.cls}`}>
-                        {badge.label}
-                      </span>
-                      <time className="text-[11px] font-mono tabular-nums text-[#66605C]">
-                        {formatVnDateTime(item.published_at || item.detected_at)}
-                      </time>
+                      <span className={`px-2 py-0.5 text-[11px] font-bold border ${badge.cls}`}>{badge.label}</span>
+                      <time className="text-[11px] font-mono tabular-nums text-[#66605C]">{formatVnDateTime(item.published_at || item.detected_at)}</time>
                     </div>
-                    <h3 className="mt-2.5 font-serif text-base sm:text-lg font-bold leading-snug text-[#000000] break-words">
-                      {item.title}
-                    </h3>
+                    <h3 className="mt-2.5 font-serif text-base sm:text-lg font-bold leading-snug text-[#000000] break-words">{item.title}</h3>
                     {item.tickers.length > 0 && (
                       <div className="mt-2.5 flex flex-wrap gap-1.5">
                         {item.tickers.map((tk) => (
-                          <span
-                            key={tk}
-                            className="px-2 py-0.5 text-[11px] font-mono font-bold bg-[#F2DFCE] text-[#0A5E66] border border-[#D8C6B4]"
-                          >
-                            {tk}
-                          </span>
+                          <span key={tk} className="px-2 py-0.5 text-[11px] font-mono font-bold bg-[#F2DFCE] text-[#0A5E66] border border-[#D8C6B4]">{tk}</span>
                         ))}
                       </div>
                     )}
                     <div className="mt-3 p-3 bg-[#F7E8D8] border-l-[3px] border-[#0A5E66] space-y-1 overflow-hidden">
-                      {snapshotLines.length > 0 ? (
-                        snapshotLines.map((line, idx) => (
-                          <p key={idx} className="text-xs font-mono leading-relaxed text-[#33302E] break-words">
-                            {line}
-                          </p>
-                        ))
-                      ) : (
-                        <p className="text-xs font-mono text-[#66605C]">N/A</p>
-                      )}
+                      {snapshotLines.length > 0 ? snapshotLines.map((line, idx) => (
+                        <p key={idx} className="text-xs font-mono leading-relaxed text-[#33302E] break-words">{line}</p>
+                      )) : <p className="text-xs font-mono text-[#66605C]">N/A</p>}
                     </div>
                   </div>
-
                   <div className="pt-2.5 border-t border-[#E6D9CE] flex flex-wrap items-center justify-between gap-2 text-[11px] text-[#66605C]">
                     <span className="font-mono break-all">{item.citation}</span>
-                    <a
-                      href={item.source_url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1 font-semibold text-[#0A5E66] hover:underline shrink-0"
-                    >
+                    <a href={item.source_url} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 font-semibold text-[#0A5E66] hover:underline shrink-0">
                       <span>{item.source_name}</span>
                       <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
                     </a>

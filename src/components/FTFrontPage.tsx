@@ -1,16 +1,25 @@
 import { type FormEvent, type ReactNode, useEffect, useMemo, useState } from 'react';
-import { ArrowUpRight, BarChart3 } from 'lucide-react';
+import { ArrowLeft, ArrowUpRight, BarChart3 } from 'lucide-react';
 import {
   buildTrackedUrl,
+  resolveSectorChartPreset,
   siteConfig,
   type FTArticle,
   type NavSection,
 } from '../config/siteConfig';
 import { useIndustryFeed } from '../hooks/useIndustryFeed';
 import { useRadarFeed } from '../hooks/useRadarFeed';
-import { mergeSectorNews } from '../utils/mergeSectorNews';
+import { matchesIndustry, mergeSectorNews } from '../utils/mergeSectorNews';
+import {
+  articleToArchiveItem,
+  radarItemToArchiveItem,
+  type Archive7DaysScope,
+} from '../utils/rolling7Days';
+import { Archive7DaysDrawer } from './Archive7DaysDrawer';
 import { EditorialMedia } from './EditorialMedia';
+import { DailyStockPulseSection } from './DailyStockPulseSection';
 import { LivePolicyRadarSection } from './LivePolicyRadarSection';
+import { TradingViewMiniChart } from './TradingViewMiniChart';
 
 interface FTFrontPageProps {
   activeSection: NavSection;
@@ -88,174 +97,6 @@ function ArticleTrigger({
   );
 }
 
-function formatSeriesValue(value: number): string {
-  const hasDecimals = Math.abs(value) < 5000 && !Number.isInteger(value);
-  return value.toLocaleString('vi-VN', {
-    minimumFractionDigits: hasDecimals ? 2 : 0,
-    maximumFractionDigits: hasDecimals ? 2 : 0,
-  });
-}
-
-function ChartMiniGraphic({
-  series,
-  timeframe = '30 phiên',
-  updatedLabel,
-  isPositive,
-  symbol,
-}: {
-  series: number[];
-  timeframe?: string;
-  updatedLabel?: string;
-  isPositive: boolean;
-  symbol: string;
-}) {
-  const [activeIndex, setActiveIndex] = useState<number | null>(null);
-  const strokeColor = isPositive ? '#96CC28' : '#FF767C';
-
-  const safeSeries = series.length >= 2 ? series : [0, 0];
-  const minVal = Math.min(...safeSeries);
-  const maxVal = Math.max(...safeSeries);
-  const span = maxVal - minVal || 1;
-
-  const width = 200;
-  const height = 64;
-  const padX = 8;
-  const padY = 10;
-  const plotW = width - padX * 2;
-  const plotH = height - padY * 2;
-
-  const points = safeSeries.map((val, idx) => {
-    const x =
-      safeSeries.length === 1
-        ? width / 2
-        : padX + (idx / (safeSeries.length - 1)) * plotW;
-    const y = padY + (1 - (val - minVal) / span) * plotH;
-    return { x, y, val };
-  });
-
-  const linePath = points
-    .map((pt, idx) => `${idx === 0 ? 'M' : 'L'} ${pt.x.toFixed(2)} ${pt.y.toFixed(2)}`)
-    .join(' ');
-
-  const areaPath = `${linePath} L ${points[points.length - 1].x.toFixed(2)} ${height - 2} L ${points[0].x.toFixed(2)} ${height - 2} Z`;
-
-  const displayIdx = activeIndex !== null ? activeIndex : points.length - 1;
-  const activePt = points[displayIdx];
-  const baselineY = points[0].y;
-  const sliceW = plotW / Math.max(points.length, 1);
-  const tooltipAlignClass =
-    activeIndex === null
-      ? 'right-2'
-      : activePt.x < width * 0.35
-        ? 'left-2'
-        : activePt.x > width * 0.65
-          ? 'right-2'
-          : 'left-1/2 -translate-x-1/2';
-
-  return (
-    <div
-      className="relative w-full bg-[#1E222A] border border-[#51555C] p-2 select-none"
-      onMouseLeave={() => setActiveIndex(null)}
-    >
-      <div className="flex items-center justify-between gap-2 mb-0.5 text-[10px] font-mono text-[#A8AAAD] tabular-nums">
-        <span>{timeframe}</span>
-        <span>{updatedLabel ? `Cập nhật ${updatedLabel}` : symbol}</span>
-      </div>
-
-      <div className="flex items-center justify-end gap-1.5 mb-1 text-[10px] font-mono text-[#A8AAAD] tabular-nums">
-        <span>Max {formatSeriesValue(maxVal)}</span>
-        <span aria-hidden="true">·</span>
-        <span>Min {formatSeriesValue(minVal)}</span>
-      </div>
-
-      <div className="relative">
-        <svg
-          viewBox={`0 0 ${width} ${height}`}
-          role="img"
-          aria-label={`Biểu đồ ${symbol} khung ${timeframe}`}
-          className="w-full h-20 overflow-visible block touch-pan-y"
-        >
-          <line x1="0" y1="16" x2={width} y2="16" stroke="#51555C" strokeWidth="0.6" strokeDasharray="2 3" />
-          <line x1="0" y1="32" x2={width} y2="32" stroke="#51555C" strokeWidth="0.6" strokeDasharray="2 3" />
-          <line x1="0" y1="48" x2={width} y2="48" stroke="#51555C" strokeWidth="0.6" strokeDasharray="2 3" />
-          <line
-            x1="0"
-            y1={baselineY}
-            x2={width}
-            y2={baselineY}
-            stroke="#A8AAAD"
-            strokeOpacity="0.45"
-            strokeWidth="0.75"
-            strokeDasharray="3 3"
-          />
-
-          <path d={areaPath} fill={strokeColor} fillOpacity="0.09" />
-          <path
-            d={linePath}
-            fill="none"
-            stroke={strokeColor}
-            strokeWidth="2"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          />
-
-          {activeIndex !== null && (
-            <line
-              x1={activePt.x}
-              y1="4"
-              x2={activePt.x}
-              y2={height - 2}
-              stroke="#A8AAAD"
-              strokeWidth="0.8"
-              strokeDasharray="2 2"
-            />
-          )}
-
-          <circle
-            cx={activePt.x}
-            cy={activePt.y}
-            r={activeIndex !== null ? 3.5 : 2.8}
-            fill={strokeColor}
-            stroke="#1E222A"
-            strokeWidth="1.2"
-          />
-
-          {points.map((pt, idx) => (
-            <rect
-              key={idx}
-              x={Math.max(0, pt.x - sliceW / 2)}
-              y={0}
-              width={sliceW}
-              height={height}
-              fill="transparent"
-              className="cursor-crosshair"
-              onMouseEnter={() => setActiveIndex(idx)}
-              onClick={(e) => {
-                e.stopPropagation();
-                setActiveIndex(idx);
-              }}
-            />
-          ))}
-        </svg>
-
-        {activeIndex !== null && (
-          <div
-            className={`pointer-events-none absolute top-0.5 ${tooltipAlignClass} bg-[#262A33]/95 border border-[#51555C] px-1.5 py-0.5 text-[10px] font-mono text-[#FFFFFF] whitespace-nowrap tabular-nums z-10`}
-          >
-            <span className="text-[#A8AAAD]">#{activeIndex + 1}: </span>
-            <span className="font-semibold">{formatSeriesValue(activePt.val)}</span>
-          </div>
-        )}
-      </div>
-    </div>
-  );
-}
-
-function formatSignedPercent(changePercent: number): string {
-  const sign = changePercent > 0 ? '+' : '';
-  return `${sign}${changePercent.toFixed(2).replace('.', ',')}%`;
-}
-
 export function FTFrontPage({
   activeSection,
   selectedIndustryId,
@@ -279,6 +120,7 @@ export function FTFrontPage({
     INITIAL_ARCHIVE_VISIBLE
   );
   const [selectedTopicTag, setSelectedTopicTag] = useState<string>('ALL');
+  const [archiveScope, setArchiveScope] = useState<Archive7DaysScope | null>(null);
   const [readArticleIds, setReadArticleIds] = useState<Set<string>>(() => {
     try {
       const raw = window.localStorage.getItem(READ_INDUSTRY_IDS_KEY);
@@ -323,16 +165,56 @@ export function FTFrontPage({
     (activeSection !== 'Trang chủ' && activeSection !== 'Ngành') ||
     searchQuery.trim().length > 0;
 
+  const [chartSectorId, setChartSectorId] = useState<string | null>(() =>
+    isIndustryTab ? selectedIndustryId : null
+  );
+
+  useEffect(() => {
+    setChartSectorId(isIndustryTab ? selectedIndustryId : null);
+  }, [isIndustryTab, selectedIndustryId]);
+
+  const activeSectorChartPreset = useMemo(
+    () => (chartSectorId ? resolveSectorChartPreset(chartSectorId) : null),
+    [chartSectorId]
+  );
+
+  const activeChartItems = activeSectorChartPreset
+    ? activeSectorChartPreset.items
+    : siteConfig.chartPresets.macro.items;
+
+  const chartSectionSubtitle = activeSectorChartPreset
+    ? `Chỉ số & Cổ phiếu đại diện ngành ${activeSectorChartPreset.name}`
+    : siteConfig.chartPresets.macro.subtitle;
+
+  const isCustomSectorPreset =
+    activeSectorChartPreset !== null &&
+    !siteConfig.chartPresets.sectors.some((s) => s.id === activeSectorChartPreset.id);
+
   const selectedIndustry =
     siteConfig.industryFeeds.find((item) => item.id === selectedIndustryId) ??
     siteConfig.industryFeeds[0];
 
   const industryFeed = useIndustryFeed(selectedIndustry, isIndustryTab);
   const radarFeed = useRadarFeed();
+  const radarItems = radarFeed.feed?.items ?? [];
   const mergedIndustryArticles = useMemo(
-    () => mergeSectorNews(radarFeed.feed?.items ?? [], industryFeed.articles, selectedIndustry),
-    [radarFeed.feed, industryFeed.articles, selectedIndustry]
+    () => mergeSectorNews(radarItems, industryFeed.articles, selectedIndustry),
+    [radarItems, industryFeed.articles, selectedIndustry]
   );
+
+  const openIndustryArchive = () => {
+    const matchedRadar = radarItems
+      .filter((it) => matchesIndustry(it, selectedIndustry))
+      .map(radarItemToArchiveItem);
+    const staticItems = industryFeed.articles.map((a) =>
+      articleToArchiveItem(a, selectedIndustry.name)
+    );
+    setArchiveScope({
+      title: `Ngành ${selectedIndustry.name}`,
+      subtitle: selectedIndustry.tickers.join(' · '),
+      items: [...matchedRadar, ...staticItems],
+    });
+  };
 
   const handleSelectTimeRange = (range: IndustryTimeRange) => {
     setIndustryTimeRange(range);
@@ -440,13 +322,38 @@ export function FTFrontPage({
             </p>
           </div>
 
-          <button
-            type="button"
-            onClick={onResetFilters}
-            className="min-h-[44px] lg:min-h-0 px-4 py-2 text-xs font-semibold bg-[#262A33] hover:bg-[#515257] text-[#FFFFFF] transition-colors cursor-pointer whitespace-nowrap"
-          >
-            ← Quay lại Trang chủ
-          </button>
+          <div className="flex flex-wrap items-center gap-2">
+            <button
+              type="button"
+              data-testid="archive-7d-tab"
+              onClick={() => {
+                const scopedRadar =
+                  activeSection === 'Cổ phiếu'
+                    ? radarItems.filter((it) => it.tickers.length > 0)
+                    : radarItems;
+                setArchiveScope({
+                  title: searchQuery.trim()
+                    ? `Kết quả: "${searchQuery.trim()}"`
+                    : `Chuyên mục ${activeSection}`,
+                  subtitle: 'Tín hiệu Radar & bài viết trong 7 ngày',
+                  items: [
+                    ...scopedRadar.map(radarItemToArchiveItem),
+                    ...topicFilteredArticles.map((a) => articleToArchiveItem(a, activeSection)),
+                  ],
+                });
+              }}
+              className="min-h-[44px] lg:min-h-0 px-3.5 py-2 text-xs font-semibold text-[#0A5E66] bg-[#F7E8D8] hover:bg-[#0A5E66] hover:text-[#FFFFFF] border border-[#0A5E66] transition-colors cursor-pointer whitespace-nowrap"
+            >
+              Xem thêm (7 ngày) →
+            </button>
+            <button
+              type="button"
+              onClick={onResetFilters}
+              className="min-h-[44px] lg:min-h-0 px-4 py-2 text-xs font-semibold bg-[#262A33] hover:bg-[#515257] text-[#FFFFFF] transition-colors cursor-pointer whitespace-nowrap"
+            >
+              ← Quay lại Trang chủ
+            </button>
+          </div>
         </div>
 
         {isPillarCategory && topicTags.length > 0 && (
@@ -645,6 +552,11 @@ export function FTFrontPage({
             </div>
           </div>
         )}
+        <Archive7DaysDrawer
+          scope={archiveScope}
+          onClose={() => setArchiveScope(null)}
+          onOpenArticle={onOpenArticle}
+        />
       </section>
     );
   }
@@ -728,16 +640,6 @@ export function FTFrontPage({
     .filter((a) => a.isChartSpotlight)
     .slice(0, 4);
 
-  const band4ExcludedIds = new Set<string>([
-    ...heroUsedIds,
-    ...topStories.map((top) => top.id),
-    ...chartSpotlights.map((chart) => chart.id),
-  ]);
-
-  const band4Articles = siteConfig.fallbackArticles
-    .filter((a) => !band4ExcludedIds.has(a.id))
-    .slice(0, 3);
-
   const dedupedMostRead = (() => {
     const primary = mostReadArticles.filter((a) => !heroUsedIds.has(a.id));
     const usedMostReadIds = new Set(primary.map((a) => a.id));
@@ -793,6 +695,14 @@ export function FTFrontPage({
                   </button>
                 );
               })}
+              <button
+                type="button"
+                data-testid="archive-7d-industry-bar"
+                onClick={openIndustryArchive}
+                className="shrink-0 whitespace-nowrap min-h-[44px] lg:min-h-0 inline-flex items-center justify-center px-3 lg:px-2.5 py-2 lg:py-1 text-[11px] font-semibold bg-[#F7E8D8] text-[#0A5E66] border border-[#0A5E66] hover:bg-[#0A5E66] hover:text-[#FFFFFF] transition-colors cursor-pointer"
+              >
+                Xem thêm (7 ngày) →
+              </button>
             </div>
           </div>
         </section>
@@ -999,17 +909,37 @@ export function FTFrontPage({
 
           {/* RIGHT COLUMN (3 cols on Desktop, 3rd on Mobile): Editor's Picks */}
           <div className="order-3 lg:order-3 lg:col-span-3 lg:pl-6 flex flex-col">
-            <div className="pb-3 border-b border-[#CCC1B7] flex items-center justify-between">
+            <div className="pb-3 border-b border-[#CCC1B7] flex flex-wrap items-center justify-between gap-2">
               <h2 className="font-serif text-base font-bold text-[#000000]">
                 Editor&apos;s Picks
               </h2>
-              <button
-                type="button"
-                onClick={() => onSelectSection('Góc nhìn')}
-                className="min-h-[44px] lg:min-h-0 inline-flex items-center text-xs font-semibold text-[#0A5E66] hover:underline cursor-pointer"
-              >
-                Góc nhìn →
-              </button>
+              <div className="flex items-center gap-3">
+                <button
+                  type="button"
+                  data-testid="archive-7d-hero"
+                  onClick={() =>
+                    setArchiveScope({
+                      title: isIndustryTab
+                        ? `Ngành ${selectedIndustry.name}`
+                        : 'Tiêu điểm & Góc nhìn (7 ngày)',
+                      items: [
+                        ...radarItems.map(radarItemToArchiveItem),
+                        ...editorsPicks.map((a) => articleToArchiveItem(a, 'Góc nhìn')),
+                      ],
+                    })
+                  }
+                  className="min-h-[44px] lg:min-h-0 inline-flex items-center text-xs font-semibold text-[#990F3D] hover:underline cursor-pointer whitespace-nowrap"
+                >
+                  Xem thêm (7 ngày) →
+                </button>
+                <button
+                  type="button"
+                  onClick={() => onSelectSection('Góc nhìn')}
+                  className="min-h-[44px] lg:min-h-0 inline-flex items-center text-xs font-semibold text-[#0A5E66] hover:underline cursor-pointer"
+                >
+                  Góc nhìn →
+                </button>
+              </div>
             </div>
 
             {editorsPicks[0] && (
@@ -1105,9 +1035,19 @@ export function FTFrontPage({
             <h2 className="font-serif text-xl font-bold text-[#000000]">
               Kho Lưu Trữ Bản Tin Ngành (6 Tháng)
             </h2>
-            <span className="text-xs font-mono text-[#66605C] tabular-nums">
-              {selectedIndustry.name} · {archiveIndustryArticles.length} bản tin cũ hơn
-            </span>
+            <div className="flex flex-wrap items-center gap-3">
+              <span className="text-xs font-mono text-[#66605C] tabular-nums">
+                {selectedIndustry.name} · {archiveIndustryArticles.length} bản tin cũ hơn
+              </span>
+              <button
+                type="button"
+                data-testid="archive-7d-industry-section"
+                onClick={openIndustryArchive}
+                className="min-h-[40px] lg:min-h-0 inline-flex items-center text-xs font-semibold text-[#0A5E66] hover:underline cursor-pointer whitespace-nowrap"
+              >
+                Xem thêm (7 ngày) →
+              </button>
+            </div>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-6">
@@ -1179,17 +1119,36 @@ export function FTFrontPage({
           BAND 2 — TOP STORIES & ĐỌC NHIỀU NHẤT (LƯỚI 4 CỘT)
           ===================================================================== */}
       <section aria-label="Tin nổi bật và Đọc nhiều nhất" className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 py-8 ft-dotted-divider">
-        <div className="flex items-baseline justify-between pb-4 mb-6 border-b border-[#CCC1B7]">
+        <div className="flex flex-wrap items-baseline justify-between gap-2 pb-4 mb-6 border-b border-[#CCC1B7]">
           <h2 className="font-serif text-xl font-bold text-[#000000]">
             Top Stories &amp; Phân tích Ngành
           </h2>
-          <button
-            type="button"
-            onClick={() => onSelectSection('Ngành')}
-            className="min-h-[44px] lg:min-h-0 inline-flex items-center text-xs font-semibold text-[#0A5E66] hover:underline cursor-pointer whitespace-nowrap"
-          >
-            Xem chuyên mục Ngành →
-          </button>
+          <div className="flex flex-wrap items-center gap-3">
+            <button
+              type="button"
+              data-testid="archive-7d-sector"
+              onClick={() =>
+                setArchiveScope({
+                  title: 'Top Stories & Tin Ngành (7 ngày)',
+                  subtitle: 'Tổng hợp tín hiệu ngành & bài phân tích',
+                  items: [
+                    ...radarItems.map(radarItemToArchiveItem),
+                    ...topStories.map((a) => articleToArchiveItem(a, 'Ngành')),
+                  ],
+                })
+              }
+              className="min-h-[44px] lg:min-h-0 inline-flex items-center text-xs font-semibold text-[#990F3D] hover:underline cursor-pointer whitespace-nowrap"
+            >
+              Xem thêm (7 ngày) →
+            </button>
+            <button
+              type="button"
+              onClick={() => onSelectSection('Ngành')}
+              className="min-h-[44px] lg:min-h-0 inline-flex items-center text-xs font-semibold text-[#0A5E66] hover:underline cursor-pointer whitespace-nowrap"
+            >
+              Xem chuyên mục Ngành →
+            </button>
+          </div>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-x-8 gap-y-8 lg:gap-x-0 lg:gap-y-0">
@@ -1250,15 +1209,15 @@ export function FTFrontPage({
       </section>
 
       {/* =====================================================================
-          BAND 3 — VIDEO / BIỂU ĐỒ CHUYÊN SÂU (DARK STRIP #262A33 FULL-WIDTH)
+          BAND 3 — BIỂU ĐỒ CHUYÊN SÂU & NHỊP ĐẬP THỊ TRƯỜNG (DARK STRIP #262A33)
           ===================================================================== */}
       <section
         aria-label="Biểu đồ và phân tích TradingView chuyên sâu"
-        className="w-full bg-[#262A33] text-[#FFFFFF] py-10 sm:py-12 border-y border-[#51555C]"
+        className="w-full bg-[#262A33] text-[#FFFFFF] py-10 sm:py-12 border-y border-[#51555C] overflow-x-clip"
       >
         <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex flex-wrap items-end justify-between gap-4 pb-4 border-b border-[#CCCCCC]/35">
-            <div>
+            <div className="min-w-0">
               <p className="text-xs font-semibold tracking-wider text-[#96CC28] inline-flex items-center gap-1.5">
                 <BarChart3 className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
                 <span>Biểu đồ &amp; Dữ liệu TradingView</span>
@@ -1266,90 +1225,141 @@ export function FTFrontPage({
               <h2 className="mt-1.5 font-serif text-xl sm:text-2xl font-bold text-[#FFFFFF]">
                 Biểu Đồ Chuyên Sâu &amp; Nhịp Đập Thị Trường
               </h2>
+              <p
+                data-chart-subtitle
+                className="mt-1 text-xs sm:text-sm text-[#CCCCCC]"
+              >
+                {chartSectionSubtitle}
+              </p>
             </div>
 
-            <button
-              type="button"
-              onClick={() => onSelectSection('Cổ phiếu')}
-              className="text-xs font-semibold text-[#A8AAAD] hover:text-[#FFFFFF] transition-colors cursor-pointer whitespace-nowrap"
-            >
-              Xem toàn bộ biểu đồ cổ phiếu →
-            </button>
+            <div className="flex items-center gap-3 flex-wrap">
+              {activeSectorChartPreset && (
+                <button
+                  type="button"
+                  onClick={() => setChartSectorId(null)}
+                  className="min-h-[36px] inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-[#FFFFFF] border border-[#CCCCCC]/50 hover:border-[#FFFFFF] hover:bg-[#FFFFFF]/10 transition-colors cursor-pointer whitespace-nowrap"
+                >
+                  <ArrowLeft className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                  <span>Quay lại Vĩ mô</span>
+                </button>
+              )}
+              <button
+                type="button"
+                data-testid="archive-7d-charts"
+                onClick={() =>
+                  setArchiveScope({
+                    title: 'Nhịp Đập Thị Trường & Biểu Đồ (7 ngày)',
+                    subtitle: 'Tín hiệu cổ phiếu & vĩ mô trong 7 ngày gần nhất',
+                    items: radarItems.map(radarItemToArchiveItem),
+                  })
+                }
+                className="min-h-[36px] px-3 py-1.5 inline-flex items-center text-xs font-semibold text-[#262A33] bg-[#96CC28] hover:bg-[#AEE044] transition-colors cursor-pointer whitespace-nowrap"
+              >
+                Xem thêm (7 ngày) →
+              </button>
+              <button
+                type="button"
+                onClick={() => onSelectSection('Cổ phiếu')}
+                className="text-xs font-semibold text-[#A8AAAD] hover:text-[#FFFFFF] transition-colors cursor-pointer whitespace-nowrap"
+              >
+                Xem chuyên mục Cổ phiếu →
+              </button>
+            </div>
           </div>
 
-          <div className="mt-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-8 gap-y-6 sm:gap-y-8 lg:gap-x-0 lg:gap-y-0">
-            {chartSpotlights.map((item) => {
-              const changeVal = item.changePercent ?? 0;
-              const isPositive = changeVal >= 0;
-              const symbol = item.chartSymbol ?? 'HOSE:VNINDEX';
-              const chartLink =
-                item.chartUrl ??
-                buildTrackedUrl(
-                  `https://www.tradingview.com/chart/?symbol=${encodeURIComponent(symbol)}`,
-                  {
-                    medium: 'chart_strip',
-                    campaign: 'market_pulse',
-                    content: `chart_${symbol.toLowerCase().replace(/[^a-z0-9]+/g, '_')}`,
-                  }
-                );
+          <div
+            role="tablist"
+            aria-label="Chọn nhóm biểu đồ vĩ mô hoặc ngành"
+            className="mt-4 flex items-center gap-2 overflow-x-auto overscroll-x-contain ft-no-scrollbar max-w-full pb-1"
+          >
+            <button
+              type="button"
+              role="tab"
+              aria-selected={!activeSectorChartPreset}
+              onClick={() => setChartSectorId(null)}
+              className={`shrink-0 whitespace-nowrap min-h-[36px] px-3 py-1.5 text-xs border transition-colors cursor-pointer ${
+                !activeSectorChartPreset
+                  ? 'bg-[#FFFFFF] text-[#262A33] border-[#FFFFFF] font-semibold'
+                  : 'bg-transparent text-[#CCCCCC] border-[#51555C] hover:border-[#CCCCCC] hover:text-[#FFFFFF] font-medium'
+              }`}
+            >
+              {siteConfig.chartPresets.macro.label}
+            </button>
+
+            {isCustomSectorPreset && activeSectorChartPreset && (
+              <button
+                type="button"
+                role="tab"
+                aria-selected
+                onClick={() => setChartSectorId(activeSectorChartPreset.id)}
+                className="shrink-0 whitespace-nowrap min-h-[36px] px-3 py-1.5 text-xs border bg-[#FFFFFF] text-[#262A33] border-[#FFFFFF] font-semibold cursor-pointer"
+              >
+                {activeSectorChartPreset.name}
+              </button>
+            )}
+
+            {siteConfig.chartPresets.sectors.map((sector) => {
+              const isSelected = activeSectorChartPreset?.id === sector.id;
+              return (
+                <button
+                  key={sector.id}
+                  type="button"
+                  role="tab"
+                  aria-selected={isSelected}
+                  onClick={() => setChartSectorId(sector.id)}
+                  className={`shrink-0 whitespace-nowrap min-h-[36px] px-3 py-1.5 text-xs border transition-colors cursor-pointer ${
+                    isSelected
+                      ? 'bg-[#FFFFFF] text-[#262A33] border-[#FFFFFF] font-semibold'
+                      : 'bg-transparent text-[#CCCCCC] border-[#51555C] hover:border-[#CCCCCC] hover:text-[#FFFFFF] font-medium'
+                  }`}
+                >
+                  {sector.name}
+                </button>
+              );
+            })}
+          </div>
+
+          <div className="mt-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-6 gap-y-6 lg:gap-x-0 lg:gap-y-0">
+            {activeChartItems.map((item) => {
+              const chartLink = buildTrackedUrl(
+                `https://www.tradingview.com/chart/?symbol=${encodeURIComponent(item.symbol)}`,
+                {
+                  medium: 'chart_strip',
+                  campaign: activeSectorChartPreset ? 'sector_pulse' : 'macro_pulse',
+                  content: `chart_${item.symbol.toLowerCase().replace(/[^a-z0-9]+/g, '_')}`,
+                }
+              );
 
               return (
                 <article
-                  key={item.id}
-                  className="pb-6 border-b border-[#51555C] last:pb-0 last:border-b-0 sm:pb-0 sm:border-b-0 lg:px-6 lg:first:pl-0 lg:last:pr-0 lg:border-r lg:last:border-r-0 lg:border-[#CCCCCC]/30 flex flex-col justify-between min-w-0"
+                  key={item.symbol}
+                  className="pb-6 border-b border-[#51555C] last:pb-0 last:border-b-0 sm:pb-0 sm:border-b-0 lg:px-5 lg:first:pl-0 lg:last:pr-0 lg:border-r lg:last:border-r-0 lg:border-[#CCCCCC]/30 flex flex-col justify-between min-w-0"
                 >
-                  <div className="flex flex-col">
-                    <button
-                      type="button"
-                      onClick={() => onOpenArticle(item.id)}
-                      className="w-full text-left flex items-center justify-between gap-2 flex-wrap mb-2.5 cursor-pointer"
-                    >
-                      <span className="font-mono text-[11px] font-semibold text-[#FFFFFF] tracking-tight tabular-nums">
-                        {symbol}
-                      </span>
-
-                      <div className="flex items-center gap-1.5 font-mono text-[11px] tabular-nums">
-                        {item.price && (
-                          <span className="text-[#FFFFFF] font-semibold">
-                            {item.price}
-                          </span>
-                        )}
-                        <span
-                          className={`px-1.5 py-0.5 text-[10.5px] font-semibold border ${
-                            isPositive
-                              ? 'text-[#96CC28] border-[#96CC28]/70 bg-[#96CC28]/10'
-                              : 'text-[#FF767C] border-[#FF767C]/70 bg-[#FF767C]/10'
-                          }`}
-                        >
-                          {formatSignedPercent(changeVal)}
+                  <div className="flex flex-col min-w-0">
+                    <div className="mb-2.5 min-w-0">
+                      <div className="flex items-baseline justify-between gap-2 min-w-0">
+                        <h3 className="font-serif text-[15px] font-bold leading-snug text-[#FFFFFF] truncate">
+                          {item.label}
+                        </h3>
+                        <span className="font-mono text-[10.5px] text-[#A8AAAD] shrink-0 tabular-nums">
+                          {item.symbol}
                         </span>
                       </div>
-                    </button>
-
-                    <ChartMiniGraphic
-                      series={item.series ?? []}
-                      timeframe={item.timeframe}
-                      updatedLabel={item.updatedLabel ?? item.date}
-                      isPositive={isPositive}
-                      symbol={symbol}
-                    />
-
-                    <button
-                      type="button"
-                      onClick={() => onOpenArticle(item.id)}
-                      className="group w-full text-left flex flex-col cursor-pointer"
-                    >
-                      <p className="mt-3 text-[11px] font-semibold text-[#A8AAAD]">
-                        {item.kicker}
+                      <p className="mt-0.5 text-[11px] text-[#A8AAAD] truncate">
+                        {item.subtitle}
                       </p>
-                      <h3 className="mt-1 font-serif text-base font-bold leading-snug text-[#FFFFFF] group-hover:text-[#A8AAAD] transition-colors">
-                        {item.title}
-                      </h3>
-                    </button>
+                    </div>
+
+                    <TradingViewMiniChart
+                      symbol={item.symbol}
+                      title={item.label}
+                      dateRange={item.dateRange}
+                    />
                   </div>
 
-                  <div className="mt-4 pt-3 border-t border-[#51555C] flex items-center justify-between gap-2 text-xs text-[#A8AAAD]">
-                    <span className="font-mono tabular-nums">{item.date}</span>
+                  <div className="mt-3 pt-2.5 border-t border-[#51555C] flex items-center justify-between gap-2 text-[11px] text-[#A8AAAD]">
+                    <span>Dữ liệu hằng ngày · TradingView</span>
                     <a
                       href={chartLink}
                       target="_blank"
@@ -1366,53 +1376,46 @@ export function FTFrontPage({
         </div>
       </section>
 
-      <LivePolicyRadarSection radarState={radarFeed} />
+      <LivePolicyRadarSection radarState={radarFeed} onOpenArchive7Days={setArchiveScope} />
 
       {/* =====================================================================
-          BAND 4 — CHUYÊN MỤC & HỘP ĐĂNG KÝ BẢN TIN (LƯỚI 4 CỘT)
+          BAND 4 — CỔ PHIẾU HẠT NHÂN TRONG NGÀY & HỘP ĐĂNG KÝ BẢN TIN (LƯỚI 4 CỘT)
           ===================================================================== */}
-      <section aria-label="Phương pháp, Cổ phiếu và Đăng ký bản tin" className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 py-9">
-        <div className="flex items-baseline justify-between pb-4 mb-6 border-b border-[#CCC1B7]">
+      <section aria-label="Cổ phiếu hạt nhân trong ngày và Đăng ký bản tin" className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 py-9">
+        <div className="flex flex-wrap items-baseline justify-between gap-2 pb-4 mb-6 border-b border-[#CCC1B7]">
           <h2 className="font-serif text-xl font-bold text-[#000000]">
-            Cổ Phiếu, Phương Pháp &amp; Bản Tin Cuối Tuần
+            Tình Hình Cổ Phiếu Hạt Nhân Trong Ngày &amp; Bản Tin Cuối Tuần
           </h2>
-          <button
-            type="button"
-            onClick={() => onSelectSection('Phương pháp')}
-            className="text-xs font-semibold text-[#0A5E66] hover:underline cursor-pointer whitespace-nowrap"
-          >
-            Xem Phương pháp →
-          </button>
+          <div className="flex flex-wrap items-center gap-3">
+            <span className="text-xs font-mono text-[#66605C]">
+              16 mã hạt nhân · 4 ngành chính sách
+            </span>
+            <button
+              type="button"
+              data-testid="archive-7d-band4"
+              onClick={() =>
+                setArchiveScope({
+                  title: 'Cổ Phiếu Hạt Nhân Trong Ngày (7 ngày)',
+                  subtitle: '16 mã hạt nhân · 4 ngành chính sách',
+                  items: radarItems
+                    .filter((it) => it.tickers.length > 0)
+                    .map(radarItemToArchiveItem),
+                })
+              }
+              className="min-h-[40px] lg:min-h-0 inline-flex items-center text-xs font-semibold text-[#990F3D] hover:underline cursor-pointer whitespace-nowrap"
+            >
+              Xem thêm (7 ngày) →
+            </button>
+          </div>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-x-8 gap-y-8 lg:gap-x-0 lg:gap-y-0">
-          {/* 3 Columns of Category Articles */}
-          {band4Articles.map((article) => (
-            <article
-              key={article.id}
-              className="lg:px-6 lg:first:pl-0 lg:border-r lg:border-[#E6D9CE] flex flex-col justify-start"
-            >
-              <button
-                type="button"
-                onClick={() => onOpenArticle(article.id)}
-                className="group w-full text-left flex flex-col justify-start cursor-pointer"
-              >
-                <div>
-                  <p className="text-xs font-bold text-[#990F3D]">{article.kicker}</p>
-                  <h3 className="mt-2 font-serif text-lg font-bold leading-snug text-[#000000] group-hover:text-[#66605C] transition-colors">
-                    {article.title}
-                  </h3>
-                  <p className="mt-2.5 text-sm leading-relaxed text-[#66605C] line-clamp-3">
-                    {article.summary}
-                  </p>
-                </div>
-
-                <div className="mt-3 pt-3 border-t border-[#E6D9CE] flex items-center text-xs text-[#66605C]">
-                  <time className="font-mono tabular-nums">{article.date}</time>
-                </div>
-              </button>
-            </article>
-          ))}
+        <div className="grid grid-cols-1 lg:grid-cols-4 gap-x-8 gap-y-8 lg:gap-x-0 lg:gap-y-0">
+          {/* 3 Columns: Daily Stock Pulse (TradingView Quotes + Radar Signals) */}
+          <DailyStockPulseSection
+            radarState={radarFeed}
+            onSelectSection={onSelectSection}
+            onOpenArchive7Days={setArchiveScope}
+          />
 
           {/* 4th Column: Sunday 08:00 Newsletter Signup Box (#F2DFCE, border #CCC1B7) */}
           <aside className="lg:pl-6">
@@ -1501,6 +1504,11 @@ export function FTFrontPage({
           </aside>
         </div>
       </section>
+      <Archive7DaysDrawer
+        scope={archiveScope}
+        onClose={() => setArchiveScope(null)}
+        onOpenArticle={onOpenArticle}
+      />
     </div>
   );
 }

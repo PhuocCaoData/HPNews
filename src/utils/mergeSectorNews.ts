@@ -53,7 +53,7 @@ function formatVnDateOnly(timestampMs: number): string {
   return `${get('day')}/${get('month')}/${get('year')}`;
 }
 
-function matchesIndustry(item: RadarFeedItem, industry: IndustryFeed): boolean {
+export function matchesIndustry(item: RadarFeedItem, industry: IndustryFeed): boolean {
   const tickerSet = new Set(industry.tickers.map((t) => t.toUpperCase()));
   if (item.tickers.some((tk) => tickerSet.has(tk.toUpperCase()))) {
     return true;
