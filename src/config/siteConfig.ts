@@ -991,6 +991,9 @@ export const siteConfig = {
   substackUrl,
   substackRssUrl,
   defaultUtm,
+  radarFeedUrl:
+    'https://raw.githubusercontent.com/PhuocCaoData/HPNews/main/public/data/radar_feed.json',
+  radarRefreshMs: 1800000,
 
   brand: {
     name: 'HP News',

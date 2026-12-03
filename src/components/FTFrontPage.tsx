@@ -8,6 +8,7 @@ import {
 } from '../config/siteConfig';
 import { useIndustryFeed } from '../hooks/useIndustryFeed';
 import { EditorialMedia } from './EditorialMedia';
+import { LivePolicyRadarSection } from './LivePolicyRadarSection';
 
 interface FTFrontPageProps {
   activeSection: NavSection;
@@ -1356,6 +1357,8 @@ export function FTFrontPage({
           </div>
         </div>
       </section>
+
+      <LivePolicyRadarSection />
 
       {/* =====================================================================
           BAND 4 — CHUYÊN MỤC & HỘP ĐĂNG KÝ BẢN TIN (LƯỚI 4 CỘT)
