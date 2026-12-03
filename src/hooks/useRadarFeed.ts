@@ -141,3 +141,5 @@ export function useRadarFeed() {
 
   return { feed, loading, isRefreshing, error, errorDetail, lastCheckedAt, activeSource, refresh };
 }
+
+export type UseRadarFeedState = ReturnType<typeof useRadarFeed>;

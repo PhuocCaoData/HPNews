@@ -1,20 +1,20 @@
 import { useEffect, useMemo, useState } from 'react';
 import { ArrowUpRight, Radio, RefreshCw } from 'lucide-react';
 import { siteConfig } from '../config/siteConfig';
-import { formatVnDateTime, useRadarFeed } from '../hooks/useRadarFeed';
+import { formatVnDateTime, type UseRadarFeedState } from '../hooks/useRadarFeed';
+
+interface LivePolicyRadarSectionProps {
+  radarState: UseRadarFeedState;
+}
 
 function getImpactBadge(sign: string): { label: string; cls: string } {
-  if (sign === '+') {
-    return { label: '+ Tích cực', cls: 'bg-emerald-50 text-emerald-800 border-emerald-300' };
-  }
-  if (sign === '-') {
-    return { label: '- Tiêu cực', cls: 'bg-rose-50 text-rose-800 border-rose-300' };
-  }
+  if (sign === '+') return { label: '+ Tích cực', cls: 'bg-emerald-50 text-emerald-800 border-emerald-300' };
+  if (sign === '-') return { label: '- Tiêu cực', cls: 'bg-rose-50 text-rose-800 border-rose-300' };
   return { label: 'Mixed · Hỗn hợp', cls: 'bg-amber-50 text-amber-800 border-amber-300' };
 }
 
-export function LivePolicyRadarSection() {
-  const { feed, loading, isRefreshing, error, errorDetail, lastCheckedAt, refresh } = useRadarFeed();
+export function LivePolicyRadarSection({ radarState }: LivePolicyRadarSectionProps) {
+  const { feed, loading, isRefreshing, error, errorDetail, lastCheckedAt, refresh } = radarState;
   const [activeSector, setActiveSector] = useState<string>('Tất cả');
 
   const sectorTabs = useMemo(() => {

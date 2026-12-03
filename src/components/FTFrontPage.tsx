@@ -1,4 +1,4 @@
-import { type FormEvent, type ReactNode, useEffect, useState } from 'react';
+import { type FormEvent, type ReactNode, useEffect, useMemo, useState } from 'react';
 import { ArrowUpRight, BarChart3 } from 'lucide-react';
 import {
   buildTrackedUrl,
@@ -7,6 +7,8 @@ import {
   type NavSection,
 } from '../config/siteConfig';
 import { useIndustryFeed } from '../hooks/useIndustryFeed';
+import { useRadarFeed } from '../hooks/useRadarFeed';
+import { mergeSectorNews } from '../utils/mergeSectorNews';
 import { EditorialMedia } from './EditorialMedia';
 import { LivePolicyRadarSection } from './LivePolicyRadarSection';
 
@@ -326,6 +328,11 @@ export function FTFrontPage({
     siteConfig.industryFeeds[0];
 
   const industryFeed = useIndustryFeed(selectedIndustry, isIndustryTab);
+  const radarFeed = useRadarFeed();
+  const mergedIndustryArticles = useMemo(
+    () => mergeSectorNews(radarFeed.feed?.items ?? [], industryFeed.articles, selectedIndustry),
+    [radarFeed.feed, industryFeed.articles, selectedIndustry]
+  );
 
   const handleSelectTimeRange = (range: IndustryTimeRange) => {
     setIndustryTimeRange(range);
@@ -652,11 +659,12 @@ export function FTFrontPage({
 
   const filteredIndustryArticles = (() => {
     if (!isIndustryTab) return [];
-    if (industryFeed.isFallback) {
-      return industryFeed.articles.slice(0, 3);
+    const hasLiveRadarItems = mergedIndustryArticles.some((a) => a.id.startsWith('radar-'));
+    if (industryFeed.isFallback && !hasLiveRadarItems) {
+      return mergedIndustryArticles.slice(0, 3);
     }
 
-    let list = industryFeed.articles;
+    let list = mergedIndustryArticles;
 
     if (industryTimeRange !== '180d') {
       const cutoffMs = Date.now() - activeTimeOption.days * 24 * 60 * 60 * 1000;
@@ -1358,7 +1366,7 @@ export function FTFrontPage({
         </div>
       </section>
 
-      <LivePolicyRadarSection />
+      <LivePolicyRadarSection radarState={radarFeed} />
 
       {/* =====================================================================
           BAND 4 — CHUYÊN MỤC & HỘP ĐĂNG KÝ BẢN TIN (LƯỚI 4 CỘT)
