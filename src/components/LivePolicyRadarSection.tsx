@@ -14,7 +14,7 @@ function getImpactBadge(sign: string): { label: string; cls: string } {
 }
 
 export function LivePolicyRadarSection() {
-  const { feed, loading, refreshing, error, refresh } = useRadarFeed();
+  const { feed, loading, isRefreshing, error, errorDetail, lastCheckedAt, refresh } = useRadarFeed();
   const [activeSector, setActiveSector] = useState<string>('Tất cả');
 
   const sectorTabs = useMemo(() => {
@@ -42,6 +42,19 @@ export function LivePolicyRadarSection() {
     return items.filter((it) => (it.sector || 'Vĩ mô & Chính sách') === activeSector);
   }, [feed, activeSector]);
 
+  const renderRefreshButton = (testId: string) => (
+    <button
+      type="button"
+      data-testid={testId}
+      onClick={() => void refresh(true)}
+      disabled={isRefreshing}
+      className="min-h-[40px] px-3.5 py-2 inline-flex items-center gap-1.5 text-xs font-semibold bg-[#262A33] hover:bg-[#3E434E] disabled:opacity-60 text-[#FFFFFF] transition-colors cursor-pointer shrink-0"
+    >
+      <RefreshCw className={`w-3.5 h-3.5 ${isRefreshing ? 'animate-spin' : ''}`} aria-hidden="true" />
+      <span>{isRefreshing ? 'Đang tải...' : 'Làm mới ngay'}</span>
+    </button>
+  );
+
   return (
     <section
       aria-label="Live Policy-to-P&L Radar"
@@ -56,21 +69,12 @@ export function LivePolicyRadarSection() {
           <h2 className="mt-1 font-serif text-xl sm:text-2xl font-bold text-[#000000]">
             Tín hiệu Chính sách &amp; Phơi nhiễm BCTC Hạt nhân
           </h2>
-          {feed?.updated_at && (
-            <p className="mt-1 text-xs text-[#66605C] font-mono tabular-nums">
-              Cập nhật: {formatVnDateTime(feed.updated_at)} (UTC+7)
-            </p>
-          )}
+          <p className="mt-1 text-xs text-[#66605C] font-mono tabular-nums break-words">
+            {feed?.updated_at ? `Cập nhật: ${formatVnDateTime(feed.updated_at)} (UTC+7)` : 'Đang đồng bộ feed...'}
+            {lastCheckedAt ? ` · Kiểm tra lúc ${lastCheckedAt}` : ''}
+          </p>
         </div>
-        <button
-          type="button"
-          onClick={() => void refresh(true)}
-          disabled={refreshing || loading}
-          className="self-start sm:self-auto min-h-[40px] px-3.5 py-2 inline-flex items-center gap-1.5 text-xs font-semibold bg-[#262A33] hover:bg-[#3E434E] disabled:opacity-60 text-[#FFFFFF] transition-colors cursor-pointer shrink-0"
-        >
-          <RefreshCw className={`w-3.5 h-3.5 ${refreshing ? 'animate-spin' : ''}`} aria-hidden="true" />
-          <span>{refreshing ? 'Đang tải...' : 'Làm mới ngay'}</span>
-        </button>
+        <div className="self-start sm:self-auto shrink-0">{renderRefreshButton('radar-refresh-header')}</div>
       </div>
 
       {loading && !feed && !error && (
@@ -82,10 +86,16 @@ export function LivePolicyRadarSection() {
       )}
 
       {error && (
-        <div className="mt-5 p-5 bg-[#F7E8D8] border border-[#CCC1B7] text-center">
+        <div className="mt-5 p-5 bg-[#F7E8D8] border border-[#CCC1B7] text-center space-y-2.5">
           <p className="text-sm font-semibold text-[#33302E]">
             Không thể tải dữ liệu Radar mới nhất — vui lòng bấm Làm mới ngay
           </p>
+          {errorDetail && (
+            <p className="text-[11px] font-mono text-[#990F3D] break-words">
+              Chi tiết kỹ thuật: {errorDetail}
+            </p>
+          )}
+          <div className="pt-1 flex justify-center">{renderRefreshButton('radar-refresh-error')}</div>
         </div>
       )}
 
