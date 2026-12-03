@@ -1,7 +1,22 @@
 {
-  "updated_at": "2026-12-03T10:51:23.829995+00:00",
+  "updated_at": "2026-12-03T11:56:31.796995+00:00",
   "disclaimer": "Thông tin chỉ mang tính chất tham khảo, nghiên cứu dữ liệu công khai và đối chiếu Thuyết minh BCTC lịch sử; KHÔNG phải khuyến nghị mua/bán hay tư vấn đầu tư chứng khoán.",
   "items": [
+    {
+      "id": "9cb752f915146d3d03a7bce29364c3d1ce1f3f1b0ec1536b2bacfed264ab5803",
+      "published_at": "2026-12-03T17:55:00+07:00",
+      "detected_at": "2026-12-03T11:56:26+00:00",
+      "source_name": "ChinhPhu-KinhTe",
+      "source_url": "https://baochinhphu.vn/viet-nam-truoc-yeu-cau-chuyen-hoa-dau-tu-cong-nghe-thanh-nang-suat-102261203174919826.htm",
+      "title": "Việt Nam trước yêu cầu chuyển hóa đầu tư công nghệ thành năng suất",
+      "sector": "Thép & VLXD",
+      "tickers": [
+        "HPG"
+      ],
+      "impact_sign": "Mixed",
+      "exposure_snapshot": "HPG (2026Q3): Vay nợ N/A | Tồn kho 47.0 nghìn tỷ | XDCB 16.1 nghìn tỷ",
+      "citation": "(HPG, 2026Q3, Tr. 17)"
+    },
     {
       "id": "cc29d193c3a785c00fe3d935ebbd3cc128233b374359c1b46859126c484fbe80",
       "published_at": "2026-12-03T17:50:21+07:00",
