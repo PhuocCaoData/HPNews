@@ -1,10 +1,55 @@
 {
-  "updatedAt": "2026-12-26T05:22:59.734Z",
+  "updatedAt": "2026-12-26T16:09:02.351Z",
   "substack": [],
   "industries": {
     "hang-khong": [
       {
-        "id": "hang-khong-baochinhphu.vn-4-1798261680000",
+        "id": "hang-khong-baochinhphu.vn-10-1798283506000",
+        "title": "Techcombank được chấp thuận thành lập ngân hàng tại VIFC",
+        "excerpt": "",
+        "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxPOVBYb1lCQi1wcVVjY0NHSFNFcF80NlZ4R1NrYTJVSUtMNms2ZXJLMnZQVVpLRm1CX2xjOGc5bG1DNVRUdUVGdkZJdVdHY2J4UzJHeXdVbHNwVHNfV25rNWExTEN6RGxwZko4a2s5S1VWSkR0eVpQU0ZwenA0c2V2MzZVeS1NR2cwT2VsaUk3Ymhlc3JoWWFQU2VSbWhBWHozN1l0Xw?oc=5",
+        "pubDate": "2026-12-26T11:11:46.000Z",
+        "sourceName": "Báo Chính phủ",
+        "sourceDomain": "baochinhphu.vn"
+      },
+      {
+        "id": "hang-khong-baochinhphu.vn-13-1798277940000",
+        "title": "Tạm hoãn xuất cảnh với người nợ thuế là biện pháp cuối cùng",
+        "excerpt": "",
+        "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxOcG1RSU1LU25jVDJESHdEdEZDTHZjVmM4a1ZNSDYwakRvQkNqUVdJQjBDVktpYzNzUld0c0xleURjTkYyOXRjX3A5dWxCdzNTV0pxWkVoWGpvazNFTHhDdDJYaG1fR2J0LUNQei1QVXlpMm9wTV9WT1cwbjliWjd3bThIc2x0cXBGeG1GR3gxMm5Hdnlkd21KTnNaRmlYLUg3ZzJpLUFzZC0?oc=5",
+        "pubDate": "2026-12-26T09:39:00.000Z",
+        "sourceName": "Báo Chính phủ",
+        "sourceDomain": "baochinhphu.vn"
+      },
+      {
+        "id": "hang-khong-baochinhphu.vn-2-1798277820000",
+        "title": "Mức xử phạt vi phạm hành chính lĩnh vực hàng không dân dụng áp dụng từ 15/2/2027",
+        "excerpt": "",
+        "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxOTWM3YWp0LVc5a3h0dXNEakhwcFZLSmc2VUloNnJqNFNQYWdPMElLc0gxdkJpR3EwZ1p5Z3llN0h1UjVLa0V4RjhBY0NWeWFoV25OWHVqT0JnWEZyOU16SVdrQmlzQnE3cldlMS1KSktlaS1xa1lhd1JKMXBZRjZnSzVQdm1YY3ZZMzExZG9zamFDTXYxc0RuMUNUUXZyRWF4SUxuMElvcVVyWnBWRUZjaHhwaUFWNDlQM3p5ZnJZTUUwVGd5?oc=5",
+        "pubDate": "2026-12-26T09:37:00.000Z",
+        "sourceName": "Báo Chính phủ",
+        "sourceDomain": "baochinhphu.vn"
+      },
+      {
+        "id": "hang-khong-baochinhphu.vn-3-1798274160000",
+        "title": "Vietjet tham gia thực hiện chuyến bay kiểm tra kỹ thuật tại sân bay Long Thành",
+        "excerpt": "",
+        "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxNQ1pQM3MtVzk5dC1lWE9OVWc3ZThBRlpIRXpvMnhfUlkxeUJCbi1tbkg0RXlHM2hjZzB3M05XdUN5TW1uSW05RHRSd1lLVDgwVXlXVlphWDkwdDRIQ1RhYS1RVG9SQk9DVC1rQ2V4c0RTWFNBTXpZNXBMRGppYW5UWUM1Z214ZnBfVUlTemhIbkhTbmplckdSS0ZDU0FlR2QwdWNxTUUwUV82SThTNVNIaHZDcjFQcmpPNG5lVmV4dHFsZw?oc=5",
+        "pubDate": "2026-12-26T08:36:00.000Z",
+        "sourceName": "Báo Chính phủ",
+        "sourceDomain": "baochinhphu.vn"
+      },
+      {
+        "id": "hang-khong-baochinhphu.vn-0-1798265760000",
+        "title": "Thủ tướng: Nghiên cứu lại cách triển khai giai đoạn 2 sân bay Long Thành, không nhất thiết ACV làm chủ đầu tư",
+        "excerpt": "",
+        "url": "https://news.google.com/rss/articles/CBMi6AFBVV95cUxNRkw1WHM3a2p6amp5VmVHR0JjVmVVbzdGMjZDQWZHaUFhQlA5b015Y0FmLW91NDEwd3JEY2NwU2VaWnNjRE92VHhMVmRiNklVVmpFUVdpbFJSLUVGU1dheXBOWjN4alhRSVJHUVluQS0weFk0bDlaZUNQZzhXZkFkR3QzVVdPZ0hoUTlYUldKT2Zyek81WHMxWmRZMEVQWFBfQk16cnhLNmhvam83Ni1pRlpzS0x5Wi1uN2RWZ1plcGVuWDRkVDBGYUlBNy1LV3FxV01fWlBBNVJXZnp0ZXRUQ2hzUTVkOW83?oc=5",
+        "pubDate": "2026-12-26T06:16:00.000Z",
+        "sourceName": "Báo Chính phủ",
+        "sourceDomain": "baochinhphu.vn"
+      },
+      {
+        "id": "hang-khong-baochinhphu.vn-5-1798261680000",
         "title": "Vietjet kỷ niệm 15 năm cất cánh: Mang thế giới đến Việt Nam, kiến tạo trung tâm hàng không quốc tế",
         "excerpt": "",
         "url": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxPeEsyLWJDaUdCbVdVdmN3eng1TUEzR3ZuMHhoMXZybzFnMnlsckVnZkY5VlZzYlBJekh2Rk1ucnVpVUdqUjNvcnRWOWhodEgtZG1KMGNKMVhjdHpDVGswRGtuVFU4VkNISEE5UGFSWWxnTklsSVFIMWpOenltdm8tOExWZ1ViaDl1XzdFM2Z5MGIwd1VEa3UwbkNJMGZwWjdhV05fQzh2R09RdmVYRWJzTVltSFpfNnlSVlpwTzV3bVVjZmFoWmRObmUtdzRzcHI2eENFaGNBci1SUQ?oc=5",
@@ -13,7 +58,7 @@
         "sourceDomain": "baochinhphu.vn"
       },
       {
-        "id": "hang-khong-baochinhphu.vn-0-1798258920000",
+        "id": "hang-khong-baochinhphu.vn-1-1798258920000",
         "title": "Vietjet hiến kế đưa sân bay thành cực tăng trưởng, phát triển hệ sinh thái kinh tế hàng không",
         "excerpt": "",
         "url": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxOUExqSG80UlF4a29JQks0NF9rWEtzVnpOd1Yzc0gtaVJDVU1sR1U1R1NnLXNocGg0ZmY3RnE3SXhkN1pJSjNlSzM2bTVGeWRidGpjUWpWd2FPQjR3b2M5RWZYSTlwcV9QQmtUbHBsRGxkekpkNlNjdFV4MkVCX2JuQm5wQndFYU1BcEJNSjNzMm83SzV6a1lHMmw2TjdhVmxRUjcxSmdlMmkyanJjVkxyakZORXJIT3lfUzRILURBX0EyT1A1T2I0TDBGZTFKX3RRa2pQYQ?oc=5",
@@ -40,7 +85,7 @@
         "sourceDomain": "baochinhphu.vn"
       },
       {
-        "id": "hang-khong-baochinhphu.vn-9-1798195080000",
+        "id": "hang-khong-baochinhphu.vn-12-1798195080000",
         "title": "GELEX, SBI Holdings, FPT, và VIXEX hợp tác thúc đẩy công nghệ blockchain và tài chính số",
         "excerpt": "",
         "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxNa1JBUEVtV0RMc0pBVjlSS191c2RURmd2MjdheER3VkUxd19NR1NiOTJyZ0d6ZGl2RkRXOXRWblpxbmdsWkZjaFV5WFVqaGpFSWRrNkdDQnZMY21YbE81T0FnWXlZbHNFbDYtS19GQ3BEYk9hREVSazlCN1ZSc1RqbV9vY0owMEV6S2FHT2FGYi1PdnVsNHl6cERsbzY5QTQ3QkpvcmxfSjUxQ2pVWW5CN3F2STdEM1lSZDljalFBMEhoYndraktZbXVJbw?oc=5",
@@ -58,7 +103,7 @@
         "sourceDomain": "baochinhphu.vn"
       },
       {
-        "id": "hang-khong-baochinhphu.vn-1-1798116180000",
+        "id": "hang-khong-baochinhphu.vn-4-1798116180000",
         "title": "Lập quy hoạch chi tiết Cảng hàng không quốc tế Cao Bằng",
         "excerpt": "",
         "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxPck9WTmhhSFRDNkgwYVFabmVFeFFkckNEeWt0SG1kX2xQejNKYy1tTmJsTGZVeUwxZ1Rqb0tZLWg1XzJQVk1JOFc0OEhXeUNQcDN2TlQxUXNrMnM3eHc1b0ZHdEdycHJ2eERJSnBfZ2FTdUdrNF9BSC1sT2ItRXRieXlGcjd5V2h0RWxzbVltS1V6cXNHQlUtRjY3QWxxcnIwOEg4?oc=5",
@@ -112,7 +157,7 @@
         "sourceDomain": "baochinhphu.vn"
       },
       {
-        "id": "hang-khong-baochinhphu.vn-12-1798104900000",
+        "id": "hang-khong-baochinhphu.vn-9-1798104900000",
         "title": "VietPhoenixAir mở đường bay Hà Nội-Cà Mau, đón thêm Airbus A321",
         "excerpt": "",
         "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxNRUw2dDVQdTg4UjJQaHNDamtKenFYcXZxUHEtUnZOMEpUZGhUV2JDaTZLUmdNV0dib2VRYmh5SHIyYkF1eXBROUJpQjFLWkdPRUdQZVpoODdGX0hLbm8wRXNHTzctMXpPX2w3YVlVY0F3a2toZ1RCZjc5RWNLMXZZSy1FSzU2WTYxdzFLTXFsRVY1M2JBbHUzSmlRaEJhY0hsM2ZtTWMyS1NKRVU?oc=5",
@@ -157,7 +202,7 @@
         "sourceDomain": "baochinhphu.vn"
       },
       {
-        "id": "hang-khong-baochinhphu.vn-2-1798083780000",
+        "id": "hang-khong-baochinhphu.vn-6-1798083780000",
         "title": "Sân bay Cà Mau đón chuyến bay đầu tiên sau dự án nâng cấp hơn 2.399 tỷ đồng",
         "excerpt": "",
         "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxNZTBtV1BaOXcwMHg2Z2pOZk9ZVnBpZmlKaVVfM194aFVRdmY1M3BUOURBU0x5YTMwZVIwTWw4V3hVVUtRUC1vQ1B0YXJlZEtSS0lNb3ROb21RVlJaby1Genp3aWtZQXI2cHhNdVNTa2k2QVd1aGdEOTVoUmV2Y0l3bTlCa0xkUFZRVnp4LU0zTVpseFFUcDZEQWRpNlRQZw?oc=5",
@@ -175,7 +220,7 @@
         "sourceDomain": "baochinhphu.vn"
       },
       {
-        "id": "hang-khong-iata.org-9-1798036612000",
+        "id": "hang-khong-iata.org-8-1798036612000",
         "title": "CBTA Center Certified Companies",
         "excerpt": "",
         "url": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxNblozN2hGMkJPaG9mUmlhMGg3czFkdUt6MWdzM21TUGNHNkRNM05WeHJWSnZJRDlfNERIQ3o2T3NHNWFyaDkxX0I0cHhDTVBnX2MtVkE4MW5vcjRXMld0bUZKQ2otaktwRV9TaVNYVEpMNGZfdmZxaGVaLWpjLTlTcnVCRFB5RVZmQ3Fla0kwV1l6T050TzFmMFdfb3E0T3I0MXZqVjNMV1E4M1dFeWhDOUd3aDJwWXh5d1BCWTRmdHpZX3ppOW1MYm5HR09xRmNLQ0x4LXNKWQ?oc=5",
@@ -220,7 +265,7 @@
         "sourceDomain": "baochinhphu.vn"
       },
       {
-        "id": "hang-khong-baochinhphu.vn-3-1798013340000",
+        "id": "hang-khong-baochinhphu.vn-7-1798013340000",
         "title": "ACV và SOVICO hợp tác kiến tạo hệ sinh thái kinh tế hàng không Việt Nam",
         "excerpt": "",
         "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxOSGhiSk50QzV5a0NXS3dtLVdrU3J5ZEtsV3NpSlNFRG12R3lpRXhMdUpFNy1MM0s2SnJfYnVkRm9KdHFpQWNfbjA1M1FmdE5pQjl3cFQ1RkY3WWFNR0hIVThPRTBzajFnbUdtRExEdG96LTBqdWJPNVZKTzJYYkZTRk5USUV1QjNwMWNURHB1M2tKaVVwRHA5cWwxcmxIcExsZjRZMzVSZVNvemlyTXl4c1liYWgtZFhT?oc=5",
@@ -256,7 +301,7 @@
         "sourceDomain": "baochinhphu.vn"
       },
       {
-        "id": "hang-khong-baochinhphu.vn-4-1797937765000",
+        "id": "hang-khong-baochinhphu.vn-8-1797937765000",
         "title": "Chuyển niêm yết cổ phiếu từ HNX sang HOSE: Hoàn tất giao dịch tại HNX vào ngày 23/12/2026",
         "excerpt": "",
         "url": "https://news.google.com/rss/articles/CBMizwFBVV95cUxPLVlmSmVzRl9RZ2ZlODkzZTVrTkdpUjJWRF9fRFJHZkxBbVlvbU85NzlubExNRmV4UFAxbjlKa2EtM0lPRXZDR3pXY3FYU2dkUVZETld1Qjc5Ql9HakMtVkxndWlvSXRzRjVETUdsM3ZDbzJmUldrVUVxOW1vR1JZbG45a3BBaW5sOWtmTlpZamZKNk5qaVAxZVZ5cGJKdDN2Wl9aNml1bzNwV3RMOEpWX3Y5RV9uNE5Td040VVFMdXZMUW1YdEw3RDlZUnBOZlU?oc=5",
@@ -265,7 +310,7 @@
         "sourceDomain": "baochinhphu.vn"
       },
       {
-        "id": "hang-khong-baochinhphu.vn-13-1797920040000",
+        "id": "hang-khong-baochinhphu.vn-14-1797920040000",
         "title": "UOB: 99% doanh nghiệp kỳ vọng kết quả kinh doanh sẽ cải thiện",
         "excerpt": "",
         "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxQdFFkQ2pNSzVkSklXMFdXemxDTUlkMHVJbGtrNEJtMGgxR2l0cE94M0J6ekw0dDNpRUM2dURSUERoaERPbmVZcDRhaUlnd05sMU04QWVjTjNjMGxOUTR1Q0g4UnZmQzRRLVM5ak4wRmdPN3E4YTV3bm81enhoVkIxUUljV1RzcDF4bHJtYk84VFdTcDQ0MF9RMkxXRm1zSDMwdjNaYjJnS3g?oc=5",
@@ -301,7 +346,7 @@
         "sourceDomain": "baochinhphu.vn"
       },
       {
-        "id": "hang-khong-baochinhphu.vn-7-1797842760000",
+        "id": "hang-khong-baochinhphu.vn-11-1797842760000",
         "title": "Xuất nhập khẩu lập kỷ lục mới, ước đạt 1.255 tỷ USD",
         "excerpt": "",
         "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxNTmJnSjFZUkZEUGhna1lFN1hXVnQ1SGhZN3U3NmViMEdFdWdHT2hicXQ4bTJVdm9tZ2MxcTk4Z1NwUUwyd0ZmNnJYNGlJajF5YXNyQUVaTkEzY3pyZ2FQTjV4aldpRHF6eFZ0eklqY3d1dzJxZEpIMUFRZ0hmc3lSUHV3dUZZaU1Va3VCSmYzbzdmSlRnY0NIYWRB?oc=5",
@@ -391,7 +436,7 @@
         "sourceDomain": "baochinhphu.vn"
       },
       {
-        "id": "hang-khong-iata.org-1-1797590696000",
+        "id": "hang-khong-iata.org-0-1797590696000",
         "title": "Chart of the Week-18.12.2026",
         "excerpt": "",
         "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxNYzVNNTRPMWx0N3llVHN2STRUUVdmTy1xdlN2WmxjcjZJdFM0UDFCdUk5THRTRDEzYzFQdkRMUzQ3NFBjOFI1c2gtR2JpeDhyVVkxZWQ0Ulo0VWxtWUd1cFYtNGZzWGczS1ZHTGhaU1BWeUtrakpnQnpuYl9MU2ZGc0Vrc0VzTTdlQWlwM0dEa0FjNHdlRjU5bQ?oc=5",
@@ -409,7 +454,7 @@
         "sourceDomain": "baochinhphu.vn"
       },
       {
-        "id": "hang-khong-iata.org-7-1797580800000",
+        "id": "hang-khong-iata.org-6-1797580800000",
         "title": "Air Cargo Careers: Skills, Training, and Professional Pathways",
         "excerpt": "",
         "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxOS2gwREFzMkpuVmlJOGpRTHhfTEVtYVVaeTJMTW5xMVRncTI1WlpSbFR6bXEwUXJfV3FQcjhqZTA1V3A2UjhiQXRLQ2w4Nzd5cWxCbnMwYXlWMDNudklyYmNoVlNoaVQwMDRfWUxLNEJhN1VTOU0xS0p5Y2kyZFRycUY4SHFFZ0syT2p2UVpTZEdIQUJpWGFxcllndVA3VEl0azFXa0laaDVzZ1AxRWFMdzY2U0RHTEZsUENkLTQ2ZjZUcHc0ejVB?oc=5",
@@ -427,7 +472,7 @@
         "sourceDomain": "baochinhphu.vn"
       },
       {
-        "id": "hang-khong-iata.org-0-1797578750000",
+        "id": "hang-khong-iata.org-13-1797578750000",
         "title": "Urgent Action Needed to Address Schengen Border Control Delays and Avert Further Economic and Reputational Damage",
         "excerpt": "",
         "url": "https://news.google.com/rss/articles/CBMi8wFBVV95cUxQNDBoanljcjBRVzExbWJKYlpDVVJhU2laaUVIdm0yWElwNzJnRERIUGZ3U2RycW1yUTRkd21tTFBheDNIcElKRGZNYlpZak1hRm1HSEpaUDdXU2hrWENKSmNCa2hBd1pMdzJYczR2R1AyalFtai1iemdlemQydk9MQ2JHM0gxRDQySzFkUG9BOTFtSk85cGp5ZGFQV0xXNmJuVm1GX1ZLWndJUlZ5WFZFc3loa201ZFYyMTFfTGdmMTJBMWJ1MU5Gam9LdFVrdFIwd3hqdWNIX09ZSjZtUjBfQTRIMlRQaEttbjJ3eWRfWUFaTUU?oc=5",
@@ -535,11 +580,11 @@
         "sourceDomain": "baochinhphu.vn"
       },
       {
-        "id": "hang-khong-iata.org-2-1797327102000",
+        "id": "hang-khong-iata.org-1-1797321600000",
         "title": "Qatar Airways Becomes First Airline to Achieve IATA’s ISP – Sustainability Performance Certification",
         "excerpt": "",
         "url": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxQeVFkMWNlNzFPcWVZTnZHbUw2RzREMXliVjlDRks0REp4TVkxMjU5UDVlWHBzTHhyaFlDUHNMeFlnZEJRUGtSTE9nYTA0WmRLX18yU3BkaC1mT1E0T25rM3pJYTdzaEkzZ0lPVGlCNnc1U3lFTVZWeEJNY1RYOHdFZEJtSGxrUlZmdlBvMW84UXZuRGlSM1dXV3VqM0hkTENqYkF0STVvTjhzSjVnZVRCTzJ2N2stRTdjdjlvWlQ5TFhhejlkdVJISW42Q3JZU0FPejJuMGJNcw?oc=5",
-        "pubDate": "2026-12-15T09:31:42.000Z",
+        "pubDate": "2026-12-15T08:00:00.000Z",
         "sourceName": "IATA",
         "sourceDomain": "iata.org"
       },
@@ -677,54 +722,18 @@
         "pubDate": "2026-12-13T08:12:00.000Z",
         "sourceName": "Báo Chính phủ",
         "sourceDomain": "baochinhphu.vn"
-      },
-      {
-        "id": "hang-khong-iata.org-6-1797062400000",
-        "title": "Airlines caught in the big squeeze",
-        "excerpt": "",
-        "url": "https://news.google.com/rss/articles/CBMickFVX3lxTE83SU9MX0xEcFh0bTRTV2JUSVhsNnMyYndneDNRZVdpMVVZaUVUU19INm1rWllPalBCb2psd2VwVnJQQVlNU243LTNWdFZ2TVA0YThoTXFUMjFTT1V6d1BXRlhLRlFvdWk3MElvbnRDbDZvQQ?oc=5",
-        "pubDate": "2026-12-12T08:00:00.000Z",
-        "sourceName": "IATA",
-        "sourceDomain": "iata.org"
-      },
-      {
-        "id": "hang-khong-baochinhphu.vn-9-1797056160000",
-        "title": "Vietjet khai trương đường bay Nha Trang - Singapore",
-        "excerpt": "",
-        "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxNQjJxTzg5RDE5cm5Ua0hQb3FUelpzUFpYejRWRlVZbklIYW15MHpYOElhTzd1dVdiaHhCUmJtUzBVMDZHWk13UUZVUEJmMklMSlF1SG1vNzY2amdZM0ZlXzk5MWNJWHdwM3RhUnllLWI5SV9CTzhmZjlObTNQT2NFQTFEMFNtTFNfLUNicjRwWU00U21ReXI0U01YYw?oc=5",
-        "pubDate": "2026-12-12T06:16:00.000Z",
-        "sourceName": "Báo Chính phủ",
-        "sourceDomain": "baochinhphu.vn"
-      },
-      {
-        "id": "hang-khong-baochinhphu.vn-7-1797042660000",
-        "title": "Vietjet là thương hiệu hàng không tăng trưởng nhanh nhất thế giới năm 2026",
-        "excerpt": "",
-        "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxONE01UlRIcGt2bk5uY05VZXNpdjUyZ3B1QWxXaFNXMWI2ZzhmTU1QM1FKOUJ3TEJTS1RaMnJXVFI2X2FhMXhYSFZGVWh4MFJ3dkduMVRvQkpEeVZQS3hnOUNxVy1uOWRKNlZpNEpPbDd0NjhxVWNOa1FzclQtTDAyMUlVNl95c2ZWR2hwOFhNOUplemhIYmFxWm4tMGhpNmY2SU9hNlM4RWsyVHZVd1FpYnpza0RWRjVDQzRuVw?oc=5",
-        "pubDate": "2026-12-12T02:31:00.000Z",
-        "sourceName": "Báo Chính phủ",
-        "sourceDomain": "baochinhphu.vn"
-      },
-      {
-        "id": "hang-khong-iata.org-13-1796976000000",
-        "title": "Chart of the Week-11.12.2026",
-        "excerpt": "",
-        "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxNeml5WHVSVFlqOU5wbk1fSDhvdHQtT1VZUF82dHJZZ053X1hlSEY2cHViV09GWW1HaU1yWmtyYklhUUd2b2xOd19Dam1lam9iV3lEekVHQWxqTl9CLVlXa01tTEtHNlNMb3JjTTNVOTluR0lFZkUyOXRsMXBEamkzcWxfSWdIWmFUNWR3eUNyd2VCbGVpbWhJOA?oc=5",
-        "pubDate": "2026-12-11T08:00:00.000Z",
-        "sourceName": "IATA",
-        "sourceDomain": "iata.org"
-      },
-      {
-        "id": "hang-khong-baochinhphu.vn-10-1796957880000",
-        "title": "Các tuyến cao tốc nào sẽ kết nối trực tiếp với Sân bay Gia Bình?",
-        "excerpt": "",
-        "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxNR21NaUdHZ1o3MXpvOWRZSVNGd05iSTNob3A5bDR5WDhJV2d5M2swVDVBTnhfLXhMTHdMYlEwQURpdHpNY0lCZy1aOE5ScmJObTlVNkc2VG1nVDctaG5sLUE4UkYyc25NaUhsRXNhMGV5aVpvekl1aURrZk1tUkxuUHR0ZGhEWWFJRUpleXl1WkxiQURscjZWbGNaZWdkVFdVaS1tQU1zOHlhbjFqVHc?oc=5",
-        "pubDate": "2026-12-11T02:58:00.000Z",
-        "sourceName": "Báo Chính phủ",
-        "sourceDomain": "baochinhphu.vn"
       }
     ],
     "hoa-chat": [
+      {
+        "id": "hoa-chat-moit.gov.vn-1-1798282838000",
+        "title": "Phiên họp lần thứ 15 Tiểu ban hợp tác trong lĩnh vực công nghiệp Việt Nam - Liên bang Nga",
+        "excerpt": "",
+        "url": "https://news.google.com/rss/articles/CBMi5wFBVV95cUxPMDRudVcxT25OcGUwNkN1cXdFUmFlMWxhT1BpX1o0bXlUbkJXMDFpTHhoMlJISEtYLUpjaFRTaVliRWpfNVpMNGl6bk5fSUhmUE5NUTN2RUlMVUJRQzVPTWtDLXkxMkd5MlduQzZsUlRVVGVDXzJVNk8zMnZhd25LTUN4SWZRWHJQSlYyQU1xbUVOTXE1aVpFUXVGYTkzaDVFdmlRUTl0ejJXU0doZDVaVUp1X2hoZXVMeXIzZzNzdDF0RU9YdTZDeTlWVVZuNWRNWFpLQ19XWk9HalhyaUh5dzlVa2dVZFU?oc=5",
+        "pubDate": "2026-12-26T11:00:38.000Z",
+        "sourceName": "Bộ Công Thương",
+        "sourceDomain": "moit.gov.vn"
+      },
       {
         "id": "hoa-chat-moit.gov.vn-8-1798251738000",
         "title": "Mega livestream đưa trái cam Hưng Yên vươn xa",
@@ -735,7 +744,16 @@
         "sourceDomain": "moit.gov.vn"
       },
       {
-        "id": "hoa-chat-moit.gov.vn-14-1798179230000",
+        "id": "hoa-chat-vinachem.com.vn-2-1798186108000",
+        "title": "Tin thị trường và sản phẩm",
+        "excerpt": "",
+        "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxOVm81UlNjOGcyN0JYSlEwcTFwUjRzeFZwZnhfYjBaanpRTUZEaUMwNDBXVVkyU1ZkNjd3MTJTRnAxanhZNjJGSTlrTV91cnFwMm16U0NjMy1XWjFHSjJUX2lhMUE3YUNhSGlxX09lZXhXNVVjT0N4dVh6eGptbGFQM2NEQ3RRT25qcXZnUjVHd2RoWUthWFhTVUM0blBOYVd6M3ZQLThEbkpKcHVHclZ6b0lIWWVmTFY2N2RMRU5ickI1Zw?oc=5",
+        "pubDate": "2026-12-25T08:08:28.000Z",
+        "sourceName": "Vinachem",
+        "sourceDomain": "vinachem.com.vn"
+      },
+      {
+        "id": "hoa-chat-moit.gov.vn-12-1798179230000",
         "title": "Quyết định số 3499/QĐ-BCT về việc thu hồi Giấy xác nhận đủ điều kiện làm thương nhân phân phối xăng dầu",
         "excerpt": "",
         "url": "https://news.google.com/rss/articles/CBMi9gFBVV95cUxNUjB6T0VBYmtLdXZSRlJtT3VqWXdkcm15dVNQbHB4X1pXWGx0OFkxMDJMLS1UcGhPYVFrQmlVOXRmVVRFR3VudFpHNnVJZEctaXhyUWFLWGl5RFdKRUE3WFRlZ0prN1ZXaDRwVWtncm9DT2lJR2VFbHUweXMzS2U2bkltbU9wS1ItYkhnS2xWWl9qMVNsUGpiMU1MVV9sY2p2NWU4LTVMR21DbXVZdC01Y1l1VjdXb0hKdGdmUXdmcHFIQ2lZSEd0Y0doanRoUG9LMnJjZkRQa3R5MmVJaVZQdnNlYlgzYlZ5bXRYVXh0SVFZVllsTUE?oc=5",
@@ -771,7 +789,7 @@
         "sourceDomain": "moit.gov.vn"
       },
       {
-        "id": "hoa-chat-moit.gov.vn-13-1798099259000",
+        "id": "hoa-chat-moit.gov.vn-14-1798099259000",
         "title": "Thông báo điều hành giá bán xăng dầu ngày 24/12/2026",
         "excerpt": "",
         "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxPNC1XekIzVGY2S2QzZUdoZkhGNHBlRnl5Q2hMazRwRENzLU5EZ2pnS252TWhrNzN4ZkpvZGgzM0pkOUJQSVJvZTFYNDg5cGkxZG95TzZMdFlqWkIzYVJRV3NPalotakpFMHFqSEJCOFhQUjFESDFKY090SDFjNkVrNjVGenZJUXZWLTBISEcwYW9rdTJvMzNYN21DRmJKWDFLOFpQeEgwRFVxVGZHdjBUcW1zOA?oc=5",
@@ -780,7 +798,7 @@
         "sourceDomain": "moit.gov.vn"
       },
       {
-        "id": "hoa-chat-vinachem.com.vn-6-1798095343000",
+        "id": "hoa-chat-vinachem.com.vn-8-1798095343000",
         "title": "Các đơn vị Vinachem tích cực hưởng ứng phong trào thi đua “Sáng kiến mỗi ngày”",
         "excerpt": "",
         "url": "https://news.google.com/rss/articles/CBMizwFBVV95cUxQb0IxMzVpRHpYMDhQUEt4VnNLZXA4bWhwRGhvcGFhWFJOYUhIemtmNHJad0p1TjdCOVFtaWhFOTM2U3FnUFlBYXpEdlZ0azZDSGppZHF4TG5DRGUwbDh3eWdyX0ZxYVhfaVkwWEp3N1V4aTZxRFRKdlRrdndFN2lUeWsyZTI2MzkyZ2RYeUpKQUZpSzJsSEVYeGdFdk1VaFpvbTVQS1JFUEw1VHE2bnV5YVdtLXd2Z25YRDNxMENJUXM5aGRjaTROaVdTRnpkWW8?oc=5",
@@ -789,7 +807,7 @@
         "sourceDomain": "vinachem.com.vn"
       },
       {
-        "id": "hoa-chat-moit.gov.vn-3-1798083601000",
+        "id": "hoa-chat-moit.gov.vn-4-1798083601000",
         "title": "Dự thảo Thông tư quy định về hạn ngạch thuế quan nhập khẩu mặt hàng muối năm 2027",
         "excerpt": "",
         "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxPODAtQm41dFl2VVo3QmFuVmJPRS1NaFpEdlhCSWc5RjRiLUQtT1NoN1BEcV85Qk9ET2RqbF9ZRU1uUzVwVVItaV9HVUVtM1FVQ1ZOTnRXckNvN29qTmo0NDk5YjI3VDIzUG10MF95cDJXajhoVFFFcEtuek4tOTFHX2R4VkRKOE9hN2s5cEo5TFZTcmFHZzJNVEczZVVURnpsVFhlR0JjZHJ5X3k5VHF2ai1qUmNhNG1WMWgxTURoTQ?oc=5",
@@ -825,15 +843,6 @@
         "sourceDomain": "moit.gov.vn"
       },
       {
-        "id": "hoa-chat-vinachem.com.vn-1-1798017242000",
-        "title": "Tin thị trường và sản phẩm",
-        "excerpt": "",
-        "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxPakp0OS1TSnROMTU3bHRpeEN3TG1hNzJZQ2RjeHFCSzZHNkJHZFlJdFBaU2VRVzFNS1d6eFJNVlh4Rnh0QlVoVWM1dnhxQ2h0N041Tl9vWGNISVdoZzRVTzRTYzN2UUN5OFN4XzJvMGlES184dFhFREh6aExXRXVmNjEyYlRSUUJCQlAtT1lpOXp3XzIya21jVFJpeXpkVFhiZ3ZpZXhaNUxZVDBTUi1IWGs4eE1Bd0wwN19jNXJlR0VtbExXSWpZ?oc=5",
-        "pubDate": "2026-12-23T09:14:02.000Z",
-        "sourceName": "Vinachem",
-        "sourceDomain": "vinachem.com.vn"
-      },
-      {
         "id": "hoa-chat-congthuong.vn-2-1798011823000",
         "title": "Xây dựng ngành công nghiệp hóa chất an toàn, hiện đại và bền vững",
         "excerpt": "",
@@ -852,16 +861,7 @@
         "sourceDomain": "congthuong.vn"
       },
       {
-        "id": "hoa-chat-moit.gov.vn-0-1797999120000",
-        "title": "Phát huy nguồn lực thương vụ trong phát triển công nghiệp quốc gia",
-        "excerpt": "",
-        "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxNWjVMVWxIazQ1NWc3dVd1SzFaODNKSW51NFlXTzRBQXp3eVdzS05ZM3ZwWlVsbVZaZVJtM3lCbGRLVjAybWpDVTd5SnVlNWpoZ3BLYTJ4QWZBdDJHaEVtb3BVN1pVVUtid2E0aGV6WjBrU3FvcTZzYTU2dzhQcDVCNC1wYlRxSUc5SUhwd3ZlbV83Z3daTXk4LV9aTzhMV2RDdmc1Zk9R?oc=5",
-        "pubDate": "2026-12-23T04:12:00.000Z",
-        "sourceName": "Bộ Công Thương",
-        "sourceDomain": "moit.gov.vn"
-      },
-      {
-        "id": "hoa-chat-moit.gov.vn-2-1797998831000",
+        "id": "hoa-chat-moit.gov.vn-3-1797998831000",
         "title": "Phê duyệt kết quả tuyển chọn tổ chức tham gia điều tra địa chất về khoáng sản đối với đề án “Điều ...",
         "excerpt": "",
         "url": "https://news.google.com/rss/articles/CBMi9gFBVV95cUxQbUZQNTBWc0wyOXp6ZHZsMTZSWTltSDEtTGljVWRPdFpTZlkxN2U0U3o4YU95SEhMeVo0SkRaY0lfWGJ0TVEzaUowcmQycm00SW51TEp0TlFOeVhMUUplbG9GWk5saTlxbFo3ZzZtMVF4aUozRUMwVnZtb0IzM3RzTHBhNFJDZzB4a1NlYnRrTXhjWjllbXdsbWJZcGZNbW5SYmx4YUM2TC14YVdoYXZoU3hHWDh1Wk1aQllsbGdVV200cjQzTFV0MXU3aldCOWs0UFF0eDBYaTlUVVZJMWU0TXJTbzF1RUFIbGlkTlBWMFJjbzcySkE?oc=5",
@@ -870,7 +870,7 @@
         "sourceDomain": "moit.gov.vn"
       },
       {
-        "id": "hoa-chat-vinachem.com.vn-3-1797994853000",
+        "id": "hoa-chat-vinachem.com.vn-5-1797994853000",
         "title": "Điểm báo ngày 23.12.2026",
         "excerpt": "",
         "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxNMDRHNndUQy1VZTNrS3ZZaUk1RE9MMkhZNWlmQVZXUGU3b1FYMklzcHEwc3NtRXpFQnVtUG95TzlUY0ZTVzVOV2g3OVhQQWRLdEtPNk05aUdqVWpfcm5yOVFieDhWV0wtODZZelpuTUR4NDZ6NXhyOVZIamVmZXRDTHQzRFFJcW5HVVRkcjhqWmE?oc=5",
@@ -879,13 +879,22 @@
         "sourceDomain": "vinachem.com.vn"
       },
       {
-        "id": "hoa-chat-vinachem.com.vn-5-1797993952000",
+        "id": "hoa-chat-vinachem.com.vn-7-1797993952000",
         "title": "Thủ tướng Chính phủ tham quan gian trưng bày sản phẩm của Vinachem",
         "excerpt": "",
         "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxQOXBycDFLdVMtTXVFSWI0bllnWndqTnhraVdXc2hIQUwybnNyc0wtUlZfREUzOUlyUW90Zmk0dFhwNkQzMWZ1clRPUEl5MWRSY08tY3pRcGp4VmpILWREdjBNRlhIcktJRG14U242SzVkQUpFTmJKcy1DWjRVWVVoalpRbEZJQkdRd3VqdnRNQjdXREtVYV85b3Y1QTR5UWdUOVhGN0dmSWtxRkdRNzljaEhXU05fZw?oc=5",
         "pubDate": "2026-12-23T02:45:52.000Z",
         "sourceName": "Vinachem",
         "sourceDomain": "vinachem.com.vn"
+      },
+      {
+        "id": "hoa-chat-congthuong.vn-14-1797955500000",
+        "title": "Phát huy nguồn lực thương vụ trong phát triển công nghiệp quốc gia",
+        "excerpt": "",
+        "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxPMzdBM0dDNEtCX0dWbndlejdUQ1RkeDBnNTMzTWtNelN0S1U2d0d0b1ozcDRmNTJyMDB2akxPeUVqVUtXUTZRcjUwRnlhT3RlS1M5ME95V2FvSHZGb0ZxZTFNaTVqVTBxUVpSMWRtVGVHenN6TUxtUkJlUkVpcUEwS0hubXgxWDNhR3d0eWEyWGxxSTR6ZmtzVFdhZGVMajJRSGVReTZrNzZmUms?oc=5",
+        "pubDate": "2026-12-22T16:05:00.000Z",
+        "sourceName": "Báo Công Thương",
+        "sourceDomain": "congthuong.vn"
       },
       {
         "id": "hoa-chat-congthuong.vn-1-1797936090000",
@@ -942,7 +951,7 @@
         "sourceDomain": "vinachem.com.vn"
       },
       {
-        "id": "hoa-chat-vinachem.com.vn-9-1797909014000",
+        "id": "hoa-chat-vinachem.com.vn-12-1797909014000",
         "title": "Vinachem tham dự Hội nghị tổng kết công tác năm 2026 và triển khai nhiệm vụ năm 2027 của ngành Công Thương",
         "excerpt": "",
         "url": "https://news.google.com/rss/articles/CBMi6wFBVV95cUxPbW1JR2ZxNENvUS1ERjNmVWthZWFuMG4wSjVBQUx2R1Jqb3lNSGZYZXN5eDB1VXZLMmhWb2tTck8yQVQwSnI1b3ZMQUN3OWtLQ0hSUndHaUpGUDBmb0xRbGxSeUdkWnRWSHlja0ROVjVmYkdYLXFybmlXLXR5WWt6ZnVMUW80TE1PcWV2WUFoLURCdW1YRlRQbFVIa3IyS05QdjBmdVhtWGJtbmpuTjN0dEhXcU9Ga0I3ek1pSEtCZl90VzdFUUQ4VVBvaEI2dkkwV0xUc2dKY3FxbDkwOXo2VWV2RG0tck51dDRj?oc=5",
@@ -978,7 +987,7 @@
         "sourceDomain": "congthuong.vn"
       },
       {
-        "id": "hoa-chat-moit.gov.vn-1-1797853059000",
+        "id": "hoa-chat-moit.gov.vn-2-1797853059000",
         "title": "Xuất nhập khẩu vượt 259 tỷ USD, Bắc Ninh khẳng định vị thế dẫn đầu cả nước",
         "excerpt": "",
         "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxNYmtJMUFCSHVYNHFSa3o0emtGZHc4S1lwVU9PTUxvTlNFVFNadFBQTGJBT2xhR1R5MGtZUTMzZkpXd2xnVXZrcnpCXzBaTE53Rm5Za3QxUHZ4VG9GbjVLT1YyRE91TkhmazRWOUVxMjBDV19uejBwXzY4cmNVUFplcXUweWRxeUlERU9tVVJ4em40UnZ0aExFWWt0VmYwT0tPakcwbDJ3?oc=5",
@@ -1086,7 +1095,7 @@
         "sourceDomain": "congthuong.vn"
       },
       {
-        "id": "hoa-chat-moit.gov.vn-12-1797818235000",
+        "id": "hoa-chat-moit.gov.vn-13-1797818235000",
         "title": "Bộ Công Thương tổ chức Hội nghị quản trị ngành Công Thương năm 2026, triển khai nhiệm vụ năm 2027",
         "excerpt": "",
         "url": "https://news.google.com/rss/articles/CBMizwFBVV95cUxPU3Zfa3ptZFFpZmluU3A1TTBfUk91U182ZzFfX0J3RlZucEQ5blEwQm0td2dUakJqeHN5UnVIRkhqZ2FGOHdycmszUmxVaUh6OVZMc1pfa2NOWUQ1bjkwNGN2VnIxcy1jS1FheXEtemJYb0dtOVR0a3pHUW5rRDhSbmVqb3dodnlXZC00a3JDY0JxRGRvMjdoemdGQ2hpN1dDYnl1UzlZWGhRLU0wbUZwVmF2dlRfVE9RTTZhT1lENXh1SlhEUXFjMHFETGZIcXc?oc=5",
@@ -1293,7 +1302,7 @@
         "sourceDomain": "moit.gov.vn"
       },
       {
-        "id": "hoa-chat-vinachem.com.vn-8-1797516819000",
+        "id": "hoa-chat-vinachem.com.vn-10-1797516819000",
         "title": "Vinachem tham dự Hội chợ Thương mại quốc tế Campuchia 2026: Tăng cường kết nối, mở rộng thị trường xuất khẩu",
         "excerpt": "",
         "url": "https://news.google.com/rss/articles/CBMi6wFBVV95cUxQZ0dCTEVIOWEtcURuY3hOOHZ5cDdLWm1VNzZFY1FoX1hTVXFJY1N0UTF4UE9kZ0RTVXdILWRtUUtyRmo0OXBOZ2RFSFlqeENqclkyLWtXTF8xM0xnVDd2ZllmdjczajluNmQ4T3pic1FuNVhrdEZqTFUyY0NzbVg4YzA5NmNFWWNTaV9ObmI1bVJjaUplX0JKUE1xT1h5V2NyRUFCQmN6bm1LOUxXT2VtSkl5VXhlVl9QSDU5SGFzVldiOEtKaE9BRXA4YXpQclY1cm5yS1hSUTBtYlpoeWpObHIzMFlLM1NyeDlN?oc=5",
@@ -1435,20 +1444,11 @@
         "pubDate": "2026-12-16T11:20:33.000Z",
         "sourceName": "Vinachem",
         "sourceDomain": "vinachem.com.vn"
-      },
-      {
-        "id": "hoa-chat-vinachem.com.vn-14-1797415587000",
-        "title": "Apatit Việt Nam tăng cường phòng, chống ma túy, xây dựng môi trường lao động an toàn",
-        "excerpt": "",
-        "url": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxNXy04RUtGQ2JlODIzOTZ3bURvTEdJMXFfNDd3T0NxY2E5dXJhNFdjSmtKanFYTEpXSFRCNzMzNGk5VVFFMkRUMGd2VHMtX184dlVtMHIyVHVZRmZlYkZsN3dpUVdHS25Fa2haRWpaakhuS0h1ZnhOaG4wV0hsanpyeHN3SEIxZEJLZlpXSnB1Z245M3g4ZnhsZGx5N204dTA5Sk8zeFppOHhXTF9GSlpZNU82VnhyNV9aaVJCMTVMeFpBaHZZT1VadzY2NTF4Rkx6MXctSmZVNA?oc=5",
-        "pubDate": "2026-12-16T10:06:27.000Z",
-        "sourceName": "Vinachem",
-        "sourceDomain": "vinachem.com.vn"
       }
     ],
     "ngan-hang": [
       {
-        "id": "ngan-hang-thoibaotaichinhvietnam.vn-6-1798232606000",
+        "id": "ngan-hang-thoibaotaichinhvietnam.vn-7-1798232606000",
         "title": "Nhiều ứng dụng ngân hàng gián đoạn giao dịch kéo dài",
         "excerpt": "",
         "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxQakIyeFZ6Sk9FQ2Z3clk4MVVteUM4UjEyd0V5RWhkZXhqRXZ2eTFuRHVIS2NqS09jRHYwUk9FdmJiMUlpb01NWWVFXzd3X0VXRy1rMGVISGQ4bDV3V3VINjNsTDVUQlFPbDVqdW1TWk55X3dLeklUV2NKUFZpU01rNHRWN1lIam5pemdIc0FTV0haWHNpOVlGdDYyWTJ3dEU?oc=5",
@@ -1457,7 +1457,7 @@
         "sourceDomain": "thoibaotaichinhvietnam.vn"
       },
       {
-        "id": "ngan-hang-thoibaotaichinhvietnam.vn-7-1798230918000",
+        "id": "ngan-hang-thoibaotaichinhvietnam.vn-8-1798230918000",
         "title": "Những ngân hàng đầu tiên được cấp phép tại VIFC, mở rộng cánh cửa kết nối dòng vốn quốc tế",
         "excerpt": "",
         "url": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxPU2ZQN1JyY19saWRWYUs0NjN1ZFVoZnZ6YTdkcS1sLTVtQU85TmdMdUZIUG1KUmpyRkJGM2pOWEx4MzFBTjVRMW9Zdm1rc2xHWmxwZkZNRWRYeTJzTkZSd3ZtWnc2UUhRaE8tVW1XVkZTSDU2QUVOTHktbHNuSE5qVG83S1ZORzdfNE1XNDlCdFFxb3paYmhaMHMwZGo2dkRIQm1NRWh3Q3kwNHpNNktUVzhWWnpQRnZkMS1PQjNnbjl2LXJWNXo4cHRiWW1tRVBf?oc=5",
@@ -1493,7 +1493,7 @@
         "sourceDomain": "thoibaotaichinhvietnam.vn"
       },
       {
-        "id": "ngan-hang-thoibaonganhang.vn-1-1798100264000",
+        "id": "ngan-hang-thoibaonganhang.vn-0-1798100264000",
         "title": "Ngành Ngân hàng đạt kết quả toàn diện, tạo đà tăng tốc, bứt phá năm 2027",
         "excerpt": "",
         "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxPeERLeGpqdE9hVzZCWHFScm5kU0JvNDFqcE9rTHYzVGxYSmhtSkxyd2liNXZTcTBNbENBVHpXWkV4d0FXTkVhUURiOWJUX3kyaXRuTGhjMGplOG1qdFA1OW1UamNPbURxTzdGaEkybGVoa3hPdkJfVmxDQTVhTi1mNTc4ZGlXTlFFaWYwWlVPWHlNUy1LRlIwcmp5S1dKMElCNlJYcmRxUGdOYmdYc1E?oc=5",
@@ -1511,7 +1511,7 @@
         "sourceDomain": "thoibaonganhang.vn"
       },
       {
-        "id": "ngan-hang-thoibaotaichinhvietnam.vn-8-1798068159000",
+        "id": "ngan-hang-thoibaotaichinhvietnam.vn-9-1798068159000",
         "title": "Phân bảng cổ phiếu: Thêm động lực để ngân hàng mở room ngoại, tăng sức hút",
         "excerpt": "",
         "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxOXzlXVEJmOVNXWFlMZnJGT0NFUVZtcEJhRkllTnFZX1FRUmRpSkY3alIwTnFmMUJKVXI3d2dIWFE1LXRMNE9qdVhDaGZMWUtrckFvODVwVHJVVlJ1X3ZkcWg4eklINmREbDdrU1pENzlXcE50WmpNdmJfSnF0V2RoVWtLVUIzWXVQUnY2aHpYTFNvNFJWaG9PQjhiZzZrbkF0NkcxUF9HSDliMEIyQjdHaE40ZUExeERxb1E?oc=5",
@@ -1529,7 +1529,7 @@
         "sourceDomain": "bis.org"
       },
       {
-        "id": "ngan-hang-thoibaonganhang.vn-9-1798021312000",
+        "id": "ngan-hang-thoibaonganhang.vn-8-1798021312000",
         "title": "Kiên định mục tiêu giữ ổn định mặt bằng lãi suất",
         "excerpt": "",
         "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxOLWZydWpqU0JnU2JUbThFWEgwcVAxM3hlR1czSjJpb3ZyMEVuck9yd25RMVZldmRzYld0N281TzdhZ2IwWE91bnRXNFAzeno1VWJDRGg1SklDMzNnVWxJd2lNX1JPVDRCa00wZHZ2S3ZwNF8xM29TeGZ4SDFvNEFqTDhtRHRpSW9Tc1FLQmN1SEU?oc=5",
@@ -1538,7 +1538,7 @@
         "sourceDomain": "thoibaonganhang.vn"
       },
       {
-        "id": "ngan-hang-thoibaonganhang.vn-0-1797997477000",
+        "id": "ngan-hang-thoibaonganhang.vn-1-1797997477000",
         "title": "Chính sách tiền tệ sẽ điều hành thế nào trước những thách thức của năm 2027?",
         "excerpt": "",
         "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxOS0Yya3hjSVp0Q0hnbjhUeHFMZVYwXy1LM1FBaHYzMnBlSUJvQlFBdFlveHdzQjBhMGFWaEVfcTJpakVzajRlVDU1ajhVZWliQUUyWVNuYzdHelVjdHAwVjRXT09zUzZFNXlpVm05WU9UZTFjaVByYy1KU2FjaEdwOEtiZ256Vm9JZTVUUHhkQm9tRnNxcWU1UFE4VnJocnctNjExOHhYcGwtVU84dDh0OGo1VkY?oc=5",
@@ -1561,6 +1561,15 @@
         "excerpt": "",
         "url": "https://news.google.com/rss/articles/CBMi4gFBVV95cUxPX3FBSFRxVkVaak1ZaHhsZl84M3pqNVdZZGJZeWZOcmV4bTc4QzJXd1d1OUpBdnZydmRQQmpfZVZnN19EMmJpWlo3UTBzVUpDWnd1STQ5R1pFRTllT0Eydm0xWEx3MzBOVkpvaVhZaEhLejduQXdQVDNST1o3LWhueDFISVRXaVQ3d1NQM0tMbmhQOUFtVmVZbzh1R1oyMGJFQzlxRHhDZGFpUHVlTVN5VXY0MXpMWlpkaFQ2bFJ6VlVxR3dITGVfbkZCbXBYMjNybzRGUS1PWEx0bi1rdFVwWkR3?oc=5",
         "pubDate": "2026-12-22T21:46:19.000Z",
+        "sourceName": "IMF",
+        "sourceDomain": "imf.org"
+      },
+      {
+        "id": "ngan-hang-imf.org-13-1797973440000",
+        "title": "IMF Executive Board Completes the Sixth and Seventh Reviews Under the Extended Credit Facility Arrangement for the Union of the Comoros",
+        "excerpt": "",
+        "url": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxOTkVtaVM4RkVjTHNmeGgxc3poNzBHZnZ2UC1TSzl2ZHpnZjNBYjhwczdYMHdaMWpoYmIyM3NMaWZacWNTUzBJVU1qbGFISTBkQklqZ1NPaXBRblA1RkJVTlZhbGt6eVgzbXpUWWZSSThhZ3ZIWk5nOFk4ZFFrQndEVUJNWi11cXNfdDhjeFJpVmtqSWxvRzJ5UTU2TWQwNGYzMGJUVlpZSVlxUDJVSC1fdjhleXFFcFY0SXJFOHpBZVBKUElTQkpLMlkwQ1F0dUJuaEV3OA?oc=5",
+        "pubDate": "2026-12-22T21:04:00.000Z",
         "sourceName": "IMF",
         "sourceDomain": "imf.org"
       },
@@ -1590,6 +1599,15 @@
         "pubDate": "2026-12-22T05:20:42.000Z",
         "sourceName": "Thời báo Ngân hàng",
         "sourceDomain": "thoibaonganhang.vn"
+      },
+      {
+        "id": "ngan-hang-imf.org-8-1797907069000",
+        "title": "Le conseil d’administration du FMI approuve un accord au titre de la facilité élargie de crédit d’un montant de 2 milliards de dollars en faveur du Sénégal",
+        "excerpt": "",
+        "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxOdVU3N3V0WlRCLWwzOHozSXZOM3Rad2U4Y1p6dDFnQVl5Qm8xZFo3Q0l5Z1VudW9Pc1RFeVBON0lUQ0xZc0tyLVdiSTFMMjhPa010U0tiVVBqZ2tBdmhMVWFXTU1lempJQTRPVU9JSG9rV1pRd0NfcW5ROWdPTDU0MUtYRXN5X3BvOUZJZWpzNHBGUzBSbmJNajhSSldpQXhFTVBNdkxCc0U4bndwQ0lMODRRR3EtamdKNExoLVZieXdZUUU?oc=5",
+        "pubDate": "2026-12-22T02:37:49.000Z",
+        "sourceName": "IMF",
+        "sourceDomain": "imf.org"
       },
       {
         "id": "ngan-hang-imf.org-4-1797902779000",
@@ -1673,7 +1691,7 @@
         "sourceDomain": "thoibaonganhang.vn"
       },
       {
-        "id": "ngan-hang-thoibaonganhang.vn-7-1797857040000",
+        "id": "ngan-hang-thoibaonganhang.vn-6-1797857040000",
         "title": "Nâng cao chất lượng tín dụng từ xử lý và phòng ngừa nợ xấu",
         "excerpt": "",
         "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxNV2FYR0pTVG0tNGZ1TXZPM1QyWnAzRzFzV0pxZkZrMGQ3bjlnYy1aSXFnX0ZLZVhqN0F4bkUydVhlUlZRYU4wcVpCenktM0l0dHlOZFJkZ3FSY1VPRXhZLTB3dWlWZjRkQkVTWGxUUGwwcmM1WlBLRTZ6UjIzaDlkOWpaZG1WNWNRQzctbGVSSEhTSEQxdENiekNLUWI?oc=5",
@@ -1700,7 +1718,7 @@
         "sourceDomain": "bis.org"
       },
       {
-        "id": "ngan-hang-thoibaotaichinhvietnam.vn-9-1797852157000",
+        "id": "ngan-hang-thoibaotaichinhvietnam.vn-10-1797852157000",
         "title": "TCBS dự báo lợi nhuận ngân hàng tăng chậm hơn tín dụng năm 2027, tiền gửi là lớp tài sản hấp dẫn",
         "excerpt": "",
         "url": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxOQko0STJSVFFGU0FmeDZBR1ltTHkwV0twajF4NGdqUmpFS1BVM3RPQjZoNXhXdk14TFJKQlprOFZBZHJPZXhmSkhCNDhRXzM2Q00wYVVwTVdoRkUzVk1lWU43elZId29qWlRfa3ZZTWNVbXNwT0FIVkZ4bVpiYm5sdS1RUExpbC1yQWpZRG5nN1MwNzRpcGhPVjBFVnR0VDJqek9pc2ExN0k1amVfblp6a3MwbERBYl9nMmQzMFdzUVVxZFA0ZW1mLVJBdDFjaF9DX1RjbVVFb3I?oc=5",
@@ -1718,7 +1736,7 @@
         "sourceDomain": "imf.org"
       },
       {
-        "id": "ngan-hang-thoibaonganhang.vn-10-1797819215000",
+        "id": "ngan-hang-thoibaonganhang.vn-9-1797819215000",
         "title": "Sáng 21/12: Tỷ giá trung tâm giảm 5 đồng",
         "excerpt": "",
         "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxPMFNrdVdZeDgzTWVuYTc3UjhZQTFSRFk3QlE0TXlRTW1SRnRZNFlNV2loV3NUTE5NV3gxVzBKRVdScEFobHoyb3JuWWFjSnpUaXByZk1SYnJ2ZmR1Nzhtbm9Bemg2TWU4ek9GWWkzMklxMjBsUmgzdXZqNC1sQ1MwZDJhYw?oc=5",
@@ -1727,7 +1745,7 @@
         "sourceDomain": "thoibaonganhang.vn"
       },
       {
-        "id": "ngan-hang-thoibaotaichinhvietnam.vn-13-1797770000000",
+        "id": "ngan-hang-thoibaotaichinhvietnam.vn-14-1797770000000",
         "title": "Mở rộng vai trò của DATC trong xử lý nợ xấu ngân hàng",
         "excerpt": "",
         "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxNdXo0dnRYQzdQZm1XNnM1U1E3Z2FjN2FpbV9LUlB2SUllZ054UmY0VEZ0TUJDVVJ0X3pwZTdCeTlnNmhJSnF3ak1kQnoya1poSlR2cFczcm1XUkZFM08tWXlQVS1PMnFQcHZWejJYaHVUclVKZW1NYmNtN1hWblN5bnRmc0pQWDVzc0RtMWpfWmYxVmxVMk1ZSU9tc3hYM1RU?oc=5",
@@ -1880,7 +1898,7 @@
         "sourceDomain": "bis.org"
       },
       {
-        "id": "ngan-hang-bis.org-5-1797593068000",
+        "id": "ngan-hang-bis.org-4-1797593068000",
         "title": "Setting the foundation – results of the 2025 BIS survey on tokenisation, retail central bank digital currencies and crypto",
         "excerpt": "",
         "url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxOb0Etb2lTakl0TGJUNnlFUzNYZWpyNElUY0hBZ19IT1dGbHdrSld1MktzS3JIVVE0ckFKRlpEZXR3TS1vZEhiVHdPS19oRlYtT05XTGNjZm5YUFZ4T0xwYlpKU3I0aXNRZG91ekVZWi14eG9KdkxrT2ZLSlZ1c1U3WFdsSmVKMU9ucU04OVZZWFNVU3lmTFhtLVpzUzBWMXFyTE8wT1lrLWR1Z19VWE1XRkxQSU91RUV3dGxrY2dHOFFIcnROU3JabkwteEo2QQ?oc=5",
@@ -1889,7 +1907,7 @@
         "sourceDomain": "bis.org"
       },
       {
-        "id": "ngan-hang-bis.org-6-1797584639000",
+        "id": "ngan-hang-bis.org-5-1797584639000",
         "title": "Statement from Fabio Panetta, Chair of the BIS Board, on the confirmation of Pablo Hernández de Cos as European Central Bank President | Bank for International Settlements",
         "excerpt": "",
         "url": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxQd0tGdjNQVnJKVDZ0MjJvQ0FseGZseE1sRFVybkhIdkwwMFVYSWR5NFpKUTFJVGZhVndCcjFkdkJCLXY3aFlmV25FY3o1dUZCSFk0Nks1T2hVSmVGVHlJTkxqOXFhY0hhbk9MUm9FSzlSOHRrSURCcWpRQnV1ZVlJNnRZbmY4X3V0R2NQMFVqQjZhZnlic1hSU1o2ZUpXU294RlVQVjgzN09rcTZGakhiT1BSdl9vQlNCMzk4WUVtTWNUcXZDOXROVWEzYm1PSURjbFE?oc=5",
@@ -1970,7 +1988,7 @@
         "sourceDomain": "imf.org"
       },
       {
-        "id": "ngan-hang-imf.org-14-1797542327000",
+        "id": "ngan-hang-imf.org-12-1797542327000",
         "title": "Rwanda: First Review Under the Extended Credit Facility, Monetary Policy Consultation, and Request for Modification of Performance Criteria-Press Release; Staff Report; Statement by Staff Representative; and Statement by the Executive Director for Rwanda",
         "excerpt": "",
         "url": "https://news.google.com/rss/articles/CBMi5gFBVV95cUxNQnd5Q3lpcExTYzVid0hPVzk0U0htQ2FkNUpVN3hfYklUZW9MNTBfMWJFQU05RmV3NVBwTUJnMkEzWlJNd1F1MnhoWkhiXzVSaF9kVE5uam5ocXh3UFBxTmo4OGREWXNXSDdUU2FLZE5FVV9KNTZoUzhqUmpKVnl4TUpPc19iZDJyVXV1b0tRQUxDTkhGcFpKSC1XdjFCY3lZR05UVExBTVBYX0RMZ3VPZG5tcWF4cG5aTDRjVUIxVmdlUkVWQXFFWWtpd3ZGOHlqQ3RMM2ZEQVhyeHBBWHZ1Y2VGVGYyQQ?oc=5",
@@ -1979,7 +1997,7 @@
         "sourceDomain": "imf.org"
       },
       {
-        "id": "ngan-hang-bis.org-4-1797508800000",
+        "id": "ngan-hang-bis.org-6-1797508800000",
         "title": "What's in a name? Defining private credit",
         "excerpt": "",
         "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxQSFlPVGloUWFxMEtabmJ5YjV0UEE3MXNVZEpqcHJNR29wVUU4MzM2MGprazR6MzdNczU2MzZDZ1ZmRFJWSk56VEUzUV9nTnJaSFNqSkhQTFpKT01uNnQwWWZxckdFUTFqazFqb2syUDZ1NDRoNE5QdFh4amJoM2VldjRWNm9RWWM?oc=5",
@@ -2087,7 +2105,7 @@
         "sourceDomain": "bis.org"
       },
       {
-        "id": "ngan-hang-imf.org-12-1797408000000",
+        "id": "ngan-hang-imf.org-10-1797408000000",
         "title": "What Makes Monetary Policy Work in Sub-Saharan Africa",
         "excerpt": "",
         "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxOMHZ6ZmpZYk41T3NpTjV6aGpSTUpFcEg1N1liMDZpZ09JenJfQ0lXQkp4VGxLMmhOckltVjRPX2p1enFSTHMwelN1d2pXZzc1bk5KZnNqeFJsWW4xV3h0YkNaOVF3TmZjYmxSYkl4cVdBYzhJQmxHQXZqQjZLOElOblpKb1pqZmlFWXdjUGg0TjJkSGNMcWV1ZkdBd0ZlZlNzVkdhRQ?oc=5",
@@ -2148,24 +2166,6 @@
         "pubDate": "2026-12-15T23:18:59.000Z",
         "sourceName": "Thời báo Ngân hàng",
         "sourceDomain": "thoibaonganhang.vn"
-      },
-      {
-        "id": "ngan-hang-thoibaotaichinhvietnam.vn-4-1797338281000",
-        "title": "Mirae Asset dự báo ngành ngân hàng năm 2027 “chậm để chắc”, hạ dự phóng lợi nhuận nhiều nhà băng",
-        "excerpt": "",
-        "url": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxQZWsydHVMYVNNbm1aRFFON2x0dUc4bjkwY1Vqa0d6VmVEUm9yOTdPNDBvZ29SUVBhaVN1clI5U2hUQlk0cUJCY0piYTJCRWt2UVF0N0xTQnN1TTZ1dHdXRkRaaU4xUEtVZXcyU09ja29Ldi1nOUpQN2dOTFVyQXdMOHVDN28wNlJISjJSS3ZrOURJX1hzbHZXaDBJdXE1MzkzOWFJWGNzRi12UGhvZ3IyUDgyVXQybmZQUXNyYld5VHdMUGJYOWRvYjlDMktSSnRSRzVOY0VB?oc=5",
-        "pubDate": "2026-12-15T12:38:01.000Z",
-        "sourceName": "Thời báo Tài chính VN",
-        "sourceDomain": "thoibaotaichinhvietnam.vn"
-      },
-      {
-        "id": "ngan-hang-bis.org-9-1797336000000",
-        "title": "Inflation, households, and central banks around the world",
-        "excerpt": "",
-        "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxPTGFSZVpHNEdkZDNScXdyd3dIeDNadDltSTIzMEpLZzdYXzdIa2h5X2Uwc0JnbVBDN1dDNElqcUFGZjAzVXBCMUdoUlpZMU9NU2JvTElmWmJBTXdRSUR4WE9mUW1jNFpxN0tkMWdlLVRPNGllTlc2OWx1bnF3MnY0eVBUN1lZVFhpRlBlc0R4UUxqYkVQTU5yV05oaW5jRndBNTJrb0NB?oc=5",
-        "pubDate": "2026-12-15T12:00:00.000Z",
-        "sourceName": "BIS",
-        "sourceDomain": "bis.org"
       }
     ],
     "nhua": [
@@ -2638,7 +2638,7 @@
         "sourceDomain": "baochinhphu.vn"
       },
       {
-        "id": "nhua-icis.com-14-1796292596000",
+        "id": "nhua-icis.com-13-1796292596000",
         "title": "Polyethylene Terephthalate (PET) Price Report",
         "excerpt": "",
         "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxNb3Izamhwc1dYRWo4cVJFbVNaSy1wLVRTUkJkR3NLN3QyUmM4Q0Nqb2djTUc3Qkd2dDIzUVd5VGxLLVMzbFQ5Q1JFUV80T2VEWnRVbldMZHh4Z0xmQlVmODBIWTlWQ2w5M3hMS1JEZkJWNXpxdmxDTGRMajdSMS1PZ0RxSnJHLU0?oc=5",
@@ -2892,13 +2892,31 @@
     ],
     "dien": [
       {
-        "id": "dien-nangluongvietnam.vn-7-1798250158000",
+        "id": "dien-nangluongvietnam.vn-0-1798250158000",
         "title": "EVNGENCO3 khởi động hai dự án điện mặt trời nổi trên hồ Thủy điện Buôn Kuốp và Srêpốk 3 (tại Lâm Đồng)",
         "excerpt": "",
         "url": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxPdmlkTGlKMGhkSUtzeVA3ZUc2LWdQMFl0ZFMtdHNVQUpxZFlDYjRxQmdSa1FVakNVLXI1TTNYb25UT1lOWEZVX3VneXhkc2ExTTRlOWR0OVdIMTRPN2c5SFRqSXBhN1NCd25Oa0pSbGczb1RHWjFjUFFZc0FqcUx5cUFuNUdQaTJrZFlQTWtwQlctZE1pYVlCYW5vUWpUZmxrVlc3b1ZLTm12SGpVUWpySGxDXzdaUExKSDRyelBSWjBjVE03OFBGd0NqVzBlWWdSWTJoZXRB?oc=5",
         "pubDate": "2026-12-26T01:55:58.000Z",
         "sourceName": "Năng lượng Việt Nam",
         "sourceDomain": "nangluongvietnam.vn"
+      },
+      {
+        "id": "dien-evn.com.vn-11-1798207680000",
+        "title": "PC Gia Lai: Hành trình 50 năm đưa điện từ cao nguyên đến duyên hải",
+        "excerpt": "",
+        "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxQQWYwZVI4LXR2MmtCQmEzZFpNQ3NZZUc3LXR6YjdEdzJiZXBmZDBTazg1OEU0UERvV1NxbEgtOFU1OUc4MkpXVXhMcVNia08zS0duS1Zhb1ZwZXExb2ZSTWxNeWFPSTREeGgycVRVRDIyazNIZnlPWi1rTGxBSFhEM0d1YkZLQTdGaUtJakEwb0wyR2FoSm1RalZlNUE4b01SMjYydU1HWW9SNkZadWRLUmVrLVpSY0k?oc=5",
+        "pubDate": "2026-12-25T14:08:00.000Z",
+        "sourceName": "EVN",
+        "sourceDomain": "evn.com.vn"
+      },
+      {
+        "id": "dien-evn.com.vn-7-1798205640000",
+        "title": "Thủy điện Hòa Bình: Nâng cao độ tin cậy vận hành, góp phần bảo đảm cung ứng điện năm 2027",
+        "excerpt": "",
+        "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxPY3V1RTJ3YjJyZGotV1o5QkdibUFHT1JwcWZJdGRYa1FsaldkbnBqLTdpaTVJQ0dpYmRXQ016TFh0eVhTaE45amVhLTlTNDZfOFdwQ3U1cjhUR216cnkyNFRBVmtSbF9ZR3o3S1VXdEZqUkMtSDBlelhhM09oUzFVU3Z1cUNWZDVVanRtY3ZmR2g2UEtwTkFMeWhMdU9ZUUJZNExLczNBeDE5bjJubFVvVXB2OG1EdWNKLWVGSHhIcmNCSnU2T3VzckxkME0?oc=5",
+        "pubDate": "2026-12-25T13:34:00.000Z",
+        "sourceName": "EVN",
+        "sourceDomain": "evn.com.vn"
       },
       {
         "id": "dien-evn.com.vn-13-1798112640000",
@@ -2910,7 +2928,7 @@
         "sourceDomain": "evn.com.vn"
       },
       {
-        "id": "dien-evn.com.vn-8-1798077600000",
+        "id": "dien-evn.com.vn-6-1798077600000",
         "title": "Công tác thông tin, tuyên truyền về phát triển điện hạt nhân là nhiệm vụ rất quan trọng",
         "excerpt": "",
         "url": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxQUlUzcGFtbmdYMUZIV1BIT3prZHFtVm52QU8tYllzeHhYZGhRUWZ4OVhndFktSHFoaXJHbnpJQjgyMFFtLXh4OGl4VDExOURDOGNUazJxUElobGdUcEYwSExVNXNFNE04ZGROVERiTENFRlQ0SXFkZVN3SXBWRUdmTjF2T2VZTFdNTzNxTy10cW9KTkV3YVVTNU95ZHAzUjVSdHo1NWdzSzNYNnlWbmt3ZDlZdW8tUGhqb1pKUFVvWGx6c2RoQWhMY2tWWXRaeW04QnRnUUhPcGc?oc=5",
@@ -2919,7 +2937,7 @@
         "sourceDomain": "evn.com.vn"
       },
       {
-        "id": "dien-nangluongvietnam.vn-0-1798068513000",
+        "id": "dien-nangluongvietnam.vn-1-1798068513000",
         "title": "Tình hình triển khai dự án mở rộng Nhà máy Thủy điện Tuyên Quang (cập nhật 24/12/2026)",
         "excerpt": "",
         "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxNa0c2SkZKYldfRG5iTnlhaEhGQ3pKamFVSUNYQ1hXMGtzTndwNHhUeWlWOEJlY21MaHhNbG96SllGdFlaUC02VHhDcF93SjJQQjZVR3BjZjZQb1dfbWIyaXU4VzBVSHpRcjdXNmxpVDJPZmNLR25pdVBUWk11MW0xbWM5VTdSM2ZRM1ZxWk1MbW1VT0ZUcjZxTGxxNS1Pb3JPcWh6NzVKeTBrTWJZYUo1RzRjQTBiVUU4YTdhQkp3?oc=5",
@@ -2928,7 +2946,7 @@
         "sourceDomain": "nangluongvietnam.vn"
       },
       {
-        "id": "dien-evn.com.vn-2-1798032660000",
+        "id": "dien-evn.com.vn-1-1798032660000",
         "title": "Công ty Mua bán điện: Hoàn thành toàn diện các chỉ tiêu, kế hoạch năm 2026",
         "excerpt": "",
         "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxPVzNwVUlHZWN6ZU9uOXhPamNlVHpHWWpQX3dlR2x3SFU2bFo0WmdYeENkYzhodzJyQW83RVNjMG1OcWN4d3hLM1NFcF9lUWRINWdyRlZCMVlESVE0djFjWGxzQ2pub29yRkJKQ2c1RS1ZbS1vcjVJeVotZFZGSXRXZl9GNk1ZbVJDamxWaFR0eEowS3JRT3I4ZEkwdE1YYmpXNFRQN2VHMVZZckVrY3Z0dHRCZzB1WVg5?oc=5",
@@ -2946,7 +2964,7 @@
         "sourceDomain": "congthuong.vn"
       },
       {
-        "id": "dien-evn.com.vn-4-1798022340000",
+        "id": "dien-evn.com.vn-3-1798022340000",
         "title": "Phó Tổng giám đốc EVN Phạm Hồng Phương làm việc với lãnh đạo UBND tỉnh Tuyên Quang",
         "excerpt": "",
         "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxQS2NkMUQzcEpRcVZ6YXpJbXBjRHZNX3h4VXRTMkhINzZ6TUpWb1A1aHIwMTZIVGFXazdteExVWVRrTzRFZkE1Nkc5djhURHlRMXVLd3VqU1hsTVFYaXJZcDRMaW93WGJPUzJ4ZDNIczh3NlhVQ1dyX0ExaWNSS3d4UFBZV1ZOazRrSXRKT0lUdW0xWnhVNW1laXFMN1h0NXF4UmdJdEIxXzZzZHBiU0RBeU9QZ2dRZ2NKU3BWcG1jZW00b09CYjlIYTQxSG4?oc=5",
@@ -2991,7 +3009,7 @@
         "sourceDomain": "evn.com.vn"
       },
       {
-        "id": "dien-nangluongvietnam.vn-1-1797895873000",
+        "id": "dien-nangluongvietnam.vn-2-1797895873000",
         "title": "Cơ chế doanh thu cho các nhà máy thủy điện mở rộng ở Việt Nam",
         "excerpt": "",
         "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxNemVCTjBVNHJud3B3YTBPT0ZoakJPenhXREQ0RUhiWHVQOUNra2FQMmVWNFhyMkJncjFqNkpaMDhIdFJiX3FhVmZqbzN5UDREMFBHLWhRbGtyckg4UXRIYWZHNWhJQlVVeGNsMlFKdnBZYlZURUU2M0lQVTVvR3M0c3kxMV8xUm5CV0NucHdvRnVBaFdGRkQ1OUEwZWdVNEd3MXc?oc=5",
@@ -3018,7 +3036,7 @@
         "sourceDomain": "congthuong.vn"
       },
       {
-        "id": "dien-evn.com.vn-9-1797824340000",
+        "id": "dien-evn.com.vn-8-1797824340000",
         "title": "Phó Thủ tướng Thường trực Phạm Gia Túc: EVN có những đóng góp rất quan trọng vào sự phát triển của đất nước",
         "excerpt": "",
         "url": "https://news.google.com/rss/articles/CBMi6wFBVV95cUxOMUNETmJOTW9sTFV3eVJFNFQ0VW50UGw4Z2lJd2gySDA4VzBjQjdhLUZTcDVBQVhMZXgtWXZZSlB4OXI0blFkcm1WSnl2bzlVbS13N0FSOXBINmxnc2pNTWpxamFnNUpUakVrOV9zc2dTWHExU0RVbHBUelhtSU1RZnBwTzk3eUM3dHpvYnFLMTZ4cXBZeFBLaXVkTUxkN0hiQ1cydzhwVlNfSVc4NmZMSkRpQXpQLUVhZWVsR1EzOEpMRjNnTENoblYwQmw0aExFM3ltc2Q3d1pPbE02YUZIY2x3Z0xKalE3Y29B?oc=5",
@@ -3027,7 +3045,7 @@
         "sourceDomain": "evn.com.vn"
       },
       {
-        "id": "dien-evn.com.vn-1-1797816840000",
+        "id": "dien-evn.com.vn-2-1797816840000",
         "title": "EVN bảo đảm cung ứng điện, hoàn thành và vượt nhiều chỉ tiêu kế hoạch năm 2026",
         "excerpt": "",
         "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxQQjRfVm8yVU5Gel85Y2VPeHltX1oxWFFDbmtONVY4RS1iUGxEdXRmS0p4Nm9CZFB4VUEwUWhialMyOFhqRzBZcFF3dWo2M294TTdNVWk4RUdKaExubms4MUZxbl9icVJVM2hXM0J1VkVLMEVQRFpObE9rdnNvbjZLZm55d2l5X0lnZlMzRnRvUUw5S3h5OTdwbGlWSi1xRFdCMHZicnpnZVBFNDh2eGVXRkdPZnlYWTcxWThmMGdUZ3FWQk1v?oc=5",
@@ -3045,7 +3063,7 @@
         "sourceDomain": "evn.com.vn"
       },
       {
-        "id": "dien-iea.org-11-1797667682000",
+        "id": "dien-iea.org-10-1797667682000",
         "title": "Global renewable capacity, national ambitions and IEA forecasts compared with the COP28 tripling pledge, 2022-2031",
         "excerpt": "",
         "url": "https://news.google.com/rss/articles/CBMi8AFBVV95cUxPQlBHSERlOENwN2VhdXdrbWVmMzY0WXBMYnJpTGFzQmdQVmtGbXpvNjd2LWZlZ01NOXljeW5YYmh5MjQ4SUptdGRqNVI2X3NRcE9ndEkzUGRoamVKMmItQ205OGQ1M1RlQWd3TTFmWmhIbVdqb1RhSUZBcFBUNVQtNVNBMVB5QVZMbHd4SW9QaWEtQzRXNDBseTZnUEg5QmNFLXpKaGI4OEEyZWFlVmxQN2xZS3cxLVVmYm5UNzZlY3dWRnFDN1U4OHpGY2xFdVdJTWlqclBrUjU2ejlyMUdrQ1VEaG45ZEFaX0FVbWxFWDk?oc=5",
@@ -3081,7 +3099,7 @@
         "sourceDomain": "evn.com.vn"
       },
       {
-        "id": "dien-iea.org-3-1797600721000",
+        "id": "dien-iea.org-1-1797600721000",
         "title": "Renewable power is growing faster than national ambitions, but stronger action is needed to meet COP28 tripling goal",
         "excerpt": "",
         "url": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxPZDlOcElFVzlxNTJUeWtndWRZbXhSUUZLcERxOWU0TUxLSnQyRXhKc0ZGakRfdWE4bHI5RlBqb20tUkl2NGpLR1RRaEVuWWpoWnRac0VWZUpSYWZGMkg1Y1RURkRFMVJXU1loOE5WNHhIdTVWYzBEMm5Id1RBS3JVMks2di1YcmlXemg0RGI3VWtwT1NGcUxMdWF0YmlaTURLRTR6VUhoUGhyeEZUYXRnbkNnQ2k0SHZOSm50VXV1TEdjcjVHMUxoNmhNbk41SDJjLUl4aXhkSQ?oc=5",
@@ -3090,7 +3108,7 @@
         "sourceDomain": "iea.org"
       },
       {
-        "id": "dien-iea.org-1-1797580800000",
+        "id": "dien-iea.org-2-1797580800000",
         "title": "COP28 Tripling Renewable Capacity Pledge 2026: Update",
         "excerpt": "",
         "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxQbjR4dEhjVTFORjFEQjVCT2cxWUt0NkVXY0JmSjJqUTRYVDU4VnM0dC1VUEtYbXdxNkdkUTUzS3JzWnZlMFNmWFI0NHp6VURvTGd3OWlrTVZ5clpVV2pjZmNJU0taQUNFenhXZDRFZ1pGMGVJS3IxN1ZtNzVVTkdJMC1nTUpzWTA?oc=5",
@@ -3099,20 +3117,11 @@
         "sourceDomain": "iea.org"
       },
       {
-        "id": "dien-iea.org-9-1797577200000",
+        "id": "dien-iea.org-8-1797577200000",
         "title": "New podcast episode explores how the Age of Electricity, the Hormuz crisis and AI are affecting energy jobs",
         "excerpt": "",
         "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxNVlVmTUdPTktYQTFWVEYtX2RFVXhwaGNDVkhrNTNqSnhERUVJRkpLOEtTc0x3dngycDVNQ0lIUlp1OU9SNEgtWW1zMVJFLWxKcnBZX2wzVXo0a2JfdUU1blJockQ2WGJTX2xONXgzbHNyUFU2aFcyVVg5TmRmMkFZQlhsekZrbDc4R21tTm9pNndFYkRMWDBfMmUwdnNqR19TaWlLLXJ6clB3R1ZubVVYVVltTXhTeFJZUUkxdkR3VGNYTURFTlpOWW94WQ?oc=5",
         "pubDate": "2026-12-18T07:00:00.000Z",
-        "sourceName": "IEA",
-        "sourceDomain": "iea.org"
-      },
-      {
-        "id": "dien-iea.org-5-1797519912000",
-        "title": "Buy or wait? What an energy crisis means for car markets",
-        "excerpt": "",
-        "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxQVDJSMUsxUlNOaEdORGMtTXlWRWVVN2xjdGdYQ2hFT2pjQWMzdTkxaWRNX3ZGNG5FcjJMLTEwX0YwRXVKVjZvZVRHN0Nad3I2a1FtaUFVLWQwaUVxVmlHQjYzamU3WU9WYjJ6U1d5NXIwbFkwYVVKdE16Z2ViNWZvbEVfd1htTHA4Mnh3Sl84b2RPZw?oc=5",
-        "pubDate": "2026-12-17T15:05:12.000Z",
         "sourceName": "IEA",
         "sourceDomain": "iea.org"
       },
@@ -3135,7 +3144,7 @@
         "sourceDomain": "iea.org"
       },
       {
-        "id": "dien-iea.org-4-1797494400000",
+        "id": "dien-iea.org-3-1797494400000",
         "title": "Global coal demand rises in 2026 as Hormuz crisis pushes up natural gas prices",
         "excerpt": "",
         "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxPb0ZEMjhzS053UFlVU1V0U2dSUHhyNlZ1T0lLa1NTNDdnU0FIT0JnRGVucUpHRGl1ZDhla3pHcHc4MFVLN29mQUFiWGtNMllWLWV3djlaT0FuUk83eGxKanVHYVQtWTZiM1EtcTJtZkZNendubTYtbldVVmttcFdzc3ZPay1ubFY5aDUwY3FiSGNUUUt3OTUxMGV1TDdRRVJpS3pQRUdB?oc=5",
@@ -3144,7 +3153,16 @@
         "sourceDomain": "iea.org"
       },
       {
-        "id": "dien-nangluongvietnam.vn-3-1797478829000",
+        "id": "dien-iea.org-5-1797494400000",
+        "title": "Buy or wait? What an energy crisis means for car markets",
+        "excerpt": "",
+        "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxQVDJSMUsxUlNOaEdORGMtTXlWRWVVN2xjdGdYQ2hFT2pjQWMzdTkxaWRNX3ZGNG5FcjJMLTEwX0YwRXVKVjZvZVRHN0Nad3I2a1FtaUFVLWQwaUVxVmlHQjYzamU3WU9WYjJ6U1d5NXIwbFkwYVVKdE16Z2ViNWZvbEVfd1htTHA4Mnh3Sl84b2RPZw?oc=5",
+        "pubDate": "2026-12-17T08:00:00.000Z",
+        "sourceName": "IEA",
+        "sourceDomain": "iea.org"
+      },
+      {
+        "id": "dien-nangluongvietnam.vn-4-1797478829000",
         "title": "Điện lực Hưng Nguyên (PC Nghệ An) cung cấp điện an toàn, ổn định cho Khu công nghiệp VSIP",
         "excerpt": "",
         "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxOOXBwNzNvV3NpNFd3NUY3OUdMQnUycGN3cFN3WTM5RERmUmZIZElaNnQ3YURIZ1RjSVBVWUdseTBndHA5aTAyb3YwWUR3c3docE5MZFhmdmc1b2NoNVFmLV9QWmdqVTY5cTh4b1l0YURWdkprd29DNkdQOVU3dTdfWVRLdFVFV2tDWW9YWG5YVFROSy04ZkxkY2l0SlpRLWxZTUtuUnF6YXo3djdBWnJZNUZzMkgtRW4xcDdoQzdqYk1qRHM?oc=5",
@@ -3180,7 +3198,7 @@
         "sourceDomain": "iea.org"
       },
       {
-        "id": "dien-iea.org-14-1797408000000",
+        "id": "dien-iea.org-13-1797408000000",
         "title": "IEA Workshop: Financing power systems in Africa",
         "excerpt": "",
         "url": "https://news.google.com/rss/articles/CBMifkFVX3lxTE4wdkNTX3NlVGtwMEFfVVVfMXZzNzAyN0NTcUlMTDFEeFdaYnBNQWpJQy1ySW5tYUdEUWJRZTlaVF9UcmU4OVB2VE53eEpGUWszV2FOTXlPZTJqUjcwNk94Rk1USGpwSFZ1RFV1bnQzNDk0QzkxOTNBMUplRDhCdw?oc=5",
@@ -3189,7 +3207,7 @@
         "sourceDomain": "iea.org"
       },
       {
-        "id": "dien-nangluongvietnam.vn-6-1797383510000",
+        "id": "dien-nangluongvietnam.vn-7-1797383510000",
         "title": "Andritz đưa vào vận hành hệ thống HIPASE-ET đầu tiên trên thế giới tại nhà máy thủy điện ở Costa Rica",
         "excerpt": "",
         "url": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxPd2w2ekh1VWk3dHpGWWtGM0ZZeXJDMUptNEtHSTE3S1p1VlRyTUZQTmdwand5N0ZyNzVjZWZZWDM0d0lyYjFjMzZTYkppZUkxSzc4NUk2NUtqNGRFLUoxaGZaOXBrRFVpcERnMl9VNjU0VGUtU0k4eXp4Q0JvUDUxVGV6VDkxMnVqWmNLWWZsVExRS2phdDJtUUZ3TUlNenhSMlVsS0FKcERvR3c1aXBkYV9VVGI3bnd6emlnTU1qSDJ1dFY1ZVRTMEpWb19LWFN6Z3NtN2hlYw?oc=5",
@@ -3252,7 +3270,7 @@
         "sourceDomain": "iea.org"
       },
       {
-        "id": "dien-iea.org-8-1797321600000",
+        "id": "dien-iea.org-4-1797321600000",
         "title": "Tripling annual grid spending over the next decade is key to enable Africa to meet its electricity goals",
         "excerpt": "",
         "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxNa3l0VDdJQ3RfU1dyZDJxVENieUZPR1VzTElXNzVGSy1QRjM1VXcxa0FUX3UzSGtNcnhieGs0RmVmaVUtUFFfUGo2bjZybm41dk1HcFVkdnVKNjA0WnpQS014THA5c0F2bUVTT3l2ZkNDTDh2XzR3WVpPOVlTc2c3TDVsYTZwRGxUU0R0QVlaZ3Ewc0stX1FVNFdKRFhUTFVfNXpGMDVQZlJVLTcxS0tfTU0xdExaVFpWaExVTW11SDhWZ18xeFJkeA?oc=5",
@@ -3261,7 +3279,16 @@
         "sourceDomain": "iea.org"
       },
       {
-        "id": "dien-iea.org-10-1797321600000",
+        "id": "dien-iea.org-6-1797321600000",
+        "title": "Electricity jobs surge even as global energy employment growth slows amid economic and geopolitical uncertainty",
+        "excerpt": "",
+        "url": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxNWGQ0MDAtRmMwZFViTlNfRlVpbjg1LVlMdGxVVGQtbU9wb21mbVhoWkpWVjNSbnl4WmYxZmxPdkxHN0NBb3pOZ2FUVlhYQ3F4RXZGX3FDTEVFYTFPQ0phcDZRSE9JTkJ4ZDF5bnliRXBIVUZsS3FiY2VZUFQwN0NmLXdVcXFNOEZNaV9XV1oyamEzNW01TW4ydjZHa1V4eUdyMlNjLWt3a1I1dDBJOVZUN3FwYk5SR0xFcW1JcTJQN2FrOUZFc2xzSFBpZ1hGcE5LOEE?oc=5",
+        "pubDate": "2026-12-15T08:00:00.000Z",
+        "sourceName": "IEA",
+        "sourceDomain": "iea.org"
+      },
+      {
+        "id": "dien-iea.org-9-1797321600000",
         "title": "IEA Workshop: Secure electricity systems",
         "excerpt": "",
         "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTE1DTEV6a3JxRnotLUVMd1RhRU9SQ0Q4RVA0WVRVVDJEZVFTaVNsUW4xM0tpOXRIalFYWkVrZFRsVDMtc2xtcGRSWnpndnVmNWtyR2k0Q0N1R3dwMTREaXFzRGxQRktJZUtoV19GRFJaeFZ2X0ZM?oc=5",
@@ -3301,15 +3328,6 @@
         "title": "World Energy Employment 2026",
         "excerpt": "",
         "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE9aZkJfZXpwSTgzdmg1ZVRGMFZjQmt4NDJpUDh0dnRfcXVYZ0dSM0hNal9vdEQ5a0VMNUdxalNzbktIMzMtU0NEOFU4QnZnbDZtalp2Znd5NHRWVkptdGFTODRwRVFqNms?oc=5",
-        "pubDate": "2026-12-15T06:00:00.000Z",
-        "sourceName": "IEA",
-        "sourceDomain": "iea.org"
-      },
-      {
-        "id": "dien-iea.org-6-1797314400000",
-        "title": "Electricity jobs surge even as global energy employment growth slows amid economic and geopolitical uncertainty",
-        "excerpt": "",
-        "url": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxNWGQ0MDAtRmMwZFViTlNfRlVpbjg1LVlMdGxVVGQtbU9wb21mbVhoWkpWVjNSbnl4WmYxZmxPdkxHN0NBb3pOZ2FUVlhYQ3F4RXZGX3FDTEVFYTFPQ0phcDZRSE9JTkJ4ZDF5bnliRXBIVUZsS3FiY2VZUFQwN0NmLXdVcXFNOEZNaV9XV1oyamEzNW01TW4ydjZHa1V4eUdyMlNjLWt3a1I1dDBJOVZUN3FwYk5SR0xFcW1JcTJQN2FrOUZFc2xzSFBpZ1hGcE5LOEE?oc=5",
         "pubDate": "2026-12-15T06:00:00.000Z",
         "sourceName": "IEA",
         "sourceDomain": "iea.org"
@@ -3369,7 +3387,7 @@
         "sourceDomain": "evn.com.vn"
       },
       {
-        "id": "dien-evn.com.vn-5-1797148800000",
+        "id": "dien-evn.com.vn-4-1797148800000",
         "title": "Những người nối dài hành trình Tuần lễ hồng EVN",
         "excerpt": "",
         "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxQNVNNdzhXcUZ5WVVVcmhvcVRQeW9IVjNndXpaeGstLWJIV3JKUXdVYlhfVklFcmk5Ui15Zzh3S0NycHN0RlNhUUhxTV9ydlBpbXNpX1dfX2s1cnA5M29QVE1hZi1YN0NPbVVWOXNfLTBsa1E1Q05yVEEwM3J4bTNaNXAyNU5FV0RaRFByOTcxNDBkYWktV0FpRnREYlFienc?oc=5",
@@ -3405,7 +3423,7 @@
         "sourceDomain": "congthuong.vn"
       },
       {
-        "id": "dien-evn.com.vn-11-1797062400000",
+        "id": "dien-evn.com.vn-10-1797062400000",
         "title": "Người EVN hiến máu tình nguyện: Cho đi và kết nối",
         "excerpt": "",
         "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxPTlRaT1VSREtURlhrOXQyTXBEa2RUMnBMejJhVURGM1JxWWtKbzNTQTBMSFJORkFsMEtDRS1CLVNJd0xVMUZGdU9LeW5jbTltRFoxOVFnbFBEUFRqRDBjbTNzaTBiOTJlQm1PbllOdFIzTk5XbEplMWxpRHk0ZWxIUTBFTjZqT3NEUlJNeHZNa3ladjVwUWc4N1UwLUo5alk?oc=5",
@@ -3423,7 +3441,7 @@
         "sourceDomain": "evn.com.vn"
       },
       {
-        "id": "dien-iea.org-12-1796991751000",
+        "id": "dien-iea.org-11-1796991751000",
         "title": "3. Financing Power Systems in Africa",
         "excerpt": "",
         "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxQMVJpSFRRQ1M1NE5wbXlHTFpZeFRSRE9NUV91RkhvMzgyaUdWNGxaTFM1Z3JDdTZHVU5IOU5STzZfRVRUYzJ6YngwbWJCdGVUanBKdnlScHFVTXlaX2ZueHpsUkNRWUpzZFhkMzBRZmZwOEpXVUxzWWh4Yl9lbFVHX3JWQzc2QjZ3LUktOHljODRTc3ROdnI4MWhTNUJRWTFINzdhR2lBdDlMVUNMc09zXzR3SQ?oc=5",
@@ -3441,7 +3459,7 @@
         "sourceDomain": "iea.org"
       },
       {
-        "id": "dien-evn.com.vn-6-1796976000000",
+        "id": "dien-evn.com.vn-5-1796976000000",
         "title": "Tổng giám đốc EVN Nguyễn Anh Tuấn kiểm tra công trường Nhà máy Nhiệt điện Quảng Trạch 1",
         "excerpt": "",
         "url": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxQTEFsbjVYRlM5bUE4UUtXcVZqRDM0QnZzUDV4eEp6MFd4Ri1xX2pCOU8zcmVZM05oN0NTd2FSbHljbHVlQnNEUXFibzNLY3Q3WjZmc19KRG1JN3Z1clhrVThDMEpIRmtiTHlBS0NrNWQzX0NyaVJRMGNYcHV0a0p0aWdSX2c1Vks5YUN0b0VyUWhna19pdjYwaDdMbWM4ekZ0NkFtX2dRT1ppWkpJcExBNDFjMEhxVFRPZktUV0JoN0EwNFFhSm14YWxjS3RmMi1xLUE?oc=5",
@@ -3513,7 +3531,7 @@
         "sourceDomain": "evn.com.vn"
       },
       {
-        "id": "dien-nangluongvietnam.vn-2-1796951148000",
+        "id": "dien-nangluongvietnam.vn-3-1796951148000",
         "title": "Thủy điện Quảng Trị hưởng ứng Tuần lễ hồng EVN lần thứ XII - Lan tỏa những giọt máu nghĩa tình",
         "excerpt": "",
         "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxORVpJYklhQTM3LUdxd0JFb2FnRnJEaVN3TWJRU0x2MjlXMmNTSTVsR0phNTlXV1JUa0daT2JFcW5OM001Y3BMVDl5bWFKMGxNejdSYzRzOHJwQ29KWnd0NG1pQkttVGU0OFJnbGxHWDduVU1HaWQ0LXBzaE4zWlVTeW95eG1QWFBCcy1KckttdzJXSTAxNzRvWTR2a2VxdG9yclYzZE9RbjlUd3pHUHFtYWQ3SlVwRWRtNVMzbkY5LVI1b3ZWNU1wQmRIUQ?oc=5",
@@ -3592,24 +3610,6 @@
         "pubDate": "2026-12-09T08:43:00.000Z",
         "sourceName": "EVN",
         "sourceDomain": "evn.com.vn"
-      },
-      {
-        "id": "dien-evn.com.vn-10-1796803200000",
-        "title": "Nhiệt điện Thái Bình đóng góp 46 đơn vị máu hưởng ứng Tuần lễ hồng EVN",
-        "excerpt": "",
-        "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxPblhwWEhlWW1DNl9OSUM4ek5reFZPMlppZkhLbzBLUmV1YmFfMjE3NlVBQzhUMXJaUTJWN3Y1WkQ3b2JENTVoeVNJVVRSRXhhMVVWNkdtSUJlVXZWM1ZEbUJMTGd2dmV4WGFCSnhDZHlZb3ZMN1loWHQxMTg4NjlVUmR3WVpXbWwyd0liczhRQjA0MlV3c0pkZWpROURHcFlzZmVyYk1LM0dGTW1lVks4VzJPMDVJOXQxY2pJX05n?oc=5",
-        "pubDate": "2026-12-09T08:00:00.000Z",
-        "sourceName": "EVN",
-        "sourceDomain": "evn.com.vn"
-      },
-      {
-        "id": "dien-evn.com.vn-14-1796800560000",
-        "title": "Gameshow “Kilowatt?” mùa 4 khởi động vòng tuyển chọn đội chơi",
-        "excerpt": "",
-        "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxQTDVITGNqcGtDNXc5aVhxZVoxUWZFaHFjd0FRUkx6bVo4TjdET0JnbHIyN25nM0FFTS1pbXdTVjV1MWw5am5KRGZ6aHJzdUk4cmlFMU5kWFRRTkg3TkR2US1ZRmZNR2NBTmV0bURkVzFXWmZCQnJwNVVyZEYtaUVPY2hFQ0ZrNVdsa2NRNDZZbWsyNHlOOGF1WllJb2N6NHh5VWo0bjhyaw?oc=5",
-        "pubDate": "2026-12-09T07:16:00.000Z",
-        "sourceName": "EVN",
-        "sourceDomain": "evn.com.vn"
       }
     ],
     "thep": [
@@ -3650,7 +3650,7 @@
         "sourceDomain": "congthuong.vn"
       },
       {
-        "id": "thep-worldsteel.org-9-1798011653000",
+        "id": "thep-worldsteel.org-10-1798011653000",
         "title": "FRANCE, summary table",
         "excerpt": "",
         "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTE5BdEdfcS00ZFlBaEJIOTRQbkhmTS1iRHppWnZuV3h2S3lsWHhZQWhjajFueDBsT1A5M3IxSFJIX1lZZEZFSWRsdzF6WU9vYThnQVlLaGxHUkcwVkZ2Ty1Ca3U3cHVPSXhwd1ZpNmt0LS1XdDdKS2Rj?oc=5",
@@ -3659,7 +3659,7 @@
         "sourceDomain": "worldsteel.org"
       },
       {
-        "id": "thep-worldsteel.org-6-1798009638000",
+        "id": "thep-worldsteel.org-7-1798009638000",
         "title": "Indirect trade in steel (2015-2025)",
         "excerpt": "",
         "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxQQmxpc0FjdWtEdWUtS0kzWV8yenBFdDJ5bEZGOXB6cFdGYTZWbEl4TDJWMGF3OUNWVVI1dDRvNnNGdHlkbV9FOXJhOHh6bzhiU0ZyeEtENnlRQy1uRHk2UktJak1QOGRTRnEwZHB6S1E5SmphdTBDN3BQTGRJdnYwZGppTjZXeXhBMTNXUVF2RVBHTnpMMjJMT05n?oc=5",
@@ -4262,7 +4262,7 @@
         "sourceDomain": "baochinhphu.vn"
       },
       {
-        "id": "thep-worldsteel.org-13-1796976000000",
+        "id": "thep-worldsteel.org-14-1796976000000",
         "title": "90% of water is returned",
         "excerpt": "",
         "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxPMi1oN2dMRXI5M1lYblhjSjYwalV3aXJBNnNEd1Bma0hLdVY4aTFDUlpSR1dZbExIS1RtUkdRSEtLZ1hQSXJLQjFrU1JkUjdJbkdLQ2ZEMUd3Q28wb0ZWRUgyLWpUZElsWkFpUy1NSTZQWWJjVUFnZU1vUlVtNW9sdVp3cjFKWTdzRjNmQmp6Nl9aSy1WQnVYd25R?oc=5",
@@ -4336,7 +4336,16 @@
     ],
     "van-tai-bien": [
       {
-        "id": "van-tai-bien-baochinhphu.vn-6-1798258920000",
+        "id": "van-tai-bien-baochinhphu.vn-8-1798265760000",
+        "title": "Thủ tướng: Nghiên cứu lại cách triển khai giai đoạn 2 sân bay Long Thành, không nhất thiết ACV làm chủ đầu tư",
+        "excerpt": "",
+        "url": "https://news.google.com/rss/articles/CBMi6AFBVV95cUxNRkw1WHM3a2p6amp5VmVHR0JjVmVVbzdGMjZDQWZHaUFhQlA5b015Y0FmLW91NDEwd3JEY2NwU2VaWnNjRE92VHhMVmRiNklVVmpFUVdpbFJSLUVGU1dheXBOWjN4alhRSVJHUVluQS0weFk0bDlaZUNQZzhXZkFkR3QzVVdPZ0hoUTlYUldKT2Zyek81WHMxWmRZMEVQWFBfQk16cnhLNmhvam83Ni1pRlpzS0x5Wi1uN2RWZ1plcGVuWDRkVDBGYUlBNy1LV3FxV01fWlBBNVJXZnp0ZXRUQ2hzUTVkOW83?oc=5",
+        "pubDate": "2026-12-26T06:16:00.000Z",
+        "sourceName": "Báo Chính phủ",
+        "sourceDomain": "baochinhphu.vn"
+      },
+      {
+        "id": "van-tai-bien-baochinhphu.vn-5-1798258920000",
         "title": "Vietjet hiến kế đưa sân bay thành cực tăng trưởng, phát triển hệ sinh thái kinh tế hàng không",
         "excerpt": "",
         "url": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxOUExqSG80UlF4a29JQks0NF9rWEtzVnpOd1Yzc0gtaVJDVU1sR1U1R1NnLXNocGg0ZmY3RnE3SXhkN1pJSjNlSzM2bTVGeWRidGpjUWpWd2FPQjR3b2M5RWZYSTlwcV9QQmtUbHBsRGxkekpkNlNjdFV4MkVCX2JuQm5wQndFYU1BcEJNSjNzMm83SzV6a1lHMmw2TjdhVmxRUjcxSmdlMmkyanJjVkxyakZORXJIT3lfUzRILURBX0EyT1A1T2I0TDBGZTFKX3RRa2pQYQ?oc=5",
@@ -4345,7 +4354,7 @@
         "sourceDomain": "baochinhphu.vn"
       },
       {
-        "id": "van-tai-bien-baochinhphu.vn-7-1798257660000",
+        "id": "van-tai-bien-baochinhphu.vn-4-1798257660000",
         "title": "Vận tải hành khách, hàng hóa tăng trưởng hai con số trong năm 2026",
         "excerpt": "",
         "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxQYWFjWHNJbUNlSXR0bmxYQ3hrUWxUTlVPVjlLMTJBRmt0VS1NdlVLMDBCZUtaZmdtbzhIQU1KVXZxQjZQNDdiaFBkTEIwTC1ERHNsM0R0UC0wLUVtNFpvNm4xQ1BqdE5GTndhRmlySXh2X3ZmZ1l1TzVDSWJQWm5MbFMzYy0td29XVXo1MngtYnQxTlpKSUZDcFhFdXFIb2VScXhYaGdoc0F4Vy1JR1BN?oc=5",
@@ -4354,13 +4363,22 @@
         "sourceDomain": "baochinhphu.vn"
       },
       {
-        "id": "van-tai-bien-congthuong.vn-11-1798202052000",
+        "id": "van-tai-bien-congthuong.vn-10-1798202052000",
         "title": "Khánh Hòa đặt mục tiêu trở thành trung tâm logistics của Nam Trung Bộ",
         "excerpt": "",
         "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxQZHB5ZlcydWljYjRLXzlDTVBhTFU1N0tIY19hWXVDQl85a3ptcE9HWENQWVIwTTVXd0FjczBTb3dxU2xNLWJxSWxvYUo1QzlUZTdndlNVc3VrLUhIWjFxQlNCVnJjN0hGY1NBcnJKUUFRcHlTTldJckcxak5wSHdTTjBrV3lzb1RCSmJyQkpXcTBpTVIxV013UjhDb2w0WFBUWUpCRWtB?oc=5",
         "pubDate": "2026-12-25T12:34:12.000Z",
         "sourceName": "Báo Công Thương",
         "sourceDomain": "congthuong.vn"
+      },
+      {
+        "id": "van-tai-bien-baochinhphu.vn-11-1798198620000",
+        "title": "Trải nghiệm không gian 'Vị quê Việt Bắc – Đậm chất Thái Nguyên' ngay trung tâm Hà Nội",
+        "excerpt": "",
+        "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxQT0tQS01RUzdjNjhNZS02QTd4bURLQXQyX25mSXJxdUxqQ3BxRlMxNjhlM1JkWTY4TzVnaGcwZF9kdE1jVHp2YnR1SG9HaU9yXzFkdUdsdnRldlFxazhLU2FTdjRWQXpqRWJ4WTFWdEcweExSMi1vQnNlUVVpUURjNE9lNnotTXZzZ0dkd05YSDV2UzlUbnFqMmlLNDR5a1lVaklSV3Izd2lVTHpnQ0s5dDloTzZ2ejc4M0pnanNENm1rZURvblE?oc=5",
+        "pubDate": "2026-12-25T11:37:00.000Z",
+        "sourceName": "Báo Chính phủ",
+        "sourceDomain": "baochinhphu.vn"
       },
       {
         "id": "van-tai-bien-baochinhphu.vn-13-1798192320000",
@@ -4381,7 +4399,7 @@
         "sourceDomain": "baochinhphu.vn"
       },
       {
-        "id": "van-tai-bien-baochinhphu.vn-12-1798174560000",
+        "id": "van-tai-bien-baochinhphu.vn-9-1798174560000",
         "title": "Cần Thơ ra mắt Khu phức hợp Khởi nghiệp và Đổi mới sáng tạo",
         "excerpt": "",
         "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxPSklSM1NLR1c5RjNzTDZRLVRuZDNQQWlYWjQwZFhsdkh1c09iNXF2X3pCSnVnSXlqU2hDMFNYeTJZTG9aQmVvd0VsZW9CdTFCQ1RMMUh0NHJSZ1RkVmVvVlpnWXlpbUx4TXNBSTFmajIyTU4xSDQwanhnWGV1QTNQaWYtMGdfcGtlUlBzOXdnWDl3Qkp0R2lHeWNwcjhkaHNlM2MyMXVvOTI?oc=5",
@@ -4417,7 +4435,7 @@
         "sourceDomain": "drewry.co.uk"
       },
       {
-        "id": "van-tai-bien-congthuong.vn-13-1798118040000",
+        "id": "van-tai-bien-congthuong.vn-12-1798118040000",
         "title": "Tân Cảng Sài Gòn khởi công dự án đầu tư xây dựng Bến số 7, số 8 cảng Lạch Huyện",
         "excerpt": "",
         "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxOQk5IM1FIZFJ5YnR4V2kwcllVMHFaMWNZcWZmUDNabDg5Q2hNZjJBNFRPWkk0dTh3aEhBNXROM2Fvak1DRlJHVGh3blFKcjFwUFBraEU3M3QtZkJsaWRKN1FCMm0wUWpXeUFkNE0xY09MdmI5RnNtcXFoNlhhcXd1VVZNMF9KWmFLU1U0WWgtYlZnOXZ5YnBwN2E1UEkwVnF6dWdNZFJKbVowbmUwaTJoV2F3?oc=5",
@@ -4426,7 +4444,7 @@
         "sourceDomain": "congthuong.vn"
       },
       {
-        "id": "van-tai-bien-baochinhphu.vn-14-1798116180000",
+        "id": "van-tai-bien-baochinhphu.vn-10-1798116180000",
         "title": "Lập quy hoạch chi tiết Cảng hàng không quốc tế Cao Bằng",
         "excerpt": "",
         "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxPck9WTmhhSFRDNkgwYVFabmVFeFFkckNEeWt0SG1kX2xQejNKYy1tTmJsTGZVeUwxZ1Rqb0tZLWg1XzJQVk1JOFc0OEhXeUNQcDN2TlQxUXNrMnM3eHc1b0ZHdEdycHJ2eERJSnBfZ2FTdUdrNF9BSC1sT2ItRXRieXlGcjd5V2h0RWxzbVltS1V6cXNHQlUtRjY3QWxxcnIwOEg4?oc=5",
@@ -4435,7 +4453,7 @@
         "sourceDomain": "baochinhphu.vn"
       },
       {
-        "id": "van-tai-bien-baochinhphu.vn-1-1798114260000",
+        "id": "van-tai-bien-baochinhphu.vn-3-1798114260000",
         "title": "Cần Thơ đặt mục tiêu tăng trưởng từ 10,6% trở lên năm 2027",
         "excerpt": "",
         "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxOa3hBbHl6ZTlVUW5EMXIwY2FBUXE3TzBmamVPZzhRVVhaeDNyQldkUnNUQWdRanUyZFFWWHNYbFVKYlhkZWp5Ml9jVVJ2SDdTdVRPbFYtdl9SV1VTZVVvbkRBdlR0b29YWFNGM1psNllQdWw3bFdWWGdERUNKbFF5dmt3S3ZFSGJROVU4ZktpblNfZUVzT1JNYzBlblFtSFhCS2c?oc=5",
@@ -4444,7 +4462,25 @@
         "sourceDomain": "baochinhphu.vn"
       },
       {
-        "id": "van-tai-bien-baochinhphu.vn-4-1798104900000",
+        "id": "van-tai-bien-baochinhphu.vn-7-1798113840000",
+        "title": "Kết nối tiêu thụ 500 sản phẩm công nghiệp nông thôn dịp cuối năm",
+        "excerpt": "",
+        "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxNbzhOMWlnVTloM2VyU0RDZ3VHbFZCS3ZDc3h1aFN5cUxnT0l0SE5rdzduZGxCakc2QlpKZ1F4UlpDRFJLdGUycHliekxkMTBGZElBWmVxQU1HZE45UU1VVkVpNEwzMHptZUtBRFV5a3ppQU8zQTdqUjU4QkpYUGpqQ2xodHp5dXBrdjJFUE9fRDVkNkZTTmJwTlA0RzhOTTdPSUw3ZnNyYS15alFfUVE?oc=5",
+        "pubDate": "2026-12-24T12:04:00.000Z",
+        "sourceName": "Báo Chính phủ",
+        "sourceDomain": "baochinhphu.vn"
+      },
+      {
+        "id": "van-tai-bien-baochinhphu.vn-13-1798107600000",
+        "title": "Giải ngân vốn đầu tư công đạt 90,5% kế hoạch",
+        "excerpt": "",
+        "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxPM0JzX2NwWkt3SS1xVlg1ZlJwMWtra25fTFJmYlNENUhaU2RzR2FtbnRFWllldG1lOFpxX0lWQ09wdE8zMTExMjZpbWxqQ3JXZWZvYmJla1FCOEp6SzViU0t5bElfU1prYUVVdWVYalAxQzN6SXlRblMtdGFyTjM5T0NpVDRxNmxvTDJVNFlTdjhCUQ?oc=5",
+        "pubDate": "2026-12-24T10:20:00.000Z",
+        "sourceName": "Báo Chính phủ",
+        "sourceDomain": "baochinhphu.vn"
+      },
+      {
+        "id": "van-tai-bien-baochinhphu.vn-1-1798104900000",
         "title": "VietPhoenixAir mở đường bay Hà Nội-Cà Mau, đón thêm Airbus A321",
         "excerpt": "",
         "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxNRUw2dDVQdTg4UjJQaHNDamtKenFYcXZxUHEtUnZOMEpUZGhUV2JDaTZLUmdNV0dib2VRYmh5SHIyYkF1eXBROUJpQjFLWkdPRUdQZVpoODdGX0hLbm8wRXNHTzctMXpPX2w3YVlVY0F3a2toZ1RCZjc5RWNLMXZZSy1FSzU2WTYxdzFLTXFsRVY1M2JBbHUzSmlRaEJhY0hsM2ZtTWMyS1NKRVU?oc=5",
@@ -4480,7 +4516,7 @@
         "sourceDomain": "baochinhphu.vn"
       },
       {
-        "id": "van-tai-bien-baochinhphu.vn-9-1798032420000",
+        "id": "van-tai-bien-baochinhphu.vn-6-1798032420000",
         "title": "Bảo đảm an ninh năng lượng, tạo nền tảng cho tăng trưởng hai con số",
         "excerpt": "",
         "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxOOXRfZFBBRnNPQmFPMzRyNzNPelc3MVRXVlloMl84blpDMEdlZWVDOWU3bTM4aUFkdlkxV043TVB4Sy1fdDlVY3B0VE93M1lRWnh0YXppZGZ3RFA3U1F5X25hMXBVa09BMHRTWHBZdmRoZ05jcUhYalk0Vzl2R0xPdlEwWDR1QjBRR2xnU2RkWnZ2YXpDZ1kzWUZyREpfMW43YjRvNThkV3Z1R0FuQ2c0V3VB?oc=5",
@@ -4503,6 +4539,24 @@
         "excerpt": "",
         "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxNcmctNHByVS04amRhb3dOZnhBTXVTYmtYNmpMTkdHdENhMFZaendseEVOOTlYMHVpUjkxTE9XZl9nMU1SX2F0eWYyMVdLVUQ5czRRWGxvOHFVbnRsQ2RsQkFJZVJFeXQwVkxBTE1CT0M2eldobHA2VjNIaEF4elRQQzc5bjQyenpLY2dtQXctMV9kZDZuVXFsa3FUaGxKakxub0hCZ2UtcHREdw?oc=5",
         "pubDate": "2026-12-23T10:17:00.000Z",
+        "sourceName": "Báo Chính phủ",
+        "sourceDomain": "baochinhphu.vn"
+      },
+      {
+        "id": "van-tai-bien-baochinhphu.vn-14-1798013340000",
+        "title": "ACV và SOVICO hợp tác kiến tạo hệ sinh thái kinh tế hàng không Việt Nam",
+        "excerpt": "",
+        "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxOSGhiSk50QzV5a0NXS3dtLVdrU3J5ZEtsV3NpSlNFRG12R3lpRXhMdUpFNy1MM0s2SnJfYnVkRm9KdHFpQWNfbjA1M1FmdE5pQjl3cFQ1RkY3WWFNR0hIVThPRTBzajFnbUdtRExEdG96LTBqdWJPNVZKTzJYYkZTRk5USUV1QjNwMWNURHB1M2tKaVVwRHA5cWwxcmxIcExsZjRZMzVSZVNvemlyTXl4c1liYWgtZFhT?oc=5",
+        "pubDate": "2026-12-23T08:09:00.000Z",
+        "sourceName": "Báo Chính phủ",
+        "sourceDomain": "baochinhphu.vn"
+      },
+      {
+        "id": "van-tai-bien-baochinhphu.vn-12-1797994800000",
+        "title": "Trúng Vietlott hơn 52 tỷ đồng, khách hàng ở Cà Mau dành 600 triệu đồng an sinh xã hội",
+        "excerpt": "",
+        "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxPV1ludVdCekVpNjZFRGVvQzNGRDJyY2hfbFBqRHVEdkNNM3M4NkJsZEJ0Vmxpd1FWdU80TDkxV0ZJMHlEZTdjbTF5eVhGdWJhYkdmM05kUW5PSHdCbXZJVnZuRW85SG1OMnVycW9YNWxmUEl2V1hLNk1yX3RTbjVhTHFlODRDZkxtdjlkYWtDWnNSNjRidlpoTDcxSHp5SUZfMjIyc0xBdmt5Mzc4MjkzOEZaRVMwaU5XV0VEZGFFcE9SY0p1aUthVERR?oc=5",
+        "pubDate": "2026-12-23T03:00:00.000Z",
         "sourceName": "Báo Chính phủ",
         "sourceDomain": "baochinhphu.vn"
       },
@@ -4597,7 +4651,7 @@
         "sourceDomain": "drewry.co.uk"
       },
       {
-        "id": "van-tai-bien-baochinhphu.vn-5-1797848280000",
+        "id": "van-tai-bien-baochinhphu.vn-2-1797848280000",
         "title": "Phê duyệt Chiến lược dự trữ năng lượng quốc gia đến năm 2030, tầm nhìn đến năm 2045",
         "excerpt": "",
         "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxQZmFneTdRdklCcElwSEpuZW93MlJWODRJcVZCN3ZMMUpBUUtqVGV1S1FDTWhtZDNweTdhNWtBanJjRU9ibm92c0N1M2tabTdTZ3JlMmgxY2diSkFGY2c4aF9zRWVmYkdkTlNfLW9wQ0RieVowdThIQ21VRndrbjF3amdkMWh2ZFQ0MzBBTXAxVkMzbEIxTlNIY2VFRlRCb0Q5c2I4ekZ2aFU0ZE5aTkJXM2NhN0VzX3E0TlJ0UmlNUjJ6Y2U5amRV?oc=5",
@@ -4705,7 +4759,7 @@
         "sourceDomain": "baochinhphu.vn"
       },
       {
-        "id": "van-tai-bien-congthuong.vn-10-1797591480000",
+        "id": "van-tai-bien-congthuong.vn-9-1797591480000",
         "title": "Quảng Ninh: Khởi công Bến cảng Sông Chanh 3, vốn đầu tư gần 3.900 tỷ đồng",
         "excerpt": "",
         "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxNTXJVWDlKWm1LTDRuMGJsRmtXclIxWUZ1R3ItSHZUazVtV1lrM3lvX1pJUHhHN3ZhclEzXzFqSGdxLThCVnZpcEhGdGR2SDFXZDk3WjdHdktPWlJVNG15UHJOSHgtN0RoTFd6M0tpaGZnaWpfaHg2YkR6ekdDTXNNMkFYMzhxdjUzaC1RMEdXQS1pdjJhcUVVR2xsLVVFX2hzYWZwdi1VVGFLYzctZGM1anVn?oc=5",
@@ -4786,7 +4840,7 @@
         "sourceDomain": "baochinhphu.vn"
       },
       {
-        "id": "van-tai-bien-congthuong.vn-5-1797508843000",
+        "id": "van-tai-bien-congthuong.vn-8-1797508843000",
         "title": "Tin công nghiệp quốc phòng 17/12: Vì sao tên lửa HIMARS ‘mất tích’ ở Ukraine?",
         "excerpt": "",
         "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxQd09NaFBRY3lkN3FYRUx0eEtTTzB5ekZpdGpVb1ltV0RaYTdiS2liM1FYWWpram1MOC1ITm5NQ2lwTkxPYmM0Y2ViOUtrMWktTnlnTGdFWlVUekNfWUx3NFhXMUMxSTRBMGZoZURza3BPM2NIN2EydUZPMHFLMFBNTUpGX0txVDRFbEhMamhuWm1iVU5QdDRNay01OGNjMkpwRmIweUQ0TTdwbVE?oc=5",
@@ -5000,63 +5054,36 @@
         "pubDate": "2026-12-15T09:00:00.000Z",
         "sourceName": "Báo Chính phủ",
         "sourceDomain": "baochinhphu.vn"
-      },
-      {
-        "id": "van-tai-bien-baochinhphu.vn-9-1797318300000",
-        "title": "4 nền tảng đưa Đà Nẵng phát triển bứt phá trong giai đoạn mới",
-        "excerpt": "",
-        "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxNeFRndldneC1LMEFGUmRFMEtXS0o1dDh2TTZPbFNEVERBTlJXRHlkdDZwM25kNkZtYWpGTWFKUWR3UE4zMkZVYkV6a0FDUjdTSV93M0JtOUZBVVp0MElzUnlUYVhVRVZOTkF6cXV2Wml2SVF1MWpEZGxzMG1xSXJHLVZtT0FJV1pOMmpwSzRJYUg4NTVuTVpLZ1FFcW1tLU9vRnZVQ0o0U296dzg?oc=5",
-        "pubDate": "2026-12-15T07:05:00.000Z",
-        "sourceName": "Báo Chính phủ",
-        "sourceDomain": "baochinhphu.vn"
-      },
-      {
-        "id": "van-tai-bien-baochinhphu.vn-14-1797312000000",
-        "title": "Dung Quất trước vận hội mới",
-        "excerpt": "",
-        "url": "https://news.google.com/rss/articles/CBMifkFVX3lxTFB5N1FjVzFnLVNjR3V1aXRPMUVhWU01bmlYM09ibnBIWm1KUmdtZWlUYkNUc01PYWVZSTZKUWhUQzMxTTFVb0pjb0dYdGhGRnlySHFLMnFEeTh3aU5LazhsVmptbkxSaDE1ZEZhamlnVWxIeWU1WGNhR0xEYVpoZw?oc=5",
-        "pubDate": "2026-12-15T05:20:00.000Z",
-        "sourceName": "Báo Chính phủ",
-        "sourceDomain": "baochinhphu.vn"
-      },
-      {
-        "id": "van-tai-bien-baochinhphu.vn-14-1797311880000",
-        "title": "Xuất khẩu nông sản hữu cơ trước những 'luật chơi' mới",
-        "excerpt": "",
-        "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxNX0hEdFlFMlFZT0xBVFVMTnRwbmJfdjhudjEybzktOVRVM242OC1HVmlveWxQLXp5S1lNdGtSZzM3NVR0bWQzX1V2NXpWNEUyZFd3N1g0NUV1cTNMM3dwQnQ2NUFHR0syU2RZaEhSUDk1Yi01NnRodHpIV1hiZ0o2U01xaVNWSDVieU9yYjBTeWxyUWxwczVQVWVMSFhUZw?oc=5",
-        "pubDate": "2026-12-15T05:18:00.000Z",
-        "sourceName": "Báo Chính phủ",
-        "sourceDomain": "baochinhphu.vn"
-      },
-      {
-        "id": "van-tai-bien-baochinhphu.vn-5-1797301740000",
-        "title": "Quy hoạch điện VIII: Cà Mau phát triển điện gió ngoài khơi, hướng tới xuất khẩu điện",
-        "excerpt": "",
-        "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxPYl9PZHk1cVEyOXgxX0ZEMEtjVXdfcjBBU3dvdjE3OXd0VmFUWFJrVDVRbl81X3VlRHlkLUt0aVVLY25fTy0ySXJYZVRBZ3lzVzJNZ2Npb2lDalpZYXRrUVNHSTU4Mm43QXBQS3BJUThRSjAwcjN2bzdCTUlvZzdxM2NHX0Z3ZkpaNTRCdHNSZVl6VEpBRFFPWm83Q21PMEJmVGhrLW5rVHNHX3VD?oc=5",
-        "pubDate": "2026-12-15T02:29:00.000Z",
-        "sourceName": "Báo Chính phủ",
-        "sourceDomain": "baochinhphu.vn"
-      },
-      {
-        "id": "van-tai-bien-baochinhphu.vn-10-1797284940000",
-        "title": "Việt Nam, Hoa Kỳ ký tuyên bố kết thúc đàm phán Hiệp định Thương mại đối ứng, công bằng và cân bằng",
-        "excerpt": "",
-        "url": "https://news.google.com/rss/articles/CBMi4gFBVV95cUxPeENEeWNkZFZtUFZjWHpYN3VrOU1nYzJOcnh0RGY5NGlkMkhBb3lnazAxSkdWb2VXa2VZV1Q4MV80Q1h5cndNWFpSWFA2SEIzUkRIaHpPUGs3UnVmVXNSSlEyZTJoVjhPV0xPLW1EWVg4MUU5MmxCbzI4d1kyUGxzOTlZbnE4N3BIT1dFRmJPRGRPWlZwNHpNYlNZTnhyN1F2NEdWbXBRNDVQLVBNWjk1ZWlua2s2cmg0ZzE5ZS1Sd3AtSjQ5Nm9MYy05OUxtelduVkJodDJaeHVWWGduRmo3STJn?oc=5",
-        "pubDate": "2026-12-14T21:49:00.000Z",
-        "sourceName": "Báo Chính phủ",
-        "sourceDomain": "baochinhphu.vn"
-      },
-      {
-        "id": "van-tai-bien-baochinhphu.vn-8-1797251700000",
-        "title": "Khẩn trương khắc phục hư hỏng mặt đường cao tốc Bắc-Nam đoạn qua tỉnh Đắk Lắk",
-        "excerpt": "",
-        "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxNSnJ5d0dYQ1AxQUQ3OVJOdzkzTWhTNzdRLU1BelUySlY3N0tUT1h0Sm9VYVVTZzRwdW8zUndOZzgwTzd0UnUxTTFmUjZQWGVtX0pwbkhzNDJfQTA5ZVNIblVCMEcyc1dkMldPdG9aeG9JVVFvcHZyb0tkQTV5QnlrVmZzTEctekxud3FfM2FESEo0UWxubFN2MDR5OUo1eDRldllrYXZ4Ni11b1NPN0UyRFk0S1ZIUmVfdWtUOEpR?oc=5",
-        "pubDate": "2026-12-14T12:35:00.000Z",
-        "sourceName": "Báo Chính phủ",
-        "sourceDomain": "baochinhphu.vn"
       }
     ],
     "xay-dung": [
+      {
+        "id": "xay-dung-baochinhphu.vn-9-1798286391000",
+        "title": "VPBank được Mastercard vinh danh ở 14 hạng mục, từ thẻ đến công nghệ",
+        "excerpt": "",
+        "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxNWEVzeXhMMmExeW1YaWhXQm5TdHF5WUdYZk56SlVaX2FNenprR2RDVUpubEtDekdwRWd5V1lIeG1XY2lyZk1zclJvUnhNSXptRDI0bjl6X3V3YUc4eUs1TDdKN3NKYlVfRmdHTkFEeHFiMVNISjJpa25QR2xfVk5nT2JxbFZNZHdyOUhjTHluQzUxMGZtcWJlVDB5TDVvM3lLTnV0Y0NHVDMzTGdaeUdzRnM4TQ?oc=5",
+        "pubDate": "2026-12-26T11:59:51.000Z",
+        "sourceName": "Báo Chính phủ",
+        "sourceDomain": "baochinhphu.vn"
+      },
+      {
+        "id": "xay-dung-baochinhphu.vn-12-1798274160000",
+        "title": "Vietjet tham gia thực hiện chuyến bay kiểm tra kỹ thuật tại sân bay Long Thành",
+        "excerpt": "",
+        "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxNQ1pQM3MtVzk5dC1lWE9OVWc3ZThBRlpIRXpvMnhfUlkxeUJCbi1tbkg0RXlHM2hjZzB3M05XdUN5TW1uSW05RHRSd1lLVDgwVXlXVlphWDkwdDRIQ1RhYS1RVG9SQk9DVC1rQ2V4c0RTWFNBTXpZNXBMRGppYW5UWUM1Z214ZnBfVUlTemhIbkhTbmplckdSS0ZDU0FlR2QwdWNxTUUwUV82SThTNVNIaHZDcjFQcmpPNG5lVmV4dHFsZw?oc=5",
+        "pubDate": "2026-12-26T08:36:00.000Z",
+        "sourceName": "Báo Chính phủ",
+        "sourceDomain": "baochinhphu.vn"
+      },
+      {
+        "id": "xay-dung-baochinhphu.vn-13-1798265160000",
+        "title": "Phân định rõ trách nhiệm, không tăng biên chế",
+        "excerpt": "",
+        "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxNczhUcjB6YW0tVnVYMzRNZTdoVlRuZjZKTENjS0R5RVhnNVZlbC1PMUNpcjlzX3pwbHN6OF9wczBpTnRjR1JMRUw0WGxBazhoOGozbmJNQmpEU1lkTkFwd3JUQ2JLLXlEWjhNa3FocVZKZUdyTHlybGFJZktWZG9MOFlMVzlCZktXaUN1Nl9WVG5MSUhy?oc=5",
+        "pubDate": "2026-12-26T06:06:00.000Z",
+        "sourceName": "Báo Chính phủ",
+        "sourceDomain": "baochinhphu.vn"
+      },
       {
         "id": "xay-dung-baochinhphu.vn-11-1798260060000",
         "title": "TPHCM chuẩn bị vận hành chính thức dự án chống ngập do triều",
@@ -5076,7 +5103,7 @@
         "sourceDomain": "baochinhphu.vn"
       },
       {
-        "id": "xay-dung-baochinhphu.vn-8-1798211400000",
+        "id": "xay-dung-baochinhphu.vn-11-1798211400000",
         "title": "Chương trình công tác của Ủy ban Thường vụ Quốc hội năm 2027",
         "excerpt": "",
         "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxQbXlZZjVfSl9xTklVc3A1c2hnTTJyajA2Q1hHQ2NCVXVmeEh5cEd5bDR5cnVtZXdNWHNLWm0yWWtoTTVwRmlUSEpUNTBNdkNGc19WTloxYVRxcEJoQUxRUld2TDFMdFFzU2RCOWszaEpqYW9zQjF6eHVYN2g5NUtHUnJzZXJIUk5mTkNnQ1lsSlVRcTlKSGdKZlU2UHk1dzJfOFB3YXZEQm1hZw?oc=5",
@@ -5090,6 +5117,15 @@
         "excerpt": "",
         "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxPTEhJajc0OWNLSmpOT200LVZYdE9sMVk4S2xxekM2WFdXRkFBdFloY3JEa2p5SkhYekdKWU5sc3JVNlFRVWVkT1RvZUpBTU5JUGRhS2FCZ0lhVjk0RzBhSHh3dkhNaUhPLTdIeXhIWTdUUldBam5aVWxvengydWwtNUtZRjFYeHExOGhLS2dLa0ZCT0FJeUlkT09mRThEWVduN1FaS0NLZkRGOVBheWU1eERSblJLMWV2?oc=5",
         "pubDate": "2026-12-25T11:38:00.000Z",
+        "sourceName": "Báo Chính phủ",
+        "sourceDomain": "baochinhphu.vn"
+      },
+      {
+        "id": "xay-dung-baochinhphu.vn-8-1798181880000",
+        "title": "Giữ ổn định nguồn cung năng lượng trước những biến động toàn cầu",
+        "excerpt": "",
+        "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxQN3REM0tKVUFmV2stc3FEVDdwVVZka3Rtbk14QVk5Z0l0akxLeDBfUWkxUFlrQXZhMkdkM2l2bmhnbTE1a0NBRndRNmlaNlZJN3BySktfVUdNSmJDd3JhNWZLQ2lBYl93RzV1NzhUX2xjZ3ppbDdyNkdlYWE3S1Q4Ri15ckdWNlgxOG84UDdZUnFkR3ZfY1h4enRFbEpqRk9wY0oyUXI1dmgyRExnZUNR?oc=5",
+        "pubDate": "2026-12-25T06:58:00.000Z",
         "sourceName": "Báo Chính phủ",
         "sourceDomain": "baochinhphu.vn"
       },
@@ -5112,7 +5148,7 @@
         "sourceDomain": "thoibaotaichinhvietnam.vn"
       },
       {
-        "id": "xay-dung-baochinhphu.vn-6-1798118760000",
+        "id": "xay-dung-baochinhphu.vn-5-1798118760000",
         "title": "Bộ Xây dựng: Không để hành khách chậm về quê đón Tết do không có phương tiện vận chuyển",
         "excerpt": "",
         "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxOOEVqblBtaG9LVXB0R05rNlhtcGpiTy1Fci1ldEI1SXJvUkU4QktlVkE1dlFVUm5vQnN2R0FwM1BEYVVuZjhaWHFMdUJoQWJMV3loNU5QN3ByaS1WbXZNNXg0Yl9rbHFvbkdfalA0Ni1ZTGxVNjMtQmZQS0oxQXNrVzZVWDZpdEVqRkRXYjNsSU55bzdrQ2NraFdHZ2tQT0wtel9Qd1VCR2ZUX25mR0cydXdUZVhTMVpJSUdERzJkUlNFQkpocVNFNkZaZGY?oc=5",
@@ -5135,6 +5171,24 @@
         "excerpt": "",
         "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxOa3RrR2JmQ3JwS0lraDdKNjZsbWpCNVFfVVBINU5JcnFxV2xoVWtjSHRYTmkwMkZkTXNidmRTdUpmSUtISHNoUV92VDVudTZ4WXl2X2RWTVk0RzFfYVVWa3lmZWQxQnVDM1BkQl9uVWJJdHNxZldCNjZfTG5CbE5VcV9veWRQaVlmUk9JOENobG1nbzZCV3VOczhHbVNwRmc1WW1abWtDUW5RVXRYb0NjX29LWVNFRTRndFNrcjNiSmRqME13cUJXWA?oc=5",
         "pubDate": "2026-12-24T13:20:00.000Z",
+        "sourceName": "Báo Chính phủ",
+        "sourceDomain": "baochinhphu.vn"
+      },
+      {
+        "id": "xay-dung-baochinhphu.vn-7-1798116180000",
+        "title": "Lập quy hoạch chi tiết Cảng hàng không quốc tế Cao Bằng",
+        "excerpt": "",
+        "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxPck9WTmhhSFRDNkgwYVFabmVFeFFkckNEeWt0SG1kX2xQejNKYy1tTmJsTGZVeUwxZ1Rqb0tZLWg1XzJQVk1JOFc0OEhXeUNQcDN2TlQxUXNrMnM3eHc1b0ZHdEdycHJ2eERJSnBfZ2FTdUdrNF9BSC1sT2ItRXRieXlGcjd5V2h0RWxzbVltS1V6cXNHQlUtRjY3QWxxcnIwOEg4?oc=5",
+        "pubDate": "2026-12-24T12:43:00.000Z",
+        "sourceName": "Báo Chính phủ",
+        "sourceDomain": "baochinhphu.vn"
+      },
+      {
+        "id": "xay-dung-baochinhphu.vn-6-1798110360000",
+        "title": "Vietjet Australia sẵn sàng cất cánh cùng Boeing 737-8 tiên tiến hàng đầu thế giới",
+        "excerpt": "",
+        "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxQWTJneEtUT0FVTEdwT3laanhwVFdrTzVNN1h0Q1pQU0RoOHk2UzZTVGN0QjNQUnFIbTZtZlpOQ3RPYlNtZG11Z215bTFxdlVLRHBTTk5iMG81U0l4aXUzS3pnT1JKMGxLUkk2aS16R1J3bGp3N0pkemF4UlJxZzRnUWNvQjYzZEZISnVxc1M5UXlVUlVJVk5SZW50eXZrV1lxTExOMTJ3SjZ0TU95WDRTaXRUX2NuYWtYaEFPU21sTnY1NG51d0E?oc=5",
+        "pubDate": "2026-12-24T11:06:00.000Z",
         "sourceName": "Báo Chính phủ",
         "sourceDomain": "baochinhphu.vn"
       },
@@ -5220,7 +5274,7 @@
         "sourceDomain": "baochinhphu.vn"
       },
       {
-        "id": "xay-dung-baochinhphu.vn-7-1798027080000",
+        "id": "xay-dung-baochinhphu.vn-10-1798027080000",
         "title": "Thời tiết dịp Giáng sinh và Tết Dương lịch 2027: Miền Bắc rét đậm, miền Trung mưa lớn",
         "excerpt": "",
         "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxNMkZzRFpib0J1OUNhTS1NTUdsd3FHWXQ4Z2JFdk9xd0RONS1QSHg5WkJmVV9rNHA0SklCbTRRZzhRMnp1VzRsbExGRjZsajBJQ2pnemFmYkdycllHakNsTjNBMWkzMUpIRTZ1b1NmM3JUN1VsRzFydWFCWjdfSFREbGxjNXlPSkFOMzB1OUo1WXpkc3lJclcwaHhhSEVxZ2JOTGhoaE9weTVrZHB6ZXRaVTFSbXJ4Q1NxNHc3UUFNSXhmREoxbVBJYw?oc=5",
@@ -5490,7 +5544,7 @@
         "sourceDomain": "baochinhphu.vn"
       },
       {
-        "id": "xay-dung-baochinhphu.vn-9-1797420060000",
+        "id": "xay-dung-baochinhphu.vn-14-1797420060000",
         "title": "Giải ngân vốn đầu tư công đạt 86,9% kế hoạch Thủ tướng Chính phủ giao",
         "excerpt": "",
         "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxNTjk4b1k5di13QlFFVmJ0LU1abXMwY1RraTNjeThqeFRQU3pVc0RydWw1NDBGVURtYThQcFA2dXJGblphb3RJVVJYeXl5Uy16dzJTU3FDMk9ZcDFkMDk0VUZ3eUNuQXZ6V3RBWTIzaU55aFYtTVRlNXRLOENBRnA0Mm82cWhyVmFEOUE0Zl9JNWJ4U3VMaG9CVVdMUU9DYm44X1BWcG1VS3V2b2hKRkxXanh3?oc=5",
@@ -5722,69 +5776,69 @@
         "pubDate": "2026-12-12T02:31:00.000Z",
         "sourceName": "Báo Chính phủ",
         "sourceDomain": "baochinhphu.vn"
-      },
-      {
-        "id": "xay-dung-baochinhphu.vn-12-1797033780000",
-        "title": "Chỉ đạo, điều hành của Chính phủ, Thủ tướng Chính phủ nổi bật tuần 5-11/12/2026",
-        "excerpt": "",
-        "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxQMUN1VG1DNVhNbG5LZWR3RmZMQU9WVFpieEE4MkEwQmFLdjhrUWNodm9iSFFwZkxLVzdiS3NQc3piaFE0MENGcGNkUWItRmJnMVV2bC01OVI5QVBKMnRMOHM1aVhPaURXOENoMW10NFVxU1psbFpRbWItOGxlYVA4NEtmVDFGMW4zLTBnYnVWdDZMdDRvb2lYaUtkaC1Tb0RPVTlpZmxCOVAwRE9IdlZNOUx1bGFYbUFIdUJaNlY0TjU?oc=5",
-        "pubDate": "2026-12-12T00:03:00.000Z",
-        "sourceName": "Báo Chính phủ",
-        "sourceDomain": "baochinhphu.vn"
-      },
-      {
-        "id": "xay-dung-baochinhphu.vn-7-1796979540000",
-        "title": "Tăng giá trị nông sản từ công nghệ sau thu hoạch đến nền tảng số",
-        "excerpt": "",
-        "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxQWXJjckNUVkx1TEJEWXltR2Z1WjRUdHltRVppcmwxZVdQZFQ3Vm4xX2JOQ0JyMWx2X1F2TUZQbUxGTWc3YVA1UFQ2TG5oWVRqVXdGaXpXa3czSDlUc2NVWjFGQnRua1RHQkNDZXQtT1NtWVNGU1ZOZFJxOE9wZFFuM0tqaVVWdVFzV1NBTVlkSl9rOFE1V1Z1OV9vbkxLcDVWMTRRMzRlSkJoSXh1S1Bv?oc=5",
-        "pubDate": "2026-12-11T08:59:00.000Z",
-        "sourceName": "Báo Chính phủ",
-        "sourceDomain": "baochinhphu.vn"
-      },
-      {
-        "id": "xay-dung-baochinhphu.vn-10-1796971980000",
-        "title": "SHB tiếp tục tăng vốn, hướng tới mốc hơn 58.000 tỷ đồng",
-        "excerpt": "",
-        "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxPMjZBLWtnb0RzTjd3cVpndDhpLXotbV9ZeGFnd0xaRnFiMDZQbDQ0cElBWGhXTlQ0dE5yTm0xbnRNQVQ4cGhfekpEOGlocUFZdXMtMEFkemFzdVpRUjlXYjdUSXJ1eGI5eEVxd3JkVlN0N2V2dTdNblkwVmVQRFgyNXFvSmdhYUZKVk1PRkZpX3RKWjU1WU91dVM2cHdGMFZm?oc=5",
-        "pubDate": "2026-12-11T06:53:00.000Z",
-        "sourceName": "Báo Chính phủ",
-        "sourceDomain": "baochinhphu.vn"
-      },
-      {
-        "id": "xay-dung-baochinhphu.vn-7-1796967300000",
-        "title": "Cận cảnh dàn UAV thế hệ mới của Viettel tại Triển lãm Quốc phòng 2026",
-        "excerpt": "",
-        "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxQdW9qajVOdlVYenhGM212aVd2MjFwQmJVeHRrYURCT2tIOTViQU5rTGFNUWdVZkRNSXpOWWczd2tJZGNGMnV0T2pxRHlNWHlCQ3hIWW9Eb0Z1US1ndmotTWs2TDlNZ1pYamtlemFxRHZTeEtoUnh5UnZldy1iSENUelBoQXgtdUp6R2R6dWV2UWFQMFdMVDZZY3ZqTUlabUJrb20xV1lPUUhzWjRPcVJlWXg5ZVZvdw?oc=5",
-        "pubDate": "2026-12-11T05:35:00.000Z",
-        "sourceName": "Báo Chính phủ",
-        "sourceDomain": "baochinhphu.vn"
-      },
-      {
-        "id": "xay-dung-baochinhphu.vn-9-1796966760000",
-        "title": "NCSP hoàn thành kế hoạch sản lượng khí năm 2026 trước 22 ngày",
-        "excerpt": "",
-        "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxOV2FmcUlGMXRPQmtJYklZRmhVQWVkQXRpemFmOGFkcWM3TXgzMHo4Z0xqSVQ4U3dibXUwNDY5aE9lSVZ4VVFDRnZ1aU5ZRWt3eGVPZlpaazRQQXRkc0ZkN1hTcHM2ZE5ZLUlXa0JOWVhRQjB2QTNrN2EyVmtPRWYxOHlMcFpBYnFSeDNoR18yb1J0WDYxemd1TDQ4alZZX2hkeDZrbVdJeGFZamc?oc=5",
-        "pubDate": "2026-12-11T05:26:00.000Z",
-        "sourceName": "Báo Chính phủ",
-        "sourceDomain": "baochinhphu.vn"
-      },
-      {
-        "id": "xay-dung-baochinhphu.vn-10-1796957880000",
-        "title": "Các tuyến cao tốc nào sẽ kết nối trực tiếp với Sân bay Gia Bình?",
-        "excerpt": "",
-        "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxNR21NaUdHZ1o3MXpvOWRZSVNGd05iSTNob3A5bDR5WDhJV2d5M2swVDVBTnhfLXhMTHdMYlEwQURpdHpNY0lCZy1aOE5ScmJObTlVNkc2VG1nVDctaG5sLUE4UkYyc25NaUhsRXNhMGV5aVpvekl1aURrZk1tUkxuUHR0ZGhEWWFJRUpleXl1WkxiQURscjZWbGNaZWdkVFdVaS1tQU1zOHlhbjFqVHc?oc=5",
-        "pubDate": "2026-12-11T02:58:00.000Z",
-        "sourceName": "Báo Chính phủ",
-        "sourceDomain": "baochinhphu.vn"
       }
     ],
     "bat-dong-san": [
       {
-        "id": "bat-dong-san-reatimes.vn-0-1798240200000",
+        "id": "bat-dong-san-baochinhphu.vn-8-1798275480000",
+        "title": "Thủ tướng chỉ đạo tổ chức Tết Nguyên đán Đinh Mùi 2027 vui tươi, lành mạnh, an toàn, tiết kiệm",
+        "excerpt": "",
+        "url": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxNWjlzd2RKUUE4ZjIyQ251THloMEpvRVJ0bUhsZ09DaVUxNXhQRG44TnlmU0pBa0hXM2JZM0R0d3BfdjdwQVdRYXA4NVRkLUxVOVdQZGhPNElfSks3MFIwSlZSYmVwNV9ZUDZ2TWhldUNmaXJKMHBqb25HaTgtckxyR2syUEpIMWNtRG5GRHg4UXpQRWN0cVFmaTUwRkZGN0VqUDJzVUlsMHloenozYVE2WG92X2RpQ0pnWTJFSWUxTkwtekNkQnBWRVlVUnY5X0J5aXFR?oc=5",
+        "pubDate": "2026-12-26T08:58:00.000Z",
+        "sourceName": "Báo Chính phủ",
+        "sourceDomain": "baochinhphu.vn"
+      },
+      {
+        "id": "bat-dong-san-baochinhphu.vn-0-1798275360000",
+        "title": "Nguồn cung nhà ở tăng, giá bất động sản bắt đầu hạ nhiệt trong năm 2026",
+        "excerpt": "",
+        "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxPQWpnNHU3bVBJY0tHdjVZekprV3h2VER1a1JHcTVWTE04Qnlub1lqQWtld1J6WktGcVkwc3V2dVBqNXNXSVo2RDJ0RWNnU1dlTDRlMkhNeFZid1EwclVMVEU3MHYyM1Q2d05YUERqSmRJNjgxSlcxZ2QwbTVpR2loTVUzMlhZcVM5Q0g3ck14OVV0ZjEzUy1oRW50ZzdTVDBSQi1vcmcxOWpyemc5UFpVdlBaVHBycDg?oc=5",
+        "pubDate": "2026-12-26T08:56:00.000Z",
+        "sourceName": "Báo Chính phủ",
+        "sourceDomain": "baochinhphu.vn"
+      },
+      {
+        "id": "bat-dong-san-baochinhphu.vn-6-1798265760000",
+        "title": "Thủ tướng: Nghiên cứu lại cách triển khai giai đoạn 2 sân bay Long Thành, không nhất thiết ACV làm chủ đầu tư",
+        "excerpt": "",
+        "url": "https://news.google.com/rss/articles/CBMi6AFBVV95cUxNRkw1WHM3a2p6amp5VmVHR0JjVmVVbzdGMjZDQWZHaUFhQlA5b015Y0FmLW91NDEwd3JEY2NwU2VaWnNjRE92VHhMVmRiNklVVmpFUVdpbFJSLUVGU1dheXBOWjN4alhRSVJHUVluQS0weFk0bDlaZUNQZzhXZkFkR3QzVVdPZ0hoUTlYUldKT2Zyek81WHMxWmRZMEVQWFBfQk16cnhLNmhvam83Ni1pRlpzS0x5Wi1uN2RWZ1plcGVuWDRkVDBGYUlBNy1LV3FxV01fWlBBNVJXZnp0ZXRUQ2hzUTVkOW83?oc=5",
+        "pubDate": "2026-12-26T06:16:00.000Z",
+        "sourceName": "Báo Chính phủ",
+        "sourceDomain": "baochinhphu.vn"
+      },
+      {
+        "id": "bat-dong-san-reatimes.vn-1-1798250220000",
+        "title": "Hành lang pháp lý mới mở thêm động lực cho thị trường bất động sản",
+        "excerpt": "",
+        "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxOaHMzU05Hbng4VzhpMmg3Y29KVWZzcFo3SnRTSHBwVnA2Vnh2VEhwTGFyc05WLXQxVVlIdEVYYTA3dlMzLTRnTDZsaVlOQ0ZsSXVmaUVrUmx3YnZRRFZhTDhmRHRyS0ZNWVQ0N29wSWIxVnJ0cmdvQUQ0V2pHUm15ZEJnRWhwb2gxem1mSVFCVWRDTGNJbF9kWFo0T2JCTjV3MHNRczRYT00tbGgxeHc?oc=5",
+        "pubDate": "2026-12-26T01:57:00.000Z",
+        "sourceName": "VNREA / Reatimes",
+        "sourceDomain": "reatimes.vn"
+      },
+      {
+        "id": "bat-dong-san-reatimes.vn-2-1798240200000",
         "title": "Doanh nghiệp địa ốc mở rộng sang nhà ở vừa túi tiền",
         "excerpt": "",
         "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxObkF6QlhtVHZFdFBkbWVBVW92Tnk1UTlLX1p5ZlQ5cFdDRUV1MmVyM2lkVU1fUzl2RWtpejdYYkp3SXJKYUhpTG1HMlBfWVdBaVgtRTFGM3VwZ1RkLTJvaWItYTRJNWF5NzRtc18xekhaeEF4bm5GUl9jMllzVWh0NGhtWi1RaFN1Wl9NSl9TQmNINmxNcVZOYg?oc=5",
         "pubDate": "2026-12-25T23:10:00.000Z",
+        "sourceName": "VNREA / Reatimes",
+        "sourceDomain": "reatimes.vn"
+      },
+      {
+        "id": "bat-dong-san-reatimes.vn-0-1798208220000",
+        "title": "TP.HCM: Gỡ vướng nhiều dự án nhà ở, tăng tốc sổ hồng và giải phóng mặt bằng",
+        "excerpt": "",
+        "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxQeFlIZlFYaUtIX21BSXhHYlFnbVAxTkxTR2hzbUFJNGwtVHZSM3gzczNGcy1PQ09VUWI1ZU9Cc1pXSGtqZzZwdnliZXo0eUhXb0xaR2lrNGRJNmRiZWVSQUxudDlfZFJWSGxfdENyRmxCZk9xbFZvX1RoVk9GWUFSa012NjN3VGF4ZGV6aDdlTEtlSGFsVE9kRUFqa1VBLTlydF9qcWszZkUtRGZPeUlOazBtUVRiZw?oc=5",
+        "pubDate": "2026-12-25T14:17:00.000Z",
+        "sourceName": "VNREA / Reatimes",
+        "sourceDomain": "reatimes.vn"
+      },
+      {
+        "id": "bat-dong-san-reatimes.vn-9-1798188540000",
+        "title": "Xuống tiền trước hay sau Tết? Bất động sản 2027 mở ra cơ hội cho người “đi trước một bước”",
+        "excerpt": "",
+        "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxOVVVxbmtESzh6N19rb01TVmpkOUJyMEppRDhaSnh0aHZuSm1lV0ZNZVhKc29KaDhxYzVpenhFTnotM2hUMDV3UmdsSngxc0tjMUxMcVJvZExjSVBmdWdDZ0pDaHc1NlRlTVU1czZRS0pyeXZmVGNiWll4NURGZjFUNWEyd2RIcEh3Mm9VVXZPdUtWeWpzU3U3M1VmUVg2b3Y2Y1hV?oc=5",
+        "pubDate": "2026-12-25T08:49:00.000Z",
         "sourceName": "VNREA / Reatimes",
         "sourceDomain": "reatimes.vn"
       },
@@ -5798,7 +5852,7 @@
         "sourceDomain": "reatimes.vn"
       },
       {
-        "id": "bat-dong-san-reatimes.vn-4-1798165380000",
+        "id": "bat-dong-san-reatimes.vn-7-1798165380000",
         "title": "Khánh Hòa quy định chi tiết về bồi thường, hỗ trợ, tái định cư khi thu hồi đất",
         "excerpt": "",
         "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxPYzVvT2FFQm9sZ0dGcm01YzFIQjhVQWU1Ulk2V05hY2h6aWVoQnEzekJJbHlPejJxaFVFcm1GWlEtU3E4R1dROUtlZW90Z2xqaExSUGtTZjhrRW9pOHBUSVZGcTZkQ1ZDVndHLTdRZC0xQmg2TXZGOHd2eld6WUZHdDBmYXgybFM2clpIbHN6QnhZRHlZZUp2TUZjcXlzVGtrWWFEUUEyR3lpMzVEcDJYZXFHbS1kWFZ5dUhj?oc=5",
@@ -5807,7 +5861,7 @@
         "sourceDomain": "reatimes.vn"
       },
       {
-        "id": "bat-dong-san-baochinhphu.vn-6-1798118760000",
+        "id": "bat-dong-san-baochinhphu.vn-9-1798118760000",
         "title": "Bộ Xây dựng: Không để hành khách chậm về quê đón Tết do không có phương tiện vận chuyển",
         "excerpt": "",
         "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxOOEVqblBtaG9LVXB0R05rNlhtcGpiTy1Fci1ldEI1SXJvUkU4QktlVkE1dlFVUm5vQnN2R0FwM1BEYVVuZjhaWHFMdUJoQWJMV3loNU5QN3ByaS1WbXZNNXg0Yl9rbHFvbkdfalA0Ni1ZTGxVNjMtQmZQS0oxQXNrVzZVWDZpdEVqRkRXYjNsSU55bzdrQ2NraFdHZ2tQT0wtel9Qd1VCR2ZUX25mR0cydXdUZVhTMVpJSUdERzJkUlNFQkpocVNFNkZaZGY?oc=5",
@@ -5816,7 +5870,7 @@
         "sourceDomain": "baochinhphu.vn"
       },
       {
-        "id": "bat-dong-san-baochinhphu.vn-9-1798114260000",
+        "id": "bat-dong-san-baochinhphu.vn-12-1798114260000",
         "title": "Cần Thơ đặt mục tiêu tăng trưởng từ 10,6% trở lên năm 2027",
         "excerpt": "",
         "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxOa3hBbHl6ZTlVUW5EMXIwY2FBUXE3TzBmamVPZzhRVVhaeDNyQldkUnNUQWdRanUyZFFWWHNYbFVKYlhkZWp5Ml9jVVJ2SDdTdVRPbFYtdl9SV1VTZVVvbkRBdlR0b29YWFNGM1psNllQdWw3bFdWWGdERUNKbFF5dmt3S3ZFSGJROVU4ZktpblNfZUVzT1JNYzBlblFtSFhCS2c?oc=5",
@@ -5825,7 +5879,7 @@
         "sourceDomain": "baochinhphu.vn"
       },
       {
-        "id": "bat-dong-san-baochinhphu.vn-2-1798107240000",
+        "id": "bat-dong-san-baochinhphu.vn-3-1798107240000",
         "title": "Tập đoàn VNPT phải làm chủ công nghệ lõi, giải quyết những bài toán lớn của đất nước",
         "excerpt": "",
         "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxPdTduS3lsYUVwUlBxZlAzOXZ5dUUtdF9ac1NKM2ZXM3RCTTRiQkdMNnpRZmdDOUtGQTlLSjlibno5WlpHdWZzcWdlbW03X2FlMmNxbTNkM0FRZ1B1TThsakdsRVNrSm8zaUdDYWc5MmROX0FKWm5JeTI5Z3FqVG1ndEtKYUtIVS1Ia2I3RXR5NWtLcnFHenhiV0d5Zi0wZUNjZ2tndU5DcVp3VXBVN1Yzdy0zY05BczFjazNIcl8xVjVTMzdHRjlyRQ?oc=5",
@@ -5834,7 +5888,7 @@
         "sourceDomain": "baochinhphu.vn"
       },
       {
-        "id": "bat-dong-san-baochinhphu.vn-5-1798098900000",
+        "id": "bat-dong-san-baochinhphu.vn-7-1798098900000",
         "title": "Thêm 5.115 căn hộ nhà ở xã hội được xây dựng tại Quảng Ninh",
         "excerpt": "",
         "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxQVmg0R3JPZnVGSWJpTEIwNWJmb1NRSXJtc05Uc1JPOWMyaFdrYWtZTXZJQW5fSENBS3NQaDdCcGM3WFFmY1VvTFBleDNYenR0MFNBOEM0cUZmYTV4ME1DU3lhUWxzdjJTdHlIM0hsckFtRzlER0x4TTQxTnZRTDZVeG5DbHF1bmlJNWpNaVk5aUFrUmJXSVhZZWhJT0xGOHA3M19mZEFrMA?oc=5",
@@ -5852,7 +5906,7 @@
         "sourceDomain": "reatimes.vn"
       },
       {
-        "id": "bat-dong-san-baochinhphu.vn-7-1798091160000",
+        "id": "bat-dong-san-baochinhphu.vn-10-1798091160000",
         "title": "Ngành giáo dục cần đổi mới tư duy, hành động, hướng đến kết quả thực chất",
         "excerpt": "",
         "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxORGw2ZkFoeDN1YmFnLXJMejFxR19JRnc3MG1hU2lJdVFoM0htZnowN2xwRFNZNk5TZHc2cjljbnZvZU1hNi1ZalppVmxUX2RsTlBfeFI2djEzRTVuNFdEQk4xekxSeDFfNTFnTkZrbU1CUU1iU0x6MXNMbFFlWHN4d2txREY4aE9KYkVzTDZhTjJmb0JOTFhRLTlWVGVDaVJ3OTFpeENkZ21ZOThfcm4zeFRQVVNkLTlp?oc=5",
@@ -5861,7 +5915,7 @@
         "sourceDomain": "baochinhphu.vn"
       },
       {
-        "id": "bat-dong-san-baochinhphu.vn-8-1798090620000",
+        "id": "bat-dong-san-baochinhphu.vn-13-1798090620000",
         "title": "5 chuyển biến trong tư duy của ngành giáo dục",
         "excerpt": "",
         "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxPS2x6RzFaenkyVTFLSXdrbTViSmhYOEhoazJnVG9WdG1Jc2xwRGl1aVgxdUZDRUFWTm1QclZrSlFmaEtMdGJlTUlsdDBGTjM3TlNaRWwyeF9CUm1MRk5RZDkyR3dWWVNGSmRnQUVLaEw1UjhOTFRieFF2bzc2WGxqM0Z6aFpJMHMyaDJwNm5Cak5KUWpPeEE?oc=5",
@@ -5879,7 +5933,7 @@
         "sourceDomain": "reatimes.vn"
       },
       {
-        "id": "bat-dong-san-baochinhphu.vn-3-1798080060000",
+        "id": "bat-dong-san-baochinhphu.vn-4-1798080060000",
         "title": "PVFCCo - Phú Mỹ ước vượt kế hoạch năm, củng cố các động lực tăng trưởng mới",
         "excerpt": "",
         "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxPbktNRjV6RG92RTBpdk9iVzBYZkU2dVoyejlWNmN0VXlYZk80eHNmSTE4S3VYOG4yZ3VVb1RabUQ4QVBTNVpWLVRJMkM5bHRTemJMVGp3UHNMS3JUcXFYXzhQeU45YTlhMzRKYURQbTZMRkdEekNYbTN0VU1SU2R2RHFRdWt6TXVfRWd6UC1KYXZTRlRuLXlwczMweC1nd2VIZFRUeTVIaTJlbE9iVlg5TFBFWEhMYWNfZFE?oc=5",
@@ -5888,7 +5942,7 @@
         "sourceDomain": "baochinhphu.vn"
       },
       {
-        "id": "bat-dong-san-reatimes.vn-2-1798068000000",
+        "id": "bat-dong-san-reatimes.vn-4-1798068000000",
         "title": "Thị trường bất động sản Hà Nội 2026 - 2027: Tái cấu trúc từ những \"nốt trầm\", hướng tới chu kỳ tăng trưởng mới",
         "excerpt": "",
         "url": "https://news.google.com/rss/articles/CBMi4AFBVV95cUxPWVlEUzdLQjd0U3J0azAwRFJrLXprMmhvUlF3QUt6SzU0cFJaelUzZWh0c1M4MUJWNVdZQy11VzFST1JkZk91c1lOMm9fWkRfbkpmVXVYX2d6Ujlfdk9vblZmUmlydktxV1p0UVdxeHk5cENwejZNUkRiTkJ1Vzdza0h1YklzQkhiZ2hRT3BybjRBYjFDUnJtQ0tFTW5YS2c1ZHgyUjVTQUNVRW8yaDdkYTV0Vl9Eb0w1ZC15SmtqSlhTYW50dDNLRV81S0w4bkVRTWxZd2tXLTZBZGpDUlRDVw?oc=5",
@@ -5897,7 +5951,7 @@
         "sourceDomain": "reatimes.vn"
       },
       {
-        "id": "bat-dong-san-reatimes.vn-1-1798067700000",
+        "id": "bat-dong-san-reatimes.vn-3-1798067700000",
         "title": "TP. Đồng Nai bứt tốc, tự tin vượt chỉ tiêu nhà ở xã hội năm 2026",
         "excerpt": "",
         "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxNRlJVNXZCSXp6cmx3ZnUzRFU2U1FpYU1idV9HYzhRLVFlMEpqMnktMVNRYUVQZEpKZ0JVZXlhbGZmLXBTYVhxY05IaXJ2bzRJbDRIaW9PbjdrTUt6RENibS1ZQWVFZjdVb2JEMWllU3FDV011N2JibF9ENk54OGJsY3NGOG51MHdBVHp5dTZQLW12RmNTdjJVb2tGYzJFVHFoRGU5Yjg5V1k?oc=5",
@@ -5906,7 +5960,7 @@
         "sourceDomain": "reatimes.vn"
       },
       {
-        "id": "bat-dong-san-baochinhphu.vn-12-1798032240000",
+        "id": "bat-dong-san-baochinhphu.vn-14-1798032240000",
         "title": "Đề xuất Cần Thơ đặt hàng công nghệ từ 16 bài toán lớn",
         "excerpt": "",
         "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxNeXJhVWtNdVctdG1tM2NZeGtPZGhVWlY2cEE0MWtCRE14bDZvQnBXdEFKZzE5SXNZVERlN2swSFNEVTdVbmQwU3M4U214T2JnVy1aQVRETEhVT3A4MjBjNXNtZmZ4b3lNWW5LZVY0bGZVYjlEVHNXUnFPZzEzRjdZTThqaktlRXBRRzNsOElqMWo5U0dNTzZycWhZT1M3OHpW?oc=5",
@@ -5942,7 +5996,7 @@
         "sourceDomain": "reatimes.vn"
       },
       {
-        "id": "bat-dong-san-reatimes.vn-2-1798011780000",
+        "id": "bat-dong-san-reatimes.vn-5-1798011780000",
         "title": "Bắc Ninh thúc tiến độ 100 dự án nhà ở xã hội",
         "excerpt": "",
         "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxQV0R1T0tNVVJJTGF3WmRJTmJrekpOUC1jdi1ySm5qdTh3V3RMNmVUdEFfeHpmbHJ0dVNQM2xuQVQ0WFU4S1RIRjBqSW91QkRTLTZKVVJiMHo2cks4dFBYV2lvTl82dXI3SWxjWkZRdkZkdVY0UE90OExTbVlmaEFVX3QwdENMdG5nWlhTQzVvRXg?oc=5",
@@ -5951,7 +6005,7 @@
         "sourceDomain": "reatimes.vn"
       },
       {
-        "id": "bat-dong-san-reatimes.vn-3-1797981300000",
+        "id": "bat-dong-san-reatimes.vn-6-1797981300000",
         "title": "Toàn cảnh chuyển động thị trường bất động sản nghỉ dưỡng 2026",
         "excerpt": "",
         "url": "https://news.google.com/rss/articles/CBMi9AFBVV95cUxQcEFRc1FidVlsSFE5T3A5b0k4aklTd0pJaXF4bERaT2pkQVhNSGlITUwzNXVqNzE2Wm5FRUItLTRKQXAtcjFwNUZmbC00alNuWXUwODEtbDBZNEVRX29waDlfUFdsOVpOTzdUM0hXUkFmb25zcTQ1TmtDUGc2WVlkbFhJdGVWY0dfLUlfRmcyLW9BSFFnUEhsaVRSVmRLczF3NEFTTFhocG93dHhyTHFyenMxdUxydzE3OUdNME1vRUp1dS03dFZvYzJWYWx1akE0dF9SaEtUNHZ1SXQ2Y3BrT2p1bDF3S3ZBZ3R5ZUlwWlpURnRu?oc=5",
@@ -5969,7 +6023,7 @@
         "sourceDomain": "baochinhphu.vn"
       },
       {
-        "id": "bat-dong-san-baochinhphu.vn-4-1797947880000",
+        "id": "bat-dong-san-baochinhphu.vn-5-1797947880000",
         "title": "EVNNPT nỗ lực vượt khó, hoàn thành nhiều nhiệm vụ quan trọng trong năm 2026",
         "excerpt": "",
         "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxNRXJlbklVU2pSdzB2U204LXQ4VWZLTVlBZ18tSk54SXAyaWJxcVZFWkF3ekctV0pxWG9iT0FvOVRXdzJFZVkwQXJVVURsYldKb1RtSWx6eVF5MlM0LURqS2Q1SFdNbW9id2ZRSVdBQUMydHFWa1BSMUZSSER6c3huOXBQaG9nYVl6TFNnR1ZoWWtQbkJsWWktZXhzVUtUeFBCZkt3X1A5WjdwUGJVSmVadWtfYmtDRjdWYUFSNA?oc=5",
@@ -5987,7 +6041,7 @@
         "sourceDomain": "savills.com.vn"
       },
       {
-        "id": "bat-dong-san-baochinhphu.vn-0-1797932040000",
+        "id": "bat-dong-san-baochinhphu.vn-1-1797932040000",
         "title": "Hùng Nhơn - De Heus dự kiến khánh thành, khởi công 10 dự án nông nghiệp công nghệ cao tại Tây Ninh",
         "excerpt": "",
         "url": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxPcjlVbTJvYzhXLWc0Z3hRSXpUbDRWbTVKSUQxU1k1M3pycWY4Z1pJNnItdHdTYmtQbDd6dHc5TEhiSEJUUTFQTnVtMEtOOHVWelRhQlA2MVVsMmJVQzc3aVRCU3k3dHdQLWhCUEpYLTU0dF8taFhaY0NKSXhFNmVicDBlTkdCTnlCb29XbGlEX2RGT3J5LWlZc0J4emlrRnFDUC1IZ0paUWpzYXBLMXFCN200ZVBDUVU2SWxqaGlaR0pXQkdBOS1LUGthNDJqYk5OZXJiR3VMYWY?oc=5",
@@ -6005,7 +6059,7 @@
         "sourceDomain": "reatimes.vn"
       },
       {
-        "id": "bat-dong-san-reatimes.vn-8-1797930000000",
+        "id": "bat-dong-san-reatimes.vn-13-1797930000000",
         "title": "Mua căn hộ tầng cao hay tầng thấp: Cần xem xét những gì?",
         "excerpt": "",
         "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxNM3hqenlXNkNDanNMZ25PVEJtcTlEV1E2YUZGazJIdWZnRTE0ZHBJRVVoanI3MjdvOVZkQXVMRmlLZWNvbU5QVThLQ2k1UW1wU0Z0MjUybmxoeV8zcjFwV29aY3lfajNvcE5xd1I3Z1V2ZndLUk1KM1BQdTM2TnVUZjhFVnNmazlkelFGSkZfN0lDQWZ2bEF0TmhxQTRqQQ?oc=5",
@@ -6023,7 +6077,7 @@
         "sourceDomain": "baochinhphu.vn"
       },
       {
-        "id": "bat-dong-san-savills.com.vn-5-1797926400000",
+        "id": "bat-dong-san-savills.com.vn-3-1797926400000",
         "title": "Vành Đai 4 Hà Nội Và Tác Động Đến Bất Động Sản Vùng Ngoại Ô",
         "excerpt": "",
         "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxQTVNaWXl0dC12eXF4cXh3S2RGVndPWUZyLW84bDc2d3ptY0NpNjFSSTZ0YVRBbFRFSTBzWVMwYnlFWEZUamdXNTNEZ1ZDSG8xSVVHSTQ3STg3M3Y1WTJpQVlvS1BQcGZyWXByUWZRZjR3NU5rUzlQWU5nNlFZSEpjZlJxTjh0Y0hJ?oc=5",
@@ -6032,7 +6086,7 @@
         "sourceDomain": "savills.com.vn"
       },
       {
-        "id": "bat-dong-san-reatimes.vn-7-1797926160000",
+        "id": "bat-dong-san-reatimes.vn-12-1797926160000",
         "title": "Những yếu tố cần cân nhắc khi thuê căn hộ gần nơi làm việc",
         "excerpt": "",
         "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxNRHRlMnlFUVI3MGN4cDFNTlVBOVViZkVKUWowQl91YVhqdnVUczhyTkVIamk2a01PVnRDS1ZMQ1Z3U2pvY1NLSXdPYTNpUExWelpab2hyUW1NWXQwbzlYZmRsWUE2TWtHbHAzMWZ1U2JuTENab1BjRVFiamF3YkZabWhEb3FkcXYtN3lGRU0yb2JVR3dRNmJZSURNdzdPQ21UeWdZ?oc=5",
@@ -6059,7 +6113,7 @@
         "sourceDomain": "baochinhphu.vn"
       },
       {
-        "id": "bat-dong-san-reatimes.vn-9-1797914280000",
+        "id": "bat-dong-san-reatimes.vn-14-1797914280000",
         "title": "Hà Nội lấy ý kiến quy hoạch phân khu đô thị B2 rộng 2.624ha, dân số dự kiến 630.000 người",
         "excerpt": "",
         "url": "https://news.google.com/rss/articles/CBMi7AFBVV95cUxPbXJwTUVmc0NGUFdsU1dqQlI0cG55UUR3YVBXeVp0WXlOcVozeHc1RjJzM3VLTDVFR2g2VlR4bVNlN3o1b19pdHdveWdxbXRQREZRdDVkeWxocFZfdXhFTjd6bjdPQ0g1bzNQcGl6WUZnUkxpM2tISWlKYUxwM0c5U1FDcXlfb19rWjBQRTY0cldrVjZEOEFOLVVhVldESEcxMVA3STVtem0yZkthNVZHSmpUZnpBOGpwR0hMdll2X2VvRzVqOWxDLUZGLS1HT0dEZ3YzdW9mNEN0eUJhbGc1MkcwRXBtNG1LNWY2QQ?oc=5",
@@ -6086,7 +6140,7 @@
         "sourceDomain": "reatimes.vn"
       },
       {
-        "id": "bat-dong-san-reatimes.vn-6-1797894900000",
+        "id": "bat-dong-san-reatimes.vn-11-1797894900000",
         "title": "Giải mã tăng trưởng hai con số của Bắc Ninh - Thành phố trực thuộc Trung ương trẻ nhất cả nước",
         "excerpt": "",
         "url": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxNb1NqTXl3TGN1VHBRdTlOQTlJTXdrYjJtbWRJRU9UTDBqSDdkNDBjUFpLOXJ3OXluX25Zbi1QNUJnTnNFWVd0c2dyX1dUZWxrZnJMV0NTR2Z1SXZWVERULTBMQ1ZiQmRSMWpQNWhNdDIyZ3pqdDdrMmtSU1g2UTR5NHNSMjU1OVYyc1Q4T1FYRWxDUEI5VjB6c3dzSmt5bGlPNHRSS1Vhdmo1Q3FHQWRERmY4YmFNMkRUdEtCOGhaZURtc3BRemRZX0REM1lEV3RW?oc=5",
@@ -6140,7 +6194,7 @@
         "sourceDomain": "baochinhphu.vn"
       },
       {
-        "id": "bat-dong-san-baochinhphu.vn-1-1797831900000",
+        "id": "bat-dong-san-baochinhphu.vn-2-1797831900000",
         "title": "Năm 2027, EVN dự kiến đầu tư hơn 146.600 tỷ đồng để đảm bảo cung ứng điện",
         "excerpt": "",
         "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxNanJHOGxTUm10dnNldzBRUUpaa0VkN1NTYXl6aV90WFE1N1RWZU1IazhDV3lheHp6YzR4QlM2MDNnWkpNTmE5VDFyQTU1WDNHWk45UmFaQm9nYzlpWnpoSlJoRkY5YVdNYnZXQWNvcDFDbC1oaHIwZHQ3cFBueEtnbENLNXNHNUIzckgyd3lta1dZZXFWc1hZQW9IdlVCclhHOHpXQzBxUHZReHBvbXlpa3BvanZkbDdY?oc=5",
@@ -6167,7 +6221,7 @@
         "sourceDomain": "reatimes.vn"
       },
       {
-        "id": "bat-dong-san-reatimes.vn-4-1797808080000",
+        "id": "bat-dong-san-reatimes.vn-8-1797808080000",
         "title": "TS. Nguyễn Văn Đính: Hiệu quả luân chuyển vốn quyết định sức bật và sự phát triển bền vững của thị trường bất động sản",
         "excerpt": "",
         "url": "https://news.google.com/rss/articles/CBMi7wFBVV95cUxNQVVtdHNTQXRibWN5OEdGWnpGcmNxZVhieHRiTW41M3VPZlF5QzVtX1dPZGxJT25sYkdoWkp0WlFFU1JObHNlZ1NPTmxEcHNfV1hfaDFaNmhMTjdqOWl4S2pCYXhqcTRTXzRFblA4cnFqRVNULWM2M09OTm1hYURwVGR0UjllcGxTc3ZIY1JjSE9GTmh5RnVSdVhXV19uNVRFc3RSSlYtSnR5NXFmSjBRWGFELWJJcXV1QnpuOUtzeWxLeDNhREl1YW9EWlBxcUtOcFZObGRYa1RsWjBtNEc1dUtHRTF2U2N1ZHN1YVZLZw?oc=5",
@@ -6203,7 +6257,7 @@
         "sourceDomain": "baochinhphu.vn"
       },
       {
-        "id": "bat-dong-san-reatimes.vn-5-1797722280000",
+        "id": "bat-dong-san-reatimes.vn-10-1797722280000",
         "title": "Từ \"thủ phủ công nghiệp\" ở Bắc Ninh, một phường đang \"lột xác\" với loạt dự án đô thị lớn",
         "excerpt": "",
         "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxNTjZPT2tQV3RyV0FLOXc0U19JcEp5QTlMVUJVSEpaYWVKdTgybC1yZUxWNEpMcHRSQjNBNVk1MEtydlVXUFFTeTJEZ3RHY084X0RWSU93d3Uza1FLcnBsazVJdm1rR0FoOUhyV08wQnc3SE1QTTJfREp1Z2llWjJPR1ByYW5DNTd5Nld0VENHdmRUSUg5ZDNMZmhhdkZvWjFlYVg2MWZCbW56RUlfaEdfRF91QXVIcjlHOWN0TkFiOWRaTDJD?oc=5",
@@ -6444,60 +6498,6 @@
         "pubDate": "2026-12-17T08:00:00.000Z",
         "sourceName": "Báo Chính phủ",
         "sourceDomain": "baochinhphu.vn"
-      },
-      {
-        "id": "bat-dong-san-reatimes.vn-14-1797494220000",
-        "title": "Sunshine Group sắp ra mắt 4 dự án mới tại Tây Hồ Tây: Cơ hội chọn căn hộ hạng sang với mức giá ưu đãi",
-        "excerpt": "",
-        "url": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxOeUJSaWkyOXhaS281Mm9VVUdyNnBqNUlaYk5tc2hEZDRVVXNiODFDcVE4N1Zaekx6WVl2Nm0yZF9iY0t3ZjF6dW4teDdkWmJGcExKRzZhbnBDLS1VajhvWmJrMkZDUWlQZ2hTcU9wTmdyalNxZ3VUWnVRYkQ3ZVlsVkRyeUlJbzZQTnpkMGEwcVNSbU1NOGdqc3pCVmNxQkVOUmR0QjNZQnpSM0VvTGlSQ3d0WjJqTmQ3bEtfd2JnZXptMmhFR25pRVU0TkVqOVh3bTlSVXdBVENrWXc?oc=5",
-        "pubDate": "2026-12-17T07:57:00.000Z",
-        "sourceName": "VNREA / Reatimes",
-        "sourceDomain": "reatimes.vn"
-      },
-      {
-        "id": "bat-dong-san-baochinhphu.vn-3-1797493860000",
-        "title": "Giá xăng dầu đồng loạt giảm",
-        "excerpt": "",
-        "url": "https://news.google.com/rss/articles/CBMifkFVX3lxTFByT29TMUljWmtkNWdNMWlWeGhHOVNVajBleDF1Z1J6Mi04ZkJUdmNDMDc4VkZPYW1SU21NUHRMNTkyaW1qcHJyYWE2bFFiNnBpeHZmMXI5WHlQOGZMRzFYRmdMN1VOdi11NmloaVV2QzZkZ1BDdzlsa2VSMl9TQQ?oc=5",
-        "pubDate": "2026-12-17T07:51:00.000Z",
-        "sourceName": "Báo Chính phủ",
-        "sourceDomain": "baochinhphu.vn"
-      },
-      {
-        "id": "bat-dong-san-baochinhphu.vn-8-1797492300000",
-        "title": "Khánh thành nhà máy sản xuất pin xe điện 130 triệu USD tại Huế",
-        "excerpt": "",
-        "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxNSzNWbGt5bk9Geml4YjR2UXBoeDkwMV91ek5LemhhNVVDaUx5MDE0Tlp4N1J2ZG45czNfTmRBNlpZSG1iSmVLMDZOeGJaU2JOQVdWeXRHQzBJRmFqY0VpZ1VMamdybk5DUEJvcGw1Vk9HNjFiVy1wZkhYdjMtME1VUGpBekJqRXBfaG9UMV9jbGQ2MjNNZUwwU3AxdWpERXl3UVFQa29XNnpJSUpZ?oc=5",
-        "pubDate": "2026-12-17T07:25:00.000Z",
-        "sourceName": "Báo Chính phủ",
-        "sourceDomain": "baochinhphu.vn"
-      },
-      {
-        "id": "bat-dong-san-baochinhphu.vn-14-1797491040000",
-        "title": "Sovico và Solana hợp tác mở lối kết nối tài sản Việt Nam với dòng vốn toàn cầu",
-        "excerpt": "",
-        "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxPdngzS3R5MThRZ0k1dTFMcWEzVld0SkhCbll0NUNqam5UNmJRVWtOUHVoZmVITHJ4T1A5ZTJiM1N1SktaSWpibUwzLXpuV1R6T2lxbTRIS0xjdi1McVpEY092dlhuOXVMSWlmUklqQmpkQ2JnZDFBc05SN3ZzeUFEak9xWkVGYzhzcmEyR0ZPZlFwd1Rvd1FraGpHNXAyd2plLTNQYTlmbEQzYkFseGxzV0g1YU40VUdVbTdxYW9FVm1uZw?oc=5",
-        "pubDate": "2026-12-17T07:04:00.000Z",
-        "sourceName": "Báo Chính phủ",
-        "sourceDomain": "baochinhphu.vn"
-      },
-      {
-        "id": "bat-dong-san-baochinhphu.vn-7-1797485580000",
-        "title": "Agribank được vinh danh doanh nghiệp thực thi ESG toàn diện năm 2026",
-        "excerpt": "",
-        "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxOa0pxbTJITDQ5aXJXR1NGaldfM3lVX01vVkdVQnNUX1l5REhKUV9jRTlwSkxhZlBVXzg2TGpUbFQ0NThRbXVXVEl4X2hsdkRua2txdFdpamFvWW84YjdKdE14ZGhHUHNWTnduUXlqTy1TZDNhbUhjbGhLR24zcWdKTndCbGxsRTNHOXFfdlJ3MTRRU0RnWHd1NEdlV3hBUWM0cURya21wbGw2NGFLY2MxbGhaWQ?oc=5",
-        "pubDate": "2026-12-17T05:33:00.000Z",
-        "sourceName": "Báo Chính phủ",
-        "sourceDomain": "baochinhphu.vn"
-      },
-      {
-        "id": "bat-dong-san-baochinhphu.vn-14-1797484920000",
-        "title": "Phó Thủ tướng Phạm Thị Thanh Trà: Xây dựng năng lực logistics quốc gia, mở rộng không gian phát triển vùng biên",
-        "excerpt": "",
-        "url": "https://news.google.com/rss/articles/CBMi6wFBVV95cUxObEt0VFhCM3VlV2pNdlZCZU41MVF6QVc4RVFZbmpCRmZSVzBiZmppNXloNk1CZ043R1liY0ltR1c5MnR2anNMOW1rMHd4dnRDd1dCcTB5MmItY3JGMERCdmFHeUFDVDNwLUdTM0pwaDAxcHFiYVNTVFhfNmM4bnJXTmtCcW5Ld1N6Z3RJQkpVdmlwNWFXQi1CalJkcEU3ZWxkdHhzM1BXa3J1dVlpR21WanJkVE5faFRPYkpyS1U5SjZzY1UwZlRYN3BVSE9EcVpEMHlER2puODZyWmdOZnVncXF5ZXRaWUM4SkNR?oc=5",
-        "pubDate": "2026-12-17T05:22:00.000Z",
-        "sourceName": "Báo Chính phủ",
-        "sourceDomain": "baochinhphu.vn"
       }
     ],
     "bia": [
@@ -6574,7 +6574,7 @@
         "sourceDomain": "congthuong.vn"
       },
       {
-        "id": "bia-douongvietnam.vn-8-1796994994000",
+        "id": "bia-douongvietnam.vn-7-1796994994000",
         "title": "Diễn đàn ngành Đồ uống Việt Nam 2026: Tiên phong đổi mới sáng tạo - Đồng hành phát triển cùng đất nước",
         "excerpt": "",
         "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxPaGhqamFzNkJRcXBkaUczMVpYNVJoRzhRRkhzSU5uNlZzMDF1cXdiY0pLU3ZUemRmUlZtakxQRzZjMFRqZHh5Vkd6QkNGSDdXdDNiN2FQTDlLSzk5cUY5TmxfZ1dJa1pxbzgweXB6Zk00R2k2QVBoWTJjeFJRZnhHRFRBWE52UkNfMEtRT3FWNGJKZzJhZ1RqS3pwWXdCRW5GalVZRWEwN3NYQ1VGUmVsWndmY3pTOThVY2tOOTdlY1pNRmhFRWtF?oc=5",
@@ -6673,7 +6673,7 @@
         "sourceDomain": "douongvietnam.vn"
       },
       {
-        "id": "bia-congthuong.vn-14-1796466670000",
+        "id": "bia-congthuong.vn-12-1796466670000",
         "title": "VBA trang bị kỹ năng lựa chọn thực phẩm an toàn cho học sinh, sinh viên",
         "excerpt": "",
         "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxOaThWMTg2RVQ2RGRVMkRIbFR2S09CSWxVNHdqX2phQUdDQ0s2TW9FVjJtVTVCeFZFMzhMSHNCOF9xQUp5eTNMNlpGUzFGNF9LbGJWVHI0SkxMRGhFOHV3Ymt3dUxZZnhBVEc1bjRRcHB3UTd2bmxpclpLYml3RTlGbi1DeWJkdG0xblhzV2I4d3ZjSkdIUFZkRGNxWmlFbmR6T3dXZXBGYw?oc=5",
@@ -6718,7 +6718,7 @@
         "sourceDomain": "thoibaotaichinhvietnam.vn"
       },
       {
-        "id": "bia-congthuong.vn-13-1796171820000",
+        "id": "bia-congthuong.vn-14-1796171820000",
         "title": "126 doanh nghiệp đoạt Giải thưởng Công nghiệp, Thương mại, Dịch vụ Việt Nam năm 2026",
         "excerpt": "",
         "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxNbW8ycXdjdmJWOXRlYjJKMFgyLWpmbzZ6Z1FtRjk3YXdxR0pSMWhJTVJDME1aaHRyc2w1dDIwMmxjV040OUMwSTdhVVpJWlk4OTloUTBSQWhvZWpmOEx5NmtGT0NfN2drTi00NGQxM0RDWVVLb3hYUG9teDdUdzZrZU5GMzBKSzFTUVRUR204ZEVFcU1LdDc5SVFKdVBCaVB3MjZ6dDc4R3UxQ3hoUndXYzd6TWJEQ3A2eU9TTGgxMGw?oc=5",
@@ -6871,7 +6871,7 @@
         "sourceDomain": "congthuong.vn"
       },
       {
-        "id": "bia-congthuong.vn-3-1795680000000",
+        "id": "bia-congthuong.vn-4-1795680000000",
         "title": "Tăng cường kiểm soát, nâng cao chất lượng sản phẩm đồ uống",
         "excerpt": "",
         "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxNY2hKV1JObkNqREdnUnI1U3NuSWNzNjRHdElQX1c4YTVTNEltRldIam5PU3lRUXhUQjZsU29jVk5EdWhHWVE1SVBUY3RaOHJUZUY4UHN0Vm9CeE9wcVU2OXNscTZMOE9kZmJvdk5Ud3FTc0FtcE9YM3cxcTNJX3V5NjA1TGdQRTNXQ3Y4dG5RUm9sd3R0VUowUURqb1BFUnM?oc=5",
@@ -6880,16 +6880,7 @@
         "sourceDomain": "congthuong.vn"
       },
       {
-        "id": "bia-congthuong.vn-4-1795680000000",
-        "title": "Sản xuất, kinh doanh đồ uống: Chú trọng kiểm soát nguyên liệu, nguồn gốc sản phẩm",
-        "excerpt": "",
-        "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxPTkJYQmhXRGN0cGtPLU96ZlkwRWtIWmpDQzRydGRWVTVIWGpKWFM0VGZYbmZYSkdZdnl3NTBDZllBM05FN3dhc0VKR1VnMUZZZWxFNzVnTUVqVjRZcDVoUGxOZVZBY0d6TThfeG1CMUViZ0ZpXzhmVGRINDRSQXRkYUMweS1HN2M1cXFkMExfaVRwb0FVUXFYWmFXdjE3ckZpMVhMbWZ4UVZyaXFNRTRuN3ln?oc=5",
-        "pubDate": "2026-11-26T08:00:00.000Z",
-        "sourceName": "Báo Công Thương",
-        "sourceDomain": "congthuong.vn"
-      },
-      {
-        "id": "bia-congthuong.vn-7-1795680000000",
+        "id": "bia-congthuong.vn-6-1795680000000",
         "title": "Tọa đàm ‘Kiểm soát chất lượng đồ uống từ sản xuất đến tiêu dùng - Giải pháp đảm bảo an toàn thực phẩm’",
         "excerpt": "",
         "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxQSllGc0FYTThwdTBOVmVhdkJwVmYwOU8tZ2JyT01rSFVOMV9VQWl1dDRiSXczUm5jSDd6UFB0ZzdPbm8zS0haZGplazVCVTVCNmpGUDRGcjZDNDd2SS1pWl9mc1p1UkRqb3F0N1pla1ZSaTBldUJub3BPV2Zjd0JJTkFUVGxFS2piaXZ3VXRpZTBuV3cyZlJMNG9HR29JWkMxOTFkZ1kzYjdZaFpfM0I5NWJXdEhHaXU2YWtvRk56cUpRSk1pOFhLTjVZTnY?oc=5",
@@ -6898,10 +6889,19 @@
         "sourceDomain": "congthuong.vn"
       },
       {
-        "id": "bia-congthuong.vn-8-1795680000000",
+        "id": "bia-congthuong.vn-7-1795680000000",
         "title": "Minh bạch nguồn gốc, kiểm soát chất lượng: Nền tảng bảo đảm an toàn thực phẩm ngành đồ uống",
         "excerpt": "",
         "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxNeHFIWTNKVVp4R25UVERZZlB4bGJYamZtdEoxZWpuMmx1TFlWLU5JbnFCVnBoWHBncUhfMHd4QXEzblpEVnNSN3pod25LdzNocEUwOFcwVTFkb2FxZUtqRlRKY1hOOU5NeUdCS2ZpQXpvNG1PVlZ4RXllRmFPWUdtQk1zNTNuRlduejQ1MEFjS0tSemdaTFdNSldieEZObTNVWEJBLTdZSEd6cnZnaW5XTDdZQWN5SF9BYTY4c2VUbHJzajB0VDJseVZR?oc=5",
+        "pubDate": "2026-11-26T08:00:00.000Z",
+        "sourceName": "Báo Công Thương",
+        "sourceDomain": "congthuong.vn"
+      },
+      {
+        "id": "bia-congthuong.vn-8-1795680000000",
+        "title": "Sản xuất, kinh doanh đồ uống: Chú trọng kiểm soát nguyên liệu, nguồn gốc sản phẩm",
+        "excerpt": "",
+        "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxPTkJYQmhXRGN0cGtPLU96ZlkwRWtIWmpDQzRydGRWVTVIWGpKWFM0VGZYbmZYSkdZdnl3NTBDZllBM05FN3dhc0VKR1VnMUZZZWxFNzVnTUVqVjRZcDVoUGxOZVZBY0d6TThfeG1CMUViZ0ZpXzhmVGRINDRSQXRkYUMweS1HN2M1cXFkMExfaVRwb0FVUXFYWmFXdjE3ckZpMVhMbWZ4UVZyaXFNRTRuN3ln?oc=5",
         "pubDate": "2026-11-26T08:00:00.000Z",
         "sourceName": "Báo Công Thương",
         "sourceDomain": "congthuong.vn"
@@ -6997,7 +6997,7 @@
         "sourceDomain": "thoibaotaichinhvietnam.vn"
       },
       {
-        "id": "bia-congthuong.vn-5-1795334400000",
+        "id": "bia-congthuong.vn-3-1795334400000",
         "title": "Ngày 26/11 diễn ra tọa đàm 'Kiểm soát chất lượng đồ uống từ sản xuất đến tiêu dùng: Giải pháp đảm bảo an toàn thực phẩm'",
         "excerpt": "",
         "url": "https://news.google.com/rss/articles/CBMi5gFBVV95cUxQTGs3eWRYNUdGYWRZTU5XYnBEeVBkMmt0aWN0YnFPbjZUV0lxSUctY0N0RDVob0pVeHNtUHBMRXY5bE5VTzFEd3JyYXpYSzljVzNoeDV6VkdkNExJaWxnamF2aUd1dFViU0xzZ1l2QUJja3AxV0w1bk5PV3RtandDRkctVXU5YU1nVTZFWnNyUXUyYkpLZ01WNVBselFac1BidXVfOFEzdnM4cW1NMXo5VjBGUk9ZZTVPQThGVF9kM0RGZ1BsT2dXUkp1WmxWYjFTZUVfVTVBakNZMWJmZ1dQYmh6a1hKQQ?oc=5",
@@ -7224,11 +7224,20 @@
     ],
     "ca-tra": [
       {
-        "id": "ca-tra-vasep.com.vn-7-1798210725000",
+        "id": "ca-tra-vasep.com.vn-9-1798210725000",
         "title": "Chủ tịch VASEP Đỗ Ngọc Tài: Cộng đồng doanh nghiệp thủy sản Việt Nam đã không chọn cách dừng lại",
         "excerpt": "",
         "url": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxPWE5MQTFJMGVvSXJRbzF3dnNkaWw0eXJ4NUNSUmM2RjVSNzZHYWdYaVdDNGF1YkFEZFJvWE9BVS1EcGRHSktkbTI4VlJaLWJPakMyYUY2T1pEbzFDYmFzbm1sV3I1dkl5SEhCQ1F1VmRLLXZIb1RKMkY5eHlQSGRuQm9XVlBHYUxNOHFYNXh6WEZra0xTVlpRVG55TWZEeXVRRDQ5Y19PT3p5RzNjY0k2ME5wM2ZlSEI2cGJfWm1zQ05FUjd2SzVnUTU0VU1uZFhIMTdN0gHLAUFVX3lxTFAwT2dVWlNPQzhBWnBPUDFhdHlQcVV4Q0ZKR0xBY2JPeTlmN2NpT2JrYkM2dW5BekJwZGVVaE5hX0xxWEJacWREb3JPMGlPUktqTW9KS2ZVNEZLQUIyTnhLRlpoUHBocUxON1JVSUtwM25vTTBDY09KbFNtWDhKOUwwdDRlZE1vYUNiNFVzVDJ4VkhtTXFWMlB3REpzNUcxMjlVLXZKXzRnSV9yV2NJbkJGdk9lUlk5MkpMbHNXNUxvc1dHUG1nTGhFbjFn?oc=5",
         "pubDate": "2026-12-25T14:58:45.000Z",
+        "sourceName": "VASEP",
+        "sourceDomain": "vasep.com.vn"
+      },
+      {
+        "id": "ca-tra-vasep.com.vn-13-1798174441000",
+        "title": "VASEP vinh danh 52 doanh nghiệp xuất khẩu thủy sản xuất sắc năm 2026",
+        "excerpt": "",
+        "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxNbnNxOUNYREdLdVJpd3JkVmRDX2k4OEcyU09Mc2gtR3VMYVV1cmlGUUhqMzh6aW9lYVV3NmtHbE94Nk8yT0N4MkE5d2o5ejRzaVh2N09sMVVPbnJ1ZTFCb0xSXzhZM2owTGdLM2NBZkN0blRFbkwycU9yN3lvNkVycURhbEpLN0hHbnhYTlUtNGFUTko0NkUxVmllWE9xR0c2aVVTa3RsQnJpX0RoSGfSAacBQVVfeXFMTmtvX1NoeWhyQXgwa1htUHVLVWwzaE1DX0dVY1c4TGhqUFk0ZDZXZnVXRWVhemxudEYtaHVwRzBUalNlM2FWRzBNVDlkcUxFaF9QQkhFTVdsLXVWM1RxbVEzZ0VOZmxFUG1RbHVrYzgyRDIyNHRHb3ZZXzJWX21tdmowMDEwQjBmSnZ0Q2paRVh5QWZKUHVYRFJpXzhEcmprU0JCRWN3Q2c?oc=5",
+        "pubDate": "2026-12-25T04:54:01.000Z",
         "sourceName": "VASEP",
         "sourceDomain": "vasep.com.vn"
       },
@@ -7242,7 +7251,7 @@
         "sourceDomain": "congthuong.vn"
       },
       {
-        "id": "ca-tra-vasep.com.vn-2-1798158660000",
+        "id": "ca-tra-vasep.com.vn-3-1798158660000",
         "title": "Cá rô phi chiếm 89% kim ngạch xuất khẩu cá nuôi của Brazil",
         "excerpt": "",
         "url": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxQa3dtQl9yODlNYWdxNDBDVU9BQnREdUVZYmVNendnRGY4cmY4Y1hibFdYSHA1RWhLd0xfYlE2UUxzeTUwb2Z1enpPNF9XVm84NmJvZmtvX2l3ejMta0hyTU9RSXo5cUFyR0tfZFdBTGhqeXVaWDBpVEY4c01ncV82RUNQTHczZEdvWFZLVHBlSnJreDJXZFVxeFVWeFNMSWRBbERrenlHOVBxdkQ2OC1uOG9kaklFT0RTSmRKZDBKbko3QzJPR2Jpc0ZpX096V0V3aVk40gGYAUFVX3lxTE5NY3VGRnpvcVh3bHNnWWk2VkJSRXR3VUlUc19qRkU5bzhuYUZOZnNyaHdVcmoxc1lQNWFJbWplVjdJSWVaUjVOb0t3N3VrWHBVMWVVcFFoSkREV3hNb0Z0bWc3QU9hbVFxRjNwN01ZSV9wOXRsdXFMY1lQc1IyOXl3aTA3NUREcUMyaEYySmdvN2cxd2kzaThE?oc=5",
@@ -7251,7 +7260,7 @@
         "sourceDomain": "vasep.com.vn"
       },
       {
-        "id": "ca-tra-vasep.com.vn-3-1798157940000",
+        "id": "ca-tra-vasep.com.vn-4-1798157940000",
         "title": "Philippines triển khai dự án nuôi cá rô phi công suất 25.000 tấn/năm",
         "excerpt": "",
         "url": "https://news.google.com/rss/articles/CBMi4gFBVV95cUxPQmJpOXFEdmZkQTdRcTFXOXBEeXlFY2JUY1E5REVMYkdiQmVYZ3VJRlpJWjI2eWc0NTBWaGtDWTRGVG53SV9QVFFBamNFcTdyQWlsdkJDeVJJb1ItRTRFSGtBMnhaYll5OUdjQVFRWTZ4bmxoQ1pnR0d4NHRKc3BRVk4yaVQxUlFOYk1HWmlnODVpVjBhWTg5cm5hRDZQSWdxVzFKWHlldk9McEVNT2V1TGw5cUtpZ1YtTHI4bU1naXZqVlVzcGtwdFNXcFJObmJqdEx3T1lhLWh3MU96ckc5Vnd30gGnAUFVX3lxTE5seVI1cFRtZkhKUnBXbjVVM1YtYU5rVnU1OFRtSzZjWEpBMnBmaXZ5WjRnd1FVR3hXUnd2TFcyRGFxQWgzcnZ1WERGRmdmM2ExZWF6M2picThta2pqZGVPc2JXeV9PbjFIajJSVHd6WnE0bG1OcHBkMktyRVJTSGZOU2ZobkpfeUR0WG8tRVU1Nl9EX3Nwc25GT21OaEdqQ0Z0bFdSUTE4?oc=5",
@@ -7260,7 +7269,16 @@
         "sourceDomain": "vasep.com.vn"
       },
       {
-        "id": "ca-tra-vasep.com.vn-6-1798128555000",
+        "id": "ca-tra-vasep.com.vn-5-1798157940000",
+        "title": "Nhập khẩu tôm của EU và Anh giảm hơn 10% trong tháng 10/2026",
+        "excerpt": "",
+        "url": "https://news.google.com/rss/articles/CBMizwFBVV95cUxPOG4xR0RQQVR4a1hCZjRoQlpEdmU3ZWNPalVnNEpTdlhWQWhlZFQySVFlZEFwSlRnc3pvNldKRUo5RV8wSTgybkh1aUNxUW81V1FucmFBLWgwdlZ5dzIxcGtfaHc5SUhxTlQzcVdxME8wSUtEeUtiWC04d05mbnpubmowWnJEX094OVZCS2NZbkh1OFc2Y2ppVVgyV2R0RHFzTTBjTmFENUVOQWZWOGQ0VFlkanJ4cHNLQTY5dzdlMGhDOEhsQ1ZvX1RLV2RGMWPSAZsBQVVfeXFMTWFtcGNGdjRFY0pFaHZuRzlhZXpFdXVwb05lVGpHOFEteENaaXRrVGtxdW1ZSWZ4VjRBRk5kWVdwa1RjVlBxOVIxR05HTHNWSmNSLWpuMFhiWmFCdmJPLTVzYkl2blRJTmlfaGJFNjJZQUEyc3JPclF3NElENjlSYzFZZnhUVm14WnBTMVVaam5USlpuTVY3dFRoXzg?oc=5",
+        "pubDate": "2026-12-25T00:19:00.000Z",
+        "sourceName": "VASEP",
+        "sourceDomain": "vasep.com.vn"
+      },
+      {
+        "id": "ca-tra-vasep.com.vn-8-1798128555000",
         "title": "Indonesia đẩy mạnh hợp tác khu vực phát triển kinh tế biển xanh và nghề cá bền vững",
         "excerpt": "",
         "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxPZzdBS2VsS3Fxc0pDWC1DTzM3cERFZHcxTnh6dmRPWHZ4LWJtb2tfSnVoOXFpLXE3YmstQTBrZFlHeTl2eThHOGJkQkVPODVnWDFFWUNHRjZTNnB3cFU1ZG42NmhTMVJXX3NGSGk3MEdTMHRWYTFZVGdzbG1BdDhkV2RaWkdfTVdiYXktVmFEVHlOMU5IemRIZDhHYUlveExaMkM3VmxjaFNGcXJ1TDBvTHRaTklqSHU4aXlvdHVoSm7SAbsBQVVfeXFMT2lNeExYMWFTQTNLSGhXTjJIN3k3M3VBUm1UWV90RE1idW42Mk5yVmgtNFNmek5WQTQwNjNiODZycndnVUlQMGNMeDM5QmpQb0d1T2hENWRzNWlIYU9IaVJRNlZZcGc3TUYtVUlzRHh5WHJzZDBfWTB2TjNMT1VodkpERjZyMXpJZURXYnZGcHd1ZEIzMklDVVBscTN1YlVoNmdiVFh0ZEZHaEpfWGEwOEtFMExHNzdaX3Jtbw?oc=5",
@@ -7278,7 +7296,7 @@
         "sourceDomain": "undercurrentnews.com"
       },
       {
-        "id": "ca-tra-vasep.com.vn-10-1798078645000",
+        "id": "ca-tra-vasep.com.vn-14-1798078645000",
         "title": "Xuất khẩu thủy sản Nga sang Hàn Quốc 11 tháng tăng 10%",
         "excerpt": "",
         "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxOdExDNlZFSkl5OU5Yc25hUUcyWlUxTjJScnBSQndIcFpPTmVuSDFTb0MzUEF5LWxSTG9tREdrbnZHTHptRjNkQkwxVmkzU1N0LXd0b1JfWEpoMUZnaGdqUlZwZFJpWDhESkw1dE5yS2tLYVlkbHMzSlNCVmQ1QVdjbUZ5aTJ0MklHNEpRTWlfbmtBTHPSAZMBQVVfeXFMTnRMQzZWRUpJeTlOWHNuYVFHMlpVMU4yUnJwUkJ3SHBaT05lbkgxU29DM1BBeS1sUkxvbURHa252R0x6bUYzZEJMMVZpM1NTdC13dG9SX1hKaDFGZ2hnalJWcGRSaVg4REpMNXROcktrS2FZZGxzM0pTQlZkNUFXY21GeWkydDJJRzRKUU1pX25rQUxz?oc=5",
@@ -7296,7 +7314,7 @@
         "sourceDomain": "vasep.com.vn"
       },
       {
-        "id": "ca-tra-vasep.com.vn-8-1798078619000",
+        "id": "ca-tra-vasep.com.vn-10-1798078619000",
         "title": "Cảng Rawson (Argentina) nối lại hoạt động bốc dỡ tôm sau tranh chấp lao động",
         "excerpt": "",
         "url": "https://news.google.com/rss/articles/CBMi4gFBVV95cUxQaVV2d3UyMnYwU0VsQWM5bU44bGtxd1VQai1IbWo3cDZpMTB4MFhBZERvX2c4UUFkd0xGR0xSN0VfbFh6ZGl1NkRnNkh5MDktV21iUkNac1ZIMC1xRUxHd3ZLQmtRTUhjejIxOE9KTEUtU0IwQ1NvNVVzeDJvbXQ0VEpRNmtNNm9PeEJmaHJrNkZ4NG85MFUzUXBEWV92c3FuZEIxc0FnSzhncThqdUk5elk0Y1BTRWNCN2JOWWFjX0JDc2o0QUc4a1FUeG9qRXFPaVlKSU02QUhsSTVNTDkyUGVn0gGvAUFVX3lxTE9Obk5XS0J5Z1VDMkgyekNTT0VBVDF1enJCMllYVTV0ekhrMFg2NEdJVVQ5aWNTX1FlNXUyc3MwMXN5TEpwUmtPQ1VmX00tcm92WktYYUF6MXgwMW1XWXNENHNFM2ZYMXJoRk9QaXBLYVdCVEFyb0xBOEpCYmFrUk9GeS1qU1pwZnhjNUxydlUxWndRTDd3ZnlvQUY0WFl1ay1zTWczREZ0ZkNoQ21Oc3c?oc=5",
@@ -7314,7 +7332,7 @@
         "sourceDomain": "vasep.com.vn"
       },
       {
-        "id": "ca-tra-congthuong.vn-1-1798026329000",
+        "id": "ca-tra-congthuong.vn-0-1798026329000",
         "title": "Doanh nghiệp thủy sản, logistics kiến nghị tháo gỡ điểm nghẽn thuế, hải quan",
         "excerpt": "",
         "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxQZlpxTXdEYzU5bTQ3R1Fmc1NuOE5Jb0p0Z3ZkRl9FU0pKQ2NCY0w2ZWhVZV9GSVIzZnRBMDhBbmJlQ09aTmFPeW1WdW00aXgwa09VZkcyenV3cXZRcGVRMnd6dXZUajBHdWIyZElFNDJVcGZENFl4UHYtaUttU0lfck9iZU55dU1MVFFYVWFjR3VZcEo2WUpRMjFrUnpZY2tER2tZdUo4bUZzUWc4?oc=5",
@@ -7350,7 +7368,7 @@
         "sourceDomain": "vasep.com.vn"
       },
       {
-        "id": "ca-tra-vasep.com.vn-1-1797988680000",
+        "id": "ca-tra-vasep.com.vn-0-1797988680000",
         "title": "Mỹ: Giá càng cua đá phục hồi sau khi khởi đầu mùa khai thác ở mức thấp",
         "excerpt": "",
         "url": "https://news.google.com/rss/articles/CBMi6AFBVV95cUxQVUdTaURxTWxlLTdibHFPbUVqTEdaejc1TGxBSl9EVlhUeVRrc3U2MW5tN1phTVpXN1lyd1N0b2N4ejV3ZngweGtIM3h0ZHRGZDhhWTd3T2J0Uy00TFJrU18tdHdINV9PNnJ3R3puWTYtN2xXcnBTQmxBeG1sVXdJNFRoWTJ1d1lEVWVySXB1dEdKZ3BOLVFyaUFjcVJ0RVJxY0JoUDY5T1MwaHNjSXdnQ1lFd19henRSVElXOURjWU9WSFBlOGlTM1Q4TVJ0TWl4ME9CRjJyRnJzUGJQWXJDMDRpRUswZzNt0gGoAUFVX3lxTFBxOUhJYWM1eGdESVhYdTJXSnZTT0hBUEpESERhengwemJ0dG9qNF96ZU9xR0w5RHRlYXNYSGpGVl85dnV5Q3kwTlBZVUZSWTMzdl9sdlNZVkZhcW1nZ0toaWhkZlBXMktINGk5RGgzRUxvUVJ0Qk1DTmY0Y285amRPSkhyQTNvbURYZi03QjNrNVVDek5pSTVqSDhPTUJCNTlQYkZFY09yZw?oc=5",
@@ -7413,7 +7431,7 @@
         "sourceDomain": "vasep.com.vn"
       },
       {
-        "id": "ca-tra-vasep.com.vn-9-1797780348000",
+        "id": "ca-tra-vasep.com.vn-11-1797780348000",
         "title": "Xuất khẩu tôm hùm của Canada giảm 9,4% trong tháng 10/2026",
         "excerpt": "",
         "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxPWnFYQmhJeFQ0eS1TS2xqNUpxY09meHRvNnhrLUxlYlJrMGowQU5JUnpwRUdVdnVSc3VoLW1GWUJEZVhDa2FKaHNOaVowbkNBbUN1ZGFqNmtad0dpcUhzeVgwZ3F6NkJFMDlFbHBrRVZhWmo2MlNPZDNfWEk5bTU1RGNhZVZNRG91UEs2VUlsOWJkaWF6bUxSNVFUMU1vYk1uQlc4UG0xM1p6TTdGRHd2Yi1iTXJFZmlXM0hNMTV2cjRLbVo5QktudGlIS07SAZgBQVVfeXFMT3JXNW5uSU52MGVrSGlFc2pRMnpsemR1LS1HZEZtbnU5MUtvMUNfRnZBb0dPTVd5QUlUa09CVXdkeEt2WlpEdzVvc2hmNVVUYWZja1RLdUZoUHFUVVZyR3doVU9rak1vRjlfTU4xQ0ZIb1d6VDZ2RjJDOENDUWl1NGlWVnVFc1liOGVUUkFDOXRKTFJ4bG4zVE4?oc=5",
@@ -7440,7 +7458,7 @@
         "sourceDomain": "undercurrentnews.com"
       },
       {
-        "id": "ca-tra-vasep.com.vn-5-1797586246000",
+        "id": "ca-tra-vasep.com.vn-7-1797586246000",
         "title": "Bản tin tuần Thương mại Thủy sản số 47-2026",
         "excerpt": "",
         "url": "https://news.google.com/rss/articles/CBMi5AFBVV95cUxNTnJhOEVZcDJnTXVzLVZaUHhrLXdIbUJuUTNxVDBjTmtWOTZRdjVMMXlfU00wRExGNkFqM193RGd1bVFwRVB0cU5DUERycDUwcXMwZDZ2bVZ1Q3psT1pFQjFlbGwzZVY0UmN1S3NudVQzZHRrWGphd3h6cEZlNXJ2dVJzNnRYSnp0eFdtdFNYSlFualh6NjhWelVxUXBCaDdSd2JGbjloM25yTDZHQkVZNVJ6ZVFuTXIwNUs5UlBDcTZBN2JmdEtkNGIyQ2tudWhLdXZYcWpWSmpOd1pTR3FLemR1b0Y?oc=5",
@@ -7476,7 +7494,7 @@
         "sourceDomain": "vasep.com.vn"
       },
       {
-        "id": "ca-tra-vasep.com.vn-1-1797554820000",
+        "id": "ca-tra-vasep.com.vn-2-1797554820000",
         "title": "25 tàu cá Indonesia có nguy cơ bị WCPFC đưa vào danh sách tàu khai thác IUU",
         "excerpt": "",
         "url": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxPcGd6QXEtaGdibUV1V3Z5dDNXZDVfSE9leUlhR01YLVFyUE9YNjJ4aERJTGhkdlBhQWY3V0U0NGlfRmFKUENkOFVnY1NfMmRiXzVhSUI5SGlWNnE4T2dxR3ExVzcwYmZzOC1idVI2U0dEcDRkazVyRGNvWU8ycWprOHgyNFFyckhPbDJYbFNROS0xS0dhcm5IMHZNUzhKQVJMWkYyR0s4MDcxRjBXRHhCZnM2UWhlRmhLbGlJQ25lWXVFU0xVLU92b3Y3Zjd2T2tjUXRTWEJn0gGwAUFVX3lxTE1oUnM3MjlGRlFLOW9VMnZISU1icHJua0Z5TEszWGZnRmZtLUVXcVhtVTlpQzR5VnNSU1VBQkM2cmU0WDVFRGFrNmxsalpjc1pjSFVxblktVUtQb2NvTVV4c2pBS3BqNDRuVUV6Z0o1UENtdlNkbDlob01lblYwZ180OXdXNDRVVENBN1ZIOGlMb0EyUjM4WUVjeEs1QlkxSXNrV3ZtUjJwVzhfeUxaWEFQ?oc=5",
@@ -7533,7 +7551,7 @@
         "id": "ca-tra-congthuong.vn-14-1797518880000",
         "title": "Những động lực mở lối thị trường bất động sản năm 2027",
         "excerpt": "",
-        "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxNN0t3SW1MVjZVTTVyRlBtbnQwWE05VVJaOVBTZ2hzaXRkdFJOVlhsS3dOTngzLVpVcExhVUd4YU1SWHA2UzM2UFdrVGs2VmluSFNmMGRGOWxPRVB6b3N1OG9pYzZNdXRmSmpQYUVVbXZsTUdSN2lOdDR6cnZVVV9PVHY5TVZJUWNMQUJpTkhSMjdiUQ?oc=5",
+        "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxQVE1GQ2c0Vi1fdEg0SzM3aHNtWHlUMksyTDhSYzVreVItdVpxRlE1REV1SzAtU3FQQXczUmF6SERwNEhmSjlUVlFLeFFYUEw1MERrcVNxdzRVdjV5RmluVEJkMk94emtFUG5rdXU0SHFUT1hlcE0zb25rTE5DaTJ4R1pxZVpYRHNPdm5KVUg1RlVlTUdOR3ZuY19MZw?oc=5",
         "pubDate": "2026-12-17T14:48:00.000Z",
         "sourceName": "Báo Công Thương",
         "sourceDomain": "congthuong.vn"
@@ -7638,7 +7656,7 @@
         "sourceDomain": "vasep.com.vn"
       },
       {
-        "id": "ca-tra-vasep.com.vn-0-1797384840000",
+        "id": "ca-tra-vasep.com.vn-1-1797384840000",
         "title": "Tối ưu chi phí thức ăn cá hồi bằng hỗn hợp ruồi lính đen và đậu nành",
         "excerpt": "",
         "url": "https://news.google.com/rss/articles/CBMi3wFBVV95cUxOMDhDbE42Y2JUY1Z4OWhBMXR5bjV6aHY1ZF9zYlctT3Q4S3c0dFhjcEZLdHRiN0F0bV9weWJrZkN0OGUxSjJuV0p3VE9ab3J5bUV0Y2NIQjBZaDFFZTA2dG94Y1Z0ejE5XzBneUQ4SHZCUThqQktpNWJPLVd5R19DeHlvdTBjaDRfaXhCODdCN2lGSjhrUF9PTVRRYkVENnhCUWljLWhxQ05BMU1MMl9FY3gxcFM3UmI5SmRwcjhWUWhMaThrUnVUc20zZVdXdXlyY1VoaHZINmNWNEh0cDcw0gGnAUFVX3lxTE54SS0xdDA0cHQ3dW5RYldySkYzT1VCWWI0V3hicDdMRXlFVERLU0RhZUlxTlJfS1VhZS1Pakc2dFR5WEtjdExwZVNISUJ3OWNfSF9Razh0RHhmYm1NcldldExMSnJRcUF2M2Y0S3pLQXlkcjVESkRxSWowQmZYSmlnd0xyam5jeWZvelVuWXJRNEFzLXZDV3BVcl9jNHdPd29ITFI5djVF?oc=5",
@@ -7755,7 +7773,7 @@
         "sourceDomain": "vasep.com.vn"
       },
       {
-        "id": "ca-tra-vasep.com.vn-4-1797235200000",
+        "id": "ca-tra-vasep.com.vn-6-1797235200000",
         "title": "Hoạt động định danh, xác thực, TXNG sản phẩm, hàng hóa theo Nghị định 372/2026/NĐ-CP - DN thủy sản cần tuân thủ những gì?",
         "excerpt": "",
         "url": "https://news.google.com/rss/articles/CBMi7gFBVV95cUxOWllHOW5MRml4M2dybFF5a29jVEdEdHVQOUxlQU4zSkRZcE9YMFRJd2Z4VXlYbDZ0aksyaWhwcm5kX1ktNXE2N25BODZnNHBid0xGYTJfMjBhbExjbV9Hd1FsOXNBMTNwU09rd1VIXzBWeGlWeFFkZmVoNTc2TjgtQWN4MzhmbVVfWnJIQVZGcUhLUmEwMFp6bXo1c3FqYVpBWkNldU1jb2lvczhYNGIwUTJMRzZ4dXAtZzZrMzNKSDRyYm9YazFhZkZ6T3lVblBRRWpFVmlRRk9kUF9ES3luMV94V2E5cTc5emZGcVl30gHmAUFVX3lxTFBNdWNNcE1NV2ZkeHhRSkw4YldzMFFSNzA3NndyZnF3TEdZWkFmekt5VHRmX3hXWTBnZi1mY2hhSlNYWndueE03VzZSQk9DVVdpWldRSVpRSklmWE52WWlUaEoxT0VSRXpZTURPZXk5YUlFLUpJVUV1M0dkMzZvLVFYZExEeXlKV0Q0eGRTNk5kdEFWTjItbDVQbmJHZjZCQTZrWkRHRUtDTG13M2NsZTY5Tlo5YzJwLUZfVnEyNjRVaHpQT0FyLUgwb1lpUzAyejY4UGh4QmQ3YzQ5cU1STFpZVldOMDBR?oc=5",
@@ -7924,24 +7942,6 @@
         "pubDate": "2026-12-09T01:38:00.000Z",
         "sourceName": "VASEP",
         "sourceDomain": "vasep.com.vn"
-      },
-      {
-        "id": "ca-tra-vasep.com.vn-10-1796779931000",
-        "title": "Giá cá ngừ hạ nhiệt, doanh nghiệp Việt Nam có thêm dư địa lợi nhuận?",
-        "excerpt": "",
-        "url": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxONkNMSjdBRmVOX1F6WlJXUXJ4Y1YzZGNBU2FTb3o1aEhGUGRxT1NMN0FycGVUZndRbHJFUWRNbjBTYmZUVklORzROLU5PbEM1RHhlNkphYUpEamgwM2R6VVZNakhVbmktRlhlRVZzTW1Xb2Y4OTA1UGViLWdLelpLRXJJZjhoekpHUFRmNnRDczZTQ1FnQVd6OVA1dzdmVmk0TlpFSnhoc2xQMzVqc3g1bjh4YWxUSlFNQk9QMTAwVDFnQlREMEZCcTMxTFBTaHU1aVRFTNIBpAFBVV95cUxQQTdEanNjRG9sSFQ0WmV4VDZwNXJHaS1NUHM3RldkRkpUUHJ2dW5lUHpwc3ExQ2RNRXNic1ZvZ3ZxSXo2NDlOVjBXOWxhMzY2dDdscjRQaTBDN0ljRTROS0QxaGExQjRBX2NEcm1PRjJBOTFLUHpBSWp5RmFSdTVtTXE0bnRwd1FfcVd0V3ktOWdVZzBYOUN4N29hQ3oxWnIyekJSTA?oc=5",
-        "pubDate": "2026-12-09T01:32:11.000Z",
-        "sourceName": "VASEP",
-        "sourceDomain": "vasep.com.vn"
-      },
-      {
-        "id": "ca-tra-undercurrentnews.com-0-1796754060000",
-        "title": "US robbers steal $170,000 shipment of Icelandic salmon from PAFCO",
-        "excerpt": "",
-        "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxOMmVnNFR5NlgtaS1WeDVjRU5RcjQxYkVQSy1BYzhtS0IxQTZHMU9NUnp0WjN1Tkc1alhxZkdzRzFqajhEMkFpajY3RkJuTmd6YWtneVZxR2ZQaHpEVjZRM3YwekVLUDFWVnQ4a1MyVlVwWmlLREVWbU9sUW9LeVNVX3RtQkZKblgwX0ZQV1VXdUUyd3oxN1VBYkRlU2dEcWxUZkd6TW11RXVSRUpZ?oc=5",
-        "pubDate": "2026-12-08T18:21:00.000Z",
-        "sourceName": "Undercurrent News",
-        "sourceDomain": "undercurrentnews.com"
       }
     ],
     "det-may": [
@@ -8036,7 +8036,7 @@
         "sourceDomain": "congthuong.vn"
       },
       {
-        "id": "det-may-vietnamtextile.org.vn-3-1797984252000",
+        "id": "det-may-vietnamtextile.org.vn-2-1797984252000",
         "title": "Nâng cao năng lực quản lý hóa chất và thúc đẩy đổi mới sinh thái trong ngành dệt may",
         "excerpt": "",
         "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxPNVItTHpOdV9UV3h3Xy1MTWw3eFNISHRwaUR2ckhLaVhCeU1Vb1RpYVp1aEZxRVAwcDdVdktmS3lsMDQ1RkNKN2JyUVVZWGtCSWpFbGlRX3dMS2JyYjM4Q1JEU2Z1cFBld3hVVVVhYmR6dlU4clpVZUtYV1FUTTFvbFdXMXI?oc=5",
@@ -8045,7 +8045,7 @@
         "sourceDomain": "vietnamtextile.org.vn"
       },
       {
-        "id": "det-may-just-style.com-3-1797932936000",
+        "id": "det-may-just-style.com-2-1797932936000",
         "title": "US apparel spending flat as resale market expands 22%, data shows",
         "excerpt": "",
         "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE8yTGZOUmpUUmpuNEJSd1V5d19IeU55Rk9wTHJzbVMwdHFtZWZ1MUlqUEF6SG1FM0lpblZHRXctbXF0dXpKN050TzFrN2pTWUpBQ3h4WFFJX0x0bWcwZjVMNW9UalBNWTBDQ2ZF?oc=5",
@@ -8153,7 +8153,7 @@
         "sourceDomain": "vinatex.com.vn"
       },
       {
-        "id": "det-may-just-style.com-1-1797329385000",
+        "id": "det-may-just-style.com-3-1797329385000",
         "title": "US books ‘unusually rapid’ apparel import growth in October",
         "excerpt": "",
         "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxNemp0alNKdURJRU5MQTFJYVpYUnVwX05XT2o4NVljUVQwakF1U3J3clFIYjZUSlVySDdQMmhSeWFvZVR2UHRVSU9ReGVqbTdveUZrWXFGSlktRUdpTFNiWE42T0syQUtEN1g4QmMzY3Y4UTJUY3NQUUVlek5HUld4SkVEdlhLVG10QXpwdEtZU1dCS1F2?oc=5",
@@ -8198,7 +8198,7 @@
         "sourceDomain": "vinatex.com.vn"
       },
       {
-        "id": "det-may-just-style.com-3-1796976000000",
+        "id": "det-may-just-style.com-5-1796976000000",
         "title": "G-III Apparel lowers outlook as cold-weather demand softens",
         "excerpt": "",
         "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE9HV2ZFM1EyMXYyMnJmNTJhQ3EzY3p5dkcweFE4MmdESWxsa3QxNnNBTDlVSGJsNS1JWVF5ZHlzRUJScExuS2V1V19CZEtOWXZZaVFHZTRIaHo1S3p1OHZYTlVGeldHbGx6?oc=5",
@@ -8216,7 +8216,7 @@
         "sourceDomain": "congthuong.vn"
       },
       {
-        "id": "det-may-just-style.com-5-1796901056000",
+        "id": "det-may-just-style.com-1-1796901056000",
         "title": "Global online apparel market set for AI-driven growth through 2030",
         "excerpt": "",
         "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxPYV9MSXlKZjU3anNmR050RjRMSkRrTDBESmI3OHpnMHZwZ1VRSTNYWGdGZm1zdlBKSDlzekZaVDFPVWtWZFRwNC1nYW5ENXVpT2hvdXd6bW1LclNSUGZmT25PbXA4Vkl6M3RVX2FLaFZTZi1kWnN3S0xMWUZYR1BKdGowczVPeEZFM0x5bmxEc3pSZWR2UFp1bXp4a3QzRHRF?oc=5",
@@ -8234,7 +8234,7 @@
         "sourceDomain": "vinatex.com.vn"
       },
       {
-        "id": "det-may-just-style.com-2-1796803200000",
+        "id": "det-may-just-style.com-4-1796803200000",
         "title": "Indiana Knitwear acquires Texpasa to streamline apparel production",
         "excerpt": "",
         "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTFBFcXlZWGtNcWZxeDVack5KVnhVc1hwWG42S1JOcXJFNkttaDU5N0pJRkIzOHdKWHRCYVYtaGM3cjBBQWZVT1Fob0lWQ09XWkpZN2xIQUFySlBNbl9tRTdEczhpWUhrSkJ1S1JtZWdDS295ZHZI?oc=5",
@@ -8351,11 +8351,11 @@
         "sourceDomain": "just-style.com"
       },
       {
-        "id": "det-may-vinatex.com.vn-12-1796206925000",
+        "id": "det-may-vinatex.com.vn-12-1796198400000",
         "title": "Vinatex đánh giá 1-1 năm 2026: Nâng tầm quản trị theo kết quả",
         "excerpt": "",
         "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxNWVI5T3d5Xy1VWDh2cXRVd0gtY1hON0drZXFGUnM4bWZ4WnlqVDhlcl9DMjdtY3dqWVVwZm8zT18xZWh1OU9wcXM2bHptYS1OMFNLQUVsZW8xcVN2NEhCX2VpYjhRc1FIUzkxWTBYUnNlZGVDcGh2eWhOTlgtazROWEs5TjBwVWFuNDRHYQ?oc=5",
-        "pubDate": "2026-12-02T10:22:05.000Z",
+        "pubDate": "2026-12-02T08:00:00.000Z",
         "sourceName": "Vinatex",
         "sourceDomain": "vinatex.com.vn"
       },
@@ -8513,7 +8513,7 @@
         "sourceDomain": "congthuong.vn"
       },
       {
-        "id": "det-may-vietnamtextile.org.vn-4-1795749990000",
+        "id": "det-may-vietnamtextile.org.vn-3-1795749990000",
         "title": "Công ty CP Công nghệ Task Apparel Việt Nam (TAV)",
         "excerpt": "",
         "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE9FdHBvYzNyQmhMQ0ZKT0N0X2lDSnhQMnlRRGZmSFVla1BqTXNyTVdVUEp1cC15dWNXdEctV05BVi0xZUNrNjRMcmFKdjJMSzc2dVhBUWNPclV4X00wY3hYaA?oc=5",
@@ -8522,7 +8522,7 @@
         "sourceDomain": "vietnamtextile.org.vn"
       },
       {
-        "id": "det-may-just-style.com-4-1795680000000",
+        "id": "det-may-just-style.com-14-1795680000000",
         "title": "Apparel and textiles targeted in latest US tariffs",
         "excerpt": "",
         "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTE1mRmtqdmR0REUwbFlSaEJhZ29ERXdpX2FFTEluMWNDVHlCRUZ3dmJmVDBsVXhMTVlBWFNTZXQzLVJEaThSMVp2RVpfMVV4bVBqSHREcVRUMXNqcU15OHpNWE1Zb3JlRkgxV1RKT19zZ3h2eFlnVmlhaW5Qcw?oc=5",
@@ -8668,11 +8668,11 @@
     ],
     "phan-bon": [
       {
-        "id": "phan-bon-vinachem.com.vn-2-1798193621000",
+        "id": "phan-bon-vinachem.com.vn-2-1798186108000",
         "title": "Tin thị trường và sản phẩm",
         "excerpt": "",
-        "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxNMW8tZmdEbEw5VnVlb1dSY1doN3R4NDFqbXo3emlPaS0zT2hncXZvaEhDQUNDbmUwWUlyLUtHelBPUGNsQUFsWWF1YTRfSW1FcDZWakVxX3pRX3NkeEhqOHFsek5tZ21kSWdyYnNxS3EwX25nTnNjaDl1aE5SZUVnR0hGamNPQk4zenFXRjJGUnRteFFHNGtoLWFhcjFNSHNpU3R4dDIzX3UyQ1BkZWctRVAwS1Vob2Y1YmpuZG03TmFtbkN1?oc=5",
-        "pubDate": "2026-12-25T10:13:41.000Z",
+        "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxOVm81UlNjOGcyN0JYSlEwcTFwUjRzeFZwZnhfYjBaanpRTUZEaUMwNDBXVVkyU1ZkNjd3MTJTRnAxanhZNjJGSTlrTV91cnFwMm16U0NjMy1XWjFHSjJUX2lhMUE3YUNhSGlxX09lZXhXNVVjT0N4dVh6eGptbGFQM2NEQ3RRT25qcXZnUjVHd2RoWUthWFhTVUM0blBOYVd6M3ZQLThEbkpKcHVHclZ6b0lIWWVmTFY2N2RMRU5ickI1Zw?oc=5",
+        "pubDate": "2026-12-25T08:08:28.000Z",
         "sourceName": "Vinachem",
         "sourceDomain": "vinachem.com.vn"
       },
@@ -8704,7 +8704,7 @@
         "sourceDomain": "thoibaotaichinhvietnam.vn"
       },
       {
-        "id": "phan-bon-congthuong.vn-8-1798082460000",
+        "id": "phan-bon-congthuong.vn-7-1798082460000",
         "title": "PVFCCo - Phú Mỹ ước vượt kế hoạch, tạo động lực tăng trưởng mới cho năm 2027",
         "excerpt": "",
         "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxNLUhGTHUzaDFPR3JYVkx4cEhXNldyeHl2dkZRUlB4QnUxcTgwUWVsSUJfNl9zRmVRRTMxdmZzMUNWVUdDR2R3QnpjZUMyLVlpeTNpcFNPQzZEbG92VU9zcHQzbjlfMVNPM044eldwczlWWkJlVkJ0SzJCX29NeWRKWlBuRGJIU0x5djNBTU10WC1uNlo5MS1KSVJKUVlrWDlGaXV2ODNXdlhKYU0?oc=5",
@@ -8749,7 +8749,7 @@
         "sourceDomain": "congthuong.vn"
       },
       {
-        "id": "phan-bon-congthuong.vn-14-1798011668000",
+        "id": "phan-bon-congthuong.vn-13-1798011668000",
         "title": "Bộ Công Thương tặng bằng khen 7 đơn vị thành viên Vinachem",
         "excerpt": "",
         "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxNZTk2Vzd4dkE4OGE0eU9IX1plVVBlU0IwaWxwNlNPLWdVdnQzZnR4V0VTX3c1WWpVZGJLSHNqMG9CcEY4em1MTU9lZExGeGFhekpQV2Q3eDBvT0d2aTA5cG5pZEd4N3NMT1RkSjNnbXJPeV9uY09RWTMxSzdwR0FMTVpjMVJfRHVWSXp2MG55MGdJbjM3M1l3?oc=5",
@@ -8758,7 +8758,7 @@
         "sourceDomain": "congthuong.vn"
       },
       {
-        "id": "phan-bon-vinachem.com.vn-10-1797994853000",
+        "id": "phan-bon-vinachem.com.vn-11-1797994853000",
         "title": "Điểm báo ngày 23.12.2026",
         "excerpt": "",
         "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxNMDRHNndUQy1VZTNrS3ZZaUk1RE9MMkhZNWlmQVZXUGU3b1FYMklzcHEwc3NtRXpFQnVtUG95TzlUY0ZTVzVOV2g3OVhQQWRLdEtPNk05aUdqVWpfcm5yOVFieDhWV0wtODZZelpuTUR4NDZ6NXhyOVZIamVmZXRDTHQzRFFJcW5HVVRkcjhqWmE?oc=5",
@@ -8821,7 +8821,7 @@
         "sourceDomain": "thoibaotaichinhvietnam.vn"
       },
       {
-        "id": "phan-bon-congthuong.vn-11-1797827063000",
+        "id": "phan-bon-congthuong.vn-14-1797827063000",
         "title": "Quảng Trị: Thương mại duy trì đà tăng trưởng, mở rộng dư địa phát triển",
         "excerpt": "",
         "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxQT2FFX0UzbWpycHNLNVN4SkZwbTZjRFpMLXJEdHFOdmlpQlZHbVo2cHBTRVBjeE1jdGctMHNxZXliQjdKOU1OeUNqUTBvUkRtaGtDb0xEYXVicjA2dDMwUFZvZVZTQXNzazMyYkgxN3NmTmctYkpfam50c0J5WEZUWkt0T3RHNUFTSDZEWUk3V3F4UTdTSVNCTy1MbmI5VUZ4SUhwZExn?oc=5",
@@ -8992,7 +8992,7 @@
         "sourceDomain": "congthuong.vn"
       },
       {
-        "id": "phan-bon-congthuong.vn-12-1797235200000",
+        "id": "phan-bon-congthuong.vn-11-1797235200000",
         "title": "Giải thưởng Công nghiệp, Thương mại, Dịch vụ Việt Nam 2026: Động lực để doanh nghiệp bứt phá",
         "excerpt": "",
         "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxOOGRPdGdUODRFVE5hTGRmVjU5TFhERktUa01peEVEUmdIUGpxMU5va1pBODhyOFh1ejZmbFFKRWQwNmFHcnhzSzl4c3dPMWF2bUU3UUlhYVlKaWZkbjM3Q3ZKOFg2UWNtcVU1eFg5em0tN3FucnF1SFRvRHVSYnVlRGJIaFdjal94WXFNT3B3ZFNqUXcwSkJSR3RIVWN5ZFlLM08tQ0RRa2U0OXV6U0RMTEtLU2FCSjJEQTdQRURYTkU?oc=5",
@@ -9001,7 +9001,7 @@
         "sourceDomain": "congthuong.vn"
       },
       {
-        "id": "phan-bon-thoibaotaichinhvietnam.vn-8-1796980063000",
+        "id": "phan-bon-thoibaotaichinhvietnam.vn-7-1796980063000",
         "title": "Sản xuất phát thải thấp, tạo đà tăng trưởng xanh cho nông nghiệp Việt Nam",
         "excerpt": "",
         "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxOblNoOWhQLTRqYXpFVUtkc29JS0pGREVmRWpZdnNMZkVuSF95S1ZMV2R4THNhTkVMQWxwZTUwT0xvTFdSdWh4MU55NnN6eTlrLWF2VVJfTG81VVJ5VXBtVWZnc0MybFdOZlpqSEhVYWZkSklVYk5DYUprSmpPRUFiZGY2WXF6YklONU5rejFaY1Npd01XaFZBTFhOUm1ZZnJSc3hBMGxxOW1aclBNSE9aVTRmM1NqdW9ZRVE?oc=5",
@@ -9010,7 +9010,7 @@
         "sourceDomain": "thoibaotaichinhvietnam.vn"
       },
       {
-        "id": "phan-bon-thoibaotaichinhvietnam.vn-11-1796976000000",
+        "id": "phan-bon-thoibaotaichinhvietnam.vn-10-1796976000000",
         "title": "Hàng hoá thông quan qua Hải quan cửa khẩu cảng Phú Mỹ tăng trưởng mạnh",
         "excerpt": "",
         "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxNOVkzS2RMZ3IwNGgtdjZLcENQdmZBZlRqRFdpZ2QtZ1JUeHR1eU9GQ01UT1RaWlcwZGVVSlF6b215NXZaUmJJenU2YzZLR3otNkF5QW5MbjZfZjc5VzhFbGxIQ0NEUUs2YkJYYWxxWkZMa0VTSkhwQ2hGTUNpYmp2VHZHeEVIdnVFSG1SX3h4T3Rha0RvZ0syNy1GM0owZTdmcDhraUtES2xZT043ZG9Hd3c2dlVpOW8?oc=5",
@@ -9019,7 +9019,7 @@
         "sourceDomain": "thoibaotaichinhvietnam.vn"
       },
       {
-        "id": "phan-bon-thoibaotaichinhvietnam.vn-13-1796976000000",
+        "id": "phan-bon-thoibaotaichinhvietnam.vn-12-1796976000000",
         "title": "Bộ Tài chính khắc phục lỗi hệ thống đăng ký kinh doanh, tăng cường kết nối dữ liệu",
         "excerpt": "",
         "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxPLW8tU0N5N2s1Sl9iUVN2QWwxQ21Xc2U3Szk0ZjZ2emlKRWVoekx5TUdiLVRFajhBWjNfdzAzREFNWTdBWktsZnBHcVVKMGROWVFHQzBrQmZkbjhwT05qWkE2S29CVVgtc3pENlZ0Y2dZN1hPbDRtZnpEQUVoSjVKTlJ5ODZuRTY2WVdhVl9qdXBNUklKZzJXZDVqRzVkRW5INEw3MmtRamEyUFdaMjlTY09UdkN3SzRSa1NWdlJpNkR5MGtpeHc?oc=5",
@@ -9037,7 +9037,7 @@
         "sourceDomain": "congthuong.vn"
       },
       {
-        "id": "phan-bon-congthuong.vn-9-1796976000000",
+        "id": "phan-bon-congthuong.vn-8-1796976000000",
         "title": "Đắk Lắk tăng cường kiểm tra chất lượng vật tư nông nghiệp",
         "excerpt": "",
         "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxQd2kzMnlPM051RFhiVF9WZkktNzB0ZkdNU3c2VXNyQzFZdTBVczVsd19fNFF1Q1JSMDhZNFN2TjVZSGVzY19aM25rWnY3RTRWOWgzMWs2dGpNTDVVOGNlSTRQakdINzM5UXZyNkVPbkFQNHo5WkJSQ2N4VHQxLUxJa0ZDb25vNlRSYXJlRDFqQi1VTzc0UFE?oc=5",
@@ -9046,22 +9046,22 @@
         "sourceDomain": "congthuong.vn"
       },
       {
-        "id": "phan-bon-congthuong.vn-7-1796889600000",
-        "title": "PVCFC kết nối toàn cầu để tạo không gian tăng trưởng mới",
-        "excerpt": "",
-        "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxOcWJBdVhOOHRfUUtFQ1VVRjFZZWxXcnJvUldoSUpQZENXNWhWZVhGYUtiMGVkY0tWNUd2VzZubjJEQUFKeDNBcjB0Tk9idF9UWGdWV1ZNWElQc3VNSXMyT3NHcGRYOTY3V0tyWjhIanAzd09hbG9DOXJ4cVdVNEdfR21nUkw4S1E2YzYtbGxhcjdqLTVa?oc=5",
-        "pubDate": "2026-12-10T08:00:00.000Z",
-        "sourceName": "Báo Công Thương",
-        "sourceDomain": "congthuong.vn"
-      },
-      {
-        "id": "phan-bon-thoibaotaichinhvietnam.vn-12-1796889600000",
+        "id": "phan-bon-thoibaotaichinhvietnam.vn-14-1796889600000",
         "title": "Đấu giá 64.000 tấn đường nhập khẩu bổ sung năm 2026, giá khởi điểm 2,3 triệu đồng/tấn",
         "excerpt": "",
         "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxQYjk5WEdCTURmeXFwS0Y2VmYtR1ZaTXhxM2duNU81b3BrbW9oVGgtWlVkRC1zSXNfemJ6TnJ0ejdaQWc4cmtjblRQd29xSUpSYlFmNmVzTDhRbm9FMUM1QnlMNlNfeTFGOHhKZXI4MWkzbG5EakU4R1c1X0ZqOUwzZExITG44bnYxTW1qMVF5WEMwSmY4QnZFanUyNFNsUFpXVjJrTUw2LVJPaFdjM0tDYVhiel9YNG8yN1ZhWjdBeVBndGJDUVZmeHVR?oc=5",
         "pubDate": "2026-12-10T08:00:00.000Z",
         "sourceName": "Thời báo Tài chính VN",
         "sourceDomain": "thoibaotaichinhvietnam.vn"
+      },
+      {
+        "id": "phan-bon-congthuong.vn-6-1796889600000",
+        "title": "PVCFC kết nối toàn cầu để tạo không gian tăng trưởng mới",
+        "excerpt": "",
+        "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxOcWJBdVhOOHRfUUtFQ1VVRjFZZWxXcnJvUldoSUpQZENXNWhWZVhGYUtiMGVkY0tWNUd2VzZubjJEQUFKeDNBcjB0Tk9idF9UWGdWV1ZNWElQc3VNSXMyT3NHcGRYOTY3V0tyWjhIanAzd09hbG9DOXJ4cVdVNEdfR21nUkw4S1E2YzYtbGxhcjdqLTVa?oc=5",
+        "pubDate": "2026-12-10T08:00:00.000Z",
+        "sourceName": "Báo Công Thương",
+        "sourceDomain": "congthuong.vn"
       },
       {
         "id": "phan-bon-vinachem.com.vn-10-1796873338000",
@@ -9217,7 +9217,7 @@
         "sourceDomain": "thoibaotaichinhvietnam.vn"
       },
       {
-        "id": "phan-bon-thoibaotaichinhvietnam.vn-12-1796630400000",
+        "id": "phan-bon-thoibaotaichinhvietnam.vn-11-1796630400000",
         "title": "Bể Septic đúc sonha newgen: mở rộng giải pháp cho công trình, gia tăng cơ hội cho đại lý",
         "excerpt": "",
         "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxOSjcwbDBSZHR5ZFhZSklzWjhRQXlGc3ZfazQtaE5kZGVyRTBOSG9VNDhtZjcwNU1hR09RX25YLXBnUG9aeUFJaGUzQ0VyR2wyRVNvemd2UjdUV0cxeS05c2hLWkQ2MzNmcGFDX3I1TXdaTVcyTGVzbWRuamhaZ2w1bTlDdzBQWGhrYTBwal9YMDhRZ0lzSHBaN0FiYzhRX2FMMktWZjBER2JrWnZWaXpxaEstejA1MGpPSFVOcl9YZGNQdUdfOENNenBtUWM?oc=5",
@@ -9271,6 +9271,15 @@
         "sourceDomain": "congthuong.vn"
       },
       {
+        "id": "phan-bon-congthuong.vn-10-1796457600000",
+        "title": "Đạm Ninh Bình - Vinachem khẳng định vị thế 15 năm xây dựng và phát triển",
+        "excerpt": "",
+        "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxNQUYtR3JJeWQ0Mm5kTXVHbmxNU3dXZk51X2FaN1VaVGgxRmo3VVNvbHE0RUVWYVJzR2xsWmRSblJGOFMzNWU4V2lOMzhhZWs2SzBoMGQzbkxrejhVWEFhZGc1MVVzX0thaUFUdXZIQmtab0c3cWlBOXZDanZxWnQ4ZXM2MWxWR2JHZ1VLaTVvVllfeW9IcndpRDg3TnZuem1MckJtbTlLTQ?oc=5",
+        "pubDate": "2026-12-05T08:00:00.000Z",
+        "sourceName": "Báo Công Thương",
+        "sourceDomain": "congthuong.vn"
+      },
+      {
         "id": "phan-bon-congthuong.vn-8-1796443200000",
         "title": "Ngày Đất thế giới 5/12: Cải thiện sức khoẻ đất, nâng hiệu quả canh tác",
         "excerpt": "",
@@ -9280,7 +9289,7 @@
         "sourceDomain": "congthuong.vn"
       },
       {
-        "id": "phan-bon-thoibaotaichinhvietnam.vn-10-1796378506000",
+        "id": "phan-bon-thoibaotaichinhvietnam.vn-9-1796378506000",
         "title": "Doanh nghiệp Việt tăng tốc đón mùa mua sắm cuối năm",
         "excerpt": "",
         "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxQM2RPbmxCdENlcjE1MkhMWGlWV0RuWVZkakFFWnZUSGlqOWlsbUxMSTI5Y1dDOXQ4RTdpTE5QNE93UkFXQmZybHpKX3ZncWZoM0x6NjM4NWdQUWlNRWdqLUVGWWlJeGJMaEU4NE9fMDduRlRuVmk2QUVEQjlKUGJPR1pLYmREX1ZmdG5YZGRweVh0SkVtQTU2YnJDMzItUQ?oc=5",
@@ -9294,15 +9303,6 @@
         "excerpt": "",
         "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxPQWU2UWtuTVR1QWhhVng5eVhtaXdVQTlIWHV3dzhQR1ZFMTJwclVjdElkM2thS0ZCWHRSRXhHc3BTNlF1TDE5UXZMNjl5WEl6VXg4TEF4Y3F6aWhwVFU3d08yclJCTlZpNk8tSEgwR0Y0MWd5Qk1EMTNjZ0JuNER3OHlrSnFfUDZVal9DVmZENC1fbHJtSVUyNVZTa0JSYWJwTnc?oc=5",
         "pubDate": "2026-12-04T04:07:00.000Z",
-        "sourceName": "Báo Công Thương",
-        "sourceDomain": "congthuong.vn"
-      },
-      {
-        "id": "phan-bon-congthuong.vn-10-1796342400000",
-        "title": "Đạm Ninh Bình - Vinachem khẳng định vị thế 15 năm xây dựng và phát triển",
-        "excerpt": "",
-        "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxNQUYtR3JJeWQ0Mm5kTXVHbmxNU3dXZk51X2FaN1VaVGgxRmo3VVNvbHE0RUVWYVJzR2xsWmRSblJGOFMzNWU4V2lOMzhhZWs2SzBoMGQzbkxrejhVWEFhZGc1MVVzX0thaUFUdXZIQmtab0c3cWlBOXZDanZxWnQ4ZXM2MWxWR2JHZ1VLaTVvVllfeW9IcndpRDg3TnZuem1MckJtbTlLTQ?oc=5",
-        "pubDate": "2026-12-04T00:00:00.000Z",
         "sourceName": "Báo Công Thương",
         "sourceDomain": "congthuong.vn"
       },
@@ -9390,6 +9390,24 @@
     ],
     "cao-su": [
       {
+        "id": "cao-su-anrpc.org-0-1798292174000",
+        "title": "SunSirs: China’s Imports of Natural Rubber and Synthetic Rubber See Sharp Year-on-Year Decline in November",
+        "excerpt": "",
+        "url": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxQSjI0LW9aNWgwZ2VJMFRPcWV4alZhWHBjTGF5dWdjTnlRNjFMTVF0Z1lvMmlIaEp5eXVZOVQtTlZCYXFkLVNWWlJLMmxGN3M5M1lhQVRWMVNJTU4yQmR5TUc4ekVSczZ4YkE4bHRuczBIaDd1eDA3UzlYd2RIbG1QSFJOS3NVYzY5anVLeUdUZTVmLTQ4S3I2Y3RIbGdkamhYeER4WkI2bmdDelVUeldzbHhPaVd5NEVCSjhVcnhfVmRsRHR0eHpFZFBob285X2EzZVN0em5USQ?oc=5",
+        "pubDate": "2026-12-26T13:36:14.000Z",
+        "sourceName": "ANRPC",
+        "sourceDomain": "anrpc.org"
+      },
+      {
+        "id": "cao-su-anrpc.org-1-1798284991000",
+        "title": "SunSirs: Prices for Natural Rubber Raw Materials in Thailand Rise Across the Board | ANRPC - 2023",
+        "excerpt": "",
+        "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxPRXNBVV93YmdNWUJJX1FuMEhCcGJ0MVJGeEEzSC1LVVAta3VKS0xXdll1bzlSdGo5dENpMkNXQjlJQjBGbUc4RVkwQURuLW9yRVVNM2dRdE9VOTlnUkhqZUxkb2xhVUJhdkY1em9abjRRd0lxdlZWVzFLa1RVTUZGNEpTYjFkNTNXenRNamM2UmxuYXN6RTh2bDZOWHpCUXhEeExKOEtoTjlIQzho?oc=5",
+        "pubDate": "2026-12-26T11:36:31.000Z",
+        "sourceName": "ANRPC",
+        "sourceDomain": "anrpc.org"
+      },
+      {
         "id": "cao-su-congthuong.vn-3-1798017180000",
         "title": "Lần đầu tiên, tổng kim ngạch xuất nhập khẩu vượt mốc 1.000 tỷ USD",
         "excerpt": "",
@@ -9399,7 +9417,7 @@
         "sourceDomain": "congthuong.vn"
       },
       {
-        "id": "cao-su-vra.com.vn-5-1797840000000",
+        "id": "cao-su-vra.com.vn-6-1797840000000",
         "title": "Hiệp hội Cao su Việt Nam - The Vietnam Rubber Association",
         "excerpt": "",
         "url": "https://news.google.com/rss/articles/CBMiO0FVX3lxTE1VNU5rcUE1aGlQTVBUWFByZjVLN1lCemhSM2FLWjE1QUZMSndMb2pZc3BfU3RTbUxrR3pr?oc=5",
@@ -9408,7 +9426,7 @@
         "sourceDomain": "vra.com.vn"
       },
       {
-        "id": "cao-su-vra.com.vn-6-1797838875000",
+        "id": "cao-su-vra.com.vn-7-1797838875000",
         "title": "Cao su Đà Nẵng: Muốn gỡ rào cản đón vốn ngoại",
         "excerpt": "",
         "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxPb0FoVFFpcG82M0JMUmhGZVpjNUJiNjZ1VFNUbWw3TWhFNGRWQV9INjUyYjJfQUtFVmRZYkFYQkpONmptN1dGTGozZDQxREpXcF9uWHZxemxJX25SQVE1NUI3dk9mb1JMZ3hfSlluNVpla3hORjJRTGZsMGZQMjNFbXBxMEhjOFlUOFh5ZEpGenFaeXZvTmNyYWVZNGRQTlNMaWJmOFJuNGFjd2VMRVN6MUN3QmNSWlU?oc=5",
@@ -9417,7 +9435,7 @@
         "sourceDomain": "vra.com.vn"
       },
       {
-        "id": "cao-su-vra.com.vn-11-1797838875000",
+        "id": "cao-su-vra.com.vn-12-1797838875000",
         "title": "Đắk Lắk có một doanh nghiệp được vinh danh là doanh nghiệp tiêu biểu",
         "excerpt": "",
         "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxQbnlMNXJCU0JSOG9qSTZqRTVJQTVSVGpSXy1meE5YVEJIVFZTZnhucWRDZHNCOVRjRWJSanVHYmxEMWl2UkNXYy1RWHFXcWxpUDdUMExzcUpKLUN4Y25nMHdNVVRoRm5xNWxzVUFTM0lBczJCZEJ1V2g4OUJPNDQyQUQ0alVhNXV1OXhXZ1hIMVZDZS1QT0FLN2haWUZRZUU3Qzh4RUJaZ3FZZG5SY1Y0TFVJUHVjQUk1NGExTjVR?oc=5",
@@ -9435,7 +9453,7 @@
         "sourceDomain": "vra.com.vn"
       },
       {
-        "id": "cao-su-vra.com.vn-13-1797836744000",
+        "id": "cao-su-vra.com.vn-14-1797836744000",
         "title": "EU siết điều chỉnh các-bon biên giới, mở rộng sang 417 nhóm hàng",
         "excerpt": "",
         "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxNQjMyWGNQQms0bm1rS0tocWRzTG1KZDk4bjM0WkZxSXpfTldMOWdyenQyS1Jya213ajFRNUZ1R2lYRDY5RUtCZVdfaTJjeUJFQTlyOHI3V0t4SFJIZkZkb29PRkxNd2kxX1JtODdyM2ZDSVlIM3JXcS14VzVSMFdNSjZLUlpBTXlVYnlhVm1WaEw1SUtiNkdmX1Ewb0I5bk1IUVJaNmhjekdqRXAxbUJoYWoxVFRzTExBSlFEaXZfY3lOSEE?oc=5",
@@ -9444,7 +9462,7 @@
         "sourceDomain": "vra.com.vn"
       },
       {
-        "id": "cao-su-vra.com.vn-10-1797830511000",
+        "id": "cao-su-vra.com.vn-11-1797830511000",
         "title": "Hàn Quốc điều chỉnh chính sách trợ cấp mua xe điện từ năm 2027",
         "excerpt": "",
         "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxOa29RLW43aVBnZFNVa082cnNWT0x1UUdGcFpTa3o3b2hFS200MEtTdjJlcGY4TFZEN203a1ZfYlloTF9yb0tIaFlPektmcHY4alNZaFhpVGhzR18zWmp2Vmp1TTcxanZFYzM1NDA5aWlPU1NfYW9yc2NzcEtGcy1WUHJ6cW5vcWVyUUVLRDAtOGhRSGRGY2o0T1BfVHM4WWlzSzZ5UDlMRWdQVHBjVmxYa2R5QXZ0V2dGeVdF?oc=5",
@@ -9462,7 +9480,7 @@
         "sourceDomain": "vra.com.vn"
       },
       {
-        "id": "cao-su-vra.com.vn-1-1797825091000",
+        "id": "cao-su-vra.com.vn-2-1797825091000",
         "title": "Cao su Việt Nam: Tăng cường kết nối, chủ động thích ứng với thị trường",
         "excerpt": "",
         "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxQcG9UMVdJUGhfMUhHcHBpQjN5OTdyNmRmcldRd1N6SlhSTlZlRUMxRVBVdFM1YU9JdVlsb1ZMOFFwTWpuNURVeHB4YmJuamQzbEdsb3pyeU1od3pXQnE2N1d6NmtJX2E3c2ZCOVBhSHZnaGJCYlJTM21KN1V3bzMxX2EyWnR0WVJ4eFRUeTVJclBmTnFaRXp6VldYaU01bXc5X2Q1bFdfQnNkNjlzdE9uRzVSQ3Zmc21GX0lBakRhcTltRzA?oc=5",
@@ -9471,7 +9489,7 @@
         "sourceDomain": "vra.com.vn"
       },
       {
-        "id": "cao-su-vra.com.vn-12-1797823749000",
+        "id": "cao-su-vra.com.vn-13-1797823749000",
         "title": "Lạm phát giá tiêu dùng tại Nhật Bản tăng mạnh nhất trong 12 tháng",
         "excerpt": "",
         "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxPUTQ0a1ZyWGFuTUhLZGZLVzZCdkR5cG1uZUdKbG92RDZSUlhlUm9VeHNlQ0VJMllYeGs4R3JpMUlnckVlSG01b0VRc1RBYWtLQXJjVW85MDFyZjJnQVU4Tl9rOGdXdVVPQWJNR09jb3UyV2ZWb2dCX0ZSaDdqdlk5ek1uQ1R2MHRJbmptYlpybGdJaUdTSmFRVzVxMXEydUdLamt2d1ZJWFNfZjI2QnkteG5tc3JiWDNUZUE?oc=5",
@@ -9507,7 +9525,7 @@
         "sourceDomain": "congthuong.vn"
       },
       {
-        "id": "cao-su-vra.com.vn-9-1797217685000",
+        "id": "cao-su-vra.com.vn-10-1797217685000",
         "title": "ADB giữ dự báo tăng trưởng kinh tế châu Á - Thái Bình Dương ở mức 5%",
         "excerpt": "",
         "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxNYmI1STJkUGJrM2UwYXJ2bVV1c0NYdG1nbWFZeko0QlBaWkFjRHJPTU1VZUlqSkxJbzB3ZWpLYXBOZXFIUV9aa2lQOVNLcEhTMzU0LWxTMVoxQWNYelhFQjVvaGVfLXF4Nl9GdWNPV1pOcHBHSHNIMUlINjR5TFd2elJ4VXpuUTRCaWtqUzJvbUttbzNfZTdLS2I2NFZQTUVic2c2elg0a3dxV1JudEpWWE1VSS1CYzRjbUE?oc=5",
@@ -9669,7 +9687,7 @@
         "sourceDomain": "congthuong.vn"
       },
       {
-        "id": "cao-su-congthuong.vn-6-1796198400000",
+        "id": "cao-su-congthuong.vn-5-1796198400000",
         "title": "Xuất khẩu nông, lâm, thủy sản đạt 70,1 tỷ USD sau 11 tháng",
         "excerpt": "",
         "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxNQW9Za2U0dlVLUXlyREhiS0xSZndoSEhrY3RBczFjR2VEYUtENjl1TGQwMHBfV0hTUUt3ZHpQRklTcWgta1J1M3k2TWpiQmRHNE1mTlhLTFg3RVZFcjRjLXA3NTUydHRRbGd2NXMzZUhRRGtyQzdzdzF0NUJ1ckZ1UHdtX0pUbTBCU2p4SnhVcC1EdldR?oc=5",
@@ -9678,7 +9696,7 @@
         "sourceDomain": "congthuong.vn"
       },
       {
-        "id": "cao-su-vra.com.vn-8-1796025600000",
+        "id": "cao-su-vra.com.vn-9-1796025600000",
         "title": "Tập đoàn lốp xeZhongce Rubber (Trung Quốc) rót 500 triệu USD xây nhà máy tại Việt Nam",
         "excerpt": "",
         "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxOZ2p2cWxzVXJuaTI1ajJuVTlfckxPT2lrRkgwS0lWbElBR3JuR1JHdVlrWEJHYkJWRmI5TEUzdTE0SkdlcjNTRTRRbnpvVVh3YVpWV1VkZVFUcHhXeUMzbTk4ZkdYZ1lyWjdxRU5hRDVBNlkzLVB0MW9XdURVRzc5M2RlWG9CMzlpZ055X0RlTG1DaU9Db0xJdWtJOGhHSFYxYlZsVzNLWjFkNk51NGtXVDU1RHJpdkJzTG5IREd3?oc=5",
@@ -9741,7 +9759,16 @@
         "sourceDomain": "congthuong.vn"
       },
       {
-        "id": "cao-su-vra.com.vn-0-1795747811000",
+        "id": "cao-su-vra.com.vn-0-1795766400000",
+        "title": "VRA: Tham dự Hội nghị giới thiệu Dự án, chia sẻ kiến thức về ESG và EUDR trong chuỗi giá trị cao su tại Quảng Ngãi",
+        "excerpt": "",
+        "url": "https://news.google.com/rss/articles/CBMi-wFBVV95cUxPUTFUdVdQVlh1ZWdGN29taW9leC1KOUdkU3VWQjUzcmdpc0xuMDdZZFMtdDFPMjk1SjN3U1hDSFdpbTdzRUl3Q0haYjBNbTdoTVZJaV9Eb2ZJUE9OQ1NCVGN3d3NuWHVQZTBpX0Z4Y0VpUnpjc2ZVWnRMZmdmby12ZVVwQ2J4Zms2WFl2emdUV1NyVFNzSXRCMnpvdHVKTWhQQVdSSk4xdDlVQUhsQjNWblhxcTdRbWgyVHRfZEVKVG1PRWFFX0gzU25HeTRLZm91SEtLWHNlVHhtUEpfUm9BbFpCeDBhX0NhN2xVSUxJY0ZFbklWRTNlNzN5cw?oc=5",
+        "pubDate": "2026-11-27T08:00:00.000Z",
+        "sourceName": "Hiệp hội Cao su VN",
+        "sourceDomain": "vra.com.vn"
+      },
+      {
+        "id": "cao-su-vra.com.vn-1-1795747811000",
         "title": "VRA: Tổ chức Hội nghị Ban Chấp hành, Ban Kiểm tra Hiệp hội và Hội đồng quản lý Quỹ Bảo hiểm xuất khẩu cao su lần 2 năm 2026",
         "excerpt": "",
         "url": "https://news.google.com/rss/articles/CBMihwJBVV95cUxNblB2LWJSQkg3QnZWVFdoRGd2TS01LWtnMkRudjY1YTl5anRZTEJUYUxqWVZfMlZzc3Q3TnlSVnk2bVRPYzVJTXdfaFV1eWlzYTFiTndBZTVralljamQ5OTYzTjFwNnkzcEpqWjhLbjlHVjdFVUpSOFFGcTExZHY5MTZsbzdEQTRiMkNpLXVyZWRtTnJuNUtfYmU4ZmhvQi1HRm02T3AxZzljLWo2UlBGVnkwcnBWZlJ1UjU2YjRaS0hxZUF5dHlNbmtsMWEwdVFkaGM5MmRqaVdfcmM3Ri1VbDQ0ZDlVMmx6ZE5qakFfeGJEbENGdVFYLXp0ejVIbXRMX0xQNUdyaw?oc=5",
@@ -9813,7 +9840,7 @@
         "sourceDomain": "congthuong.vn"
       },
       {
-        "id": "cao-su-vra.com.vn-3-1794211200000",
+        "id": "cao-su-vra.com.vn-4-1794211200000",
         "title": "Ông Đỗ Minh Tuấn giữ chức Tổng Thư ký Hiệp hội Cao su Việt Nam",
         "excerpt": "",
         "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxQbXY0cFlCeXdzRU1hNVdaaHFCTUZRQ1BRbF9ncHNXb2tybjFVQjJTQVRJb282M0Rzb1NOZVFUaWdNUFh4cEN1bzlNUTNVZ3ozaFBKLVM1SjJvNEtTRE1MOG5KVURnLVdFUzJRUDVkTjEzUUhXd1RxMEdfZWZuNklZMktPWUJjTHNBNlJnUUFWcnkyU1VMZzdkSFcwaXNCOG9zVWc?oc=5",
@@ -9831,7 +9858,7 @@
         "sourceDomain": "vra.com.vn"
       },
       {
-        "id": "cao-su-congthuong.vn-14-1793430000000",
+        "id": "cao-su-congthuong.vn-13-1793430000000",
         "title": "Giá cà phê hôm nay 31/10/2026: Giảm mạnh 1.000 đồng/kg",
         "excerpt": "",
         "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxObkFXZVUwbWU4TVRsOTV0OTJnX1BpaC1JRGdqdU43OHZUV3BFdldQd2djNjQ2NnR3eEpMOGFyZkxka0tjeVZzTXJpRmlXYVJ1VXpaYTlWR1k5Wm96Tl9pZFhxNFJVbWsxU29PNlREZmwyX0RfbndSNkV6WlhHY3NTZ3l2VENkYmdWdS1pc2FCLWI?oc=5",
@@ -9849,7 +9876,7 @@
         "sourceDomain": "congthuong.vn"
       },
       {
-        "id": "cao-su-anrpc.org-1-1793334321000",
+        "id": "cao-su-anrpc.org-3-1793334321000",
         "title": "ANRPC releases Monthly NR Statistical Report, September 2026",
         "excerpt": "",
         "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxQQWFHXzIzVFFRNjBXeHN5clhGX0RpV0xQUG04bElnajE1RnJ1VmNBZTRsaWZjZ0F3QUttYmxrcEM4T2R5Z3FKLWQ5MFFNQlRld3JaZndHZmZIcVZNNnBGWU9ISWFLdno1czZIMEh3LU51R29WbHFtQTlLOHFVdUMzeFlnMGRZdVViNlBHdnVrRmk1QQ?oc=5",
@@ -9858,7 +9885,7 @@
         "sourceDomain": "anrpc.org"
       },
       {
-        "id": "cao-su-congthuong.vn-12-1793084400000",
+        "id": "cao-su-congthuong.vn-11-1793084400000",
         "title": "Xuất khẩu gỗ sang Ấn Độ: Cần chiến lược dài hạn",
         "excerpt": "",
         "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxPRFFYLWl5blVIcFhQci1OYnFyNWo3Wk9XWnFtdzdlNDB1cWpiRDZEbWFjbVFndl80QzJuODRRWjA2bFBuMHJZdXhXUDBXaHl0S0VfMHQtQVJNY1NNWDlSRng2SEhQMjgzazc0bUxiZTBVTUNkSHo3REN0cmNmWHNhRjZMdlM1VXJNeXJmcHpvZFg?oc=5",
@@ -9930,7 +9957,7 @@
         "sourceDomain": "vra.com.vn"
       },
       {
-        "id": "cao-su-anrpc.org-0-1791944388000",
+        "id": "cao-su-anrpc.org-2-1791944388000",
         "title": "ANRPC Annual Conference 2026 ‘Building a Resilient, Competitive and Sustainable Global Natural Rubber Industry’",
         "excerpt": "",
         "url": "https://news.google.com/rss/articles/CBMi6wFBVV95cUxQS0ZlQmlidFFZc1JFTnIwLWN2a3MtNnhUSzhWYzRENzM1UUxBMmtVdGcyclNjQVlJUjNOUXBtWXhLcDJOcUZ5cUFVMW1uRUJHa0hQcXlLTHhfVHRvemhUbGs5QjhIVFFvOHF1OWRNaTdBZ3ZubHFKamp4Yl8yY3huTWdJNHZZMDBFbjB0M2ItRTgzbld1aUNzQ09BZjlfNlRIdWpPMnN4OEJ6aV80c0VrS011R0JEN0VzUUhzcTFjd3NnY1lxa3FIZnppNWx4NXk4dzVuOWFhdnJ0ekd3ZDFFTkRoNzFVOXNkc1Uw?oc=5",
@@ -9957,7 +9984,7 @@
         "sourceDomain": "congthuong.vn"
       },
       {
-        "id": "cao-su-congthuong.vn-10-1791183600000",
+        "id": "cao-su-congthuong.vn-9-1791183600000",
         "title": "TP. Hồ Chí Minh: Doanh thu bán lẻ, dịch vụ tiêu dùng đạt gần 1,49 triệu tỷ đồng",
         "excerpt": "",
         "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxNSWJNdkRSYTNlV3hCcW8tUDlhMDMtUnV1MjdJOUg1X29lU3NXbzJnSXFYVUJYOF9ZYm96NGNDUEpzN2NoUnBwaXM5ZE94Zm1uenNDMUFreF85Sllra1h0dDhSU2dCNHk0dDVPeGFhQVlNZENFbUIzNU5USm16M1l2ald0eVo2d3BKZWQ0QzRGWm41MTZNZVhqTjdGeFBzSnBmOHNPbV92ZXd1U2FmcVh4endISTRTa1VY?oc=5",
@@ -10002,7 +10029,7 @@
         "sourceDomain": "congthuong.vn"
       },
       {
-        "id": "cao-su-vra.com.vn-4-1790665200000",
+        "id": "cao-su-vra.com.vn-5-1790665200000",
         "title": "Invitation to the International Conference on the Viet Nam’s Rubber Industry 2026 and the Viet Nam Rubber Association (VRA) Annual Dinner 2026",
         "excerpt": "",
         "url": "https://news.google.com/rss/articles/CBMioAJBVV95cUxNZE1MRS1pSy0wN210MW9oV2hnam15YzVwQVhNVHFnakFyZUVMNDJybjJJdXdlR1VNc1lRREtDYnFFYXNJNGtENkpBV0ctd3oySjB4S2tEampDeXdEZHptS0xKM0JHaG5acF9fTkxCakhLZy1ZQUNVUmQ1T1F0NzZNeUNPc2xlZVN6VHBtaXdlQ3B2UzI1MUkwLWpQTzhoeWo0eVNvM2Nac3ZhTmptSDg3ZVBzcmlIc2xDN3h5TS1jN0U3WnN3Zlk5b2pxRkN1Y3REaUc0LTZZVDFDMDdELXNTbUpCSVdiSHhEclNfQmxhaklTLTdlN1c1c1I2VzhMX09EcmlHbHRadU9WbkV1ZUFJdVl1dWJRRUwyYjJYczcyZno?oc=5",
@@ -10081,36 +10108,36 @@
         "pubDate": "2026-09-08T07:00:00.000Z",
         "sourceName": "Báo Công Thương",
         "sourceDomain": "congthuong.vn"
-      },
-      {
-        "id": "cao-su-congthuong.vn-1-1788850800000",
-        "title": "Giá cao su tăng mạnh khi nguồn cung Đông Nam Á suy giảm",
-        "excerpt": "",
-        "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxQRlkwd1VTZkZFeWFIOGJoSjd1LVU4Qml6X2VTeFZ2M0Q3UzhIbEhiWjlCd21wcDh1bXhtSkxjUWRXdE1sVVJkZ2VHam1QMzRLdUowVkRYdVU0TnZfTVJYVHIzZzVyd09ONE1yUHZBMjlRQm8ycGdCSlU4OTF1Ty1xWXRWMXM0Mkc0MjZWSWdHdHN4MFk?oc=5",
-        "pubDate": "2026-09-08T07:00:00.000Z",
-        "sourceName": "Báo Công Thương",
-        "sourceDomain": "congthuong.vn"
-      },
-      {
-        "id": "cao-su-vra.com.vn-13-1788764400000",
-        "title": "Kinh tế Đức đã thực sự thoát khỏi giai đoạn trì trệ?",
-        "excerpt": "",
-        "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxPN3hxdDRwZ2VzbWlaQlY3NFdzUEZubWVidFJLaU5sY0lBYnpNaUlxd1hWYnJrTTJWbG45R0RHU3o3MXBhdDZ4dWJGUzVwRGRSdTYtZWtBU0lsVDlseEJEeGNiTHRWbmpiajk4M0ZkYmRPTVJEeFRqRXQyQU5aaWFoQThfaHNZVFRmMVdWUjJsWHQ4VG0wVHhRYTEyX0hZNy1uNFZPZE9Ud01jVzJY?oc=5",
-        "pubDate": "2026-09-07T07:00:00.000Z",
-        "sourceName": "Hiệp hội Cao su VN",
-        "sourceDomain": "vra.com.vn"
-      },
-      {
-        "id": "cao-su-congthuong.vn-13-1788764400000",
-        "title": "Infographic | Kim ngạch thương mại Việt Nam – Hàn Quốc đạt 70,43 tỷUSD",
-        "excerpt": "",
-        "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxQMzlFNUdJRV81bXAyOUc0dVB1dlNDX1YyZkR2cmN4YW1vMmpCM1RGWl8wdDJkUFg2eHhwbVNEdXRtcmdILXg3ZnpzUW1xRGQxSURVc1lOSzVReGRFeTlEV0NFaTU3SGlGcVR1SUV0SHROOFhWZmoxbUhNTTdyc1JsR21sS1o2YmlrQ3VfZ1FUN1NQSjdJcWxoYUQ0Vzc0MjcwYUhnRGI5UFV1Nnc?oc=5",
-        "pubDate": "2026-09-07T07:00:00.000Z",
-        "sourceName": "Báo Công Thương",
-        "sourceDomain": "congthuong.vn"
       }
     ],
     "chan-nuoi": [
+      {
+        "id": "chan-nuoi-baochinhphu.vn-1-1798276080000",
+        "title": "Khi nào viên chức được ký hợp đồng không xác định thời hạn?",
+        "excerpt": "",
+        "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxNTUlmYzB1QXhzdkdTQTNGRVBEc21uZzdPNGdLdTVxeGFqR3BjUDFvQzljbW1UU09MVGJZZHZ3M2tyYUVmZ1d5N1QtWTA4a0M1R3Z0X19YeXVDTE5YRU1odWstTkR3dlVwcU1pdXdERU45NjRqNXV3RkhwSTd6QzZES3FBQ2JmNkJtUW1zdHgxRDZVbUFKVGRwenluTGppSm9MZXlhdW5lRQ?oc=5",
+        "pubDate": "2026-12-26T09:08:00.000Z",
+        "sourceName": "Báo Chính phủ",
+        "sourceDomain": "baochinhphu.vn"
+      },
+      {
+        "id": "chan-nuoi-baochinhphu.vn-13-1798254180000",
+        "title": "Mức phụ cấp ưu đãi nghề với viên chức Phòng Chỉ đạo tuyến tại bệnh viện",
+        "excerpt": "",
+        "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxNQjZnNktCQnZJcmNWczhRT1VkT0xtU3M3WmZEaXNLQWdROVVtckVjV1lxYkNTUkg1VUlOa3hkdU1icmFzY0o4Rl9UeDZPU19xcnprcW04clY3ZHhXT1k2LXFGVmtIZTNlSzkxUmRQei1Rb0diWTN0S0U1OFF2V21Xbi10dzlGeEVmYXprV1J5QkN6X1RxaHdoR2Y4SjF4MDVnODdVU3VtT0lHclhsQ283aHY3OTBpODVN?oc=5",
+        "pubDate": "2026-12-26T03:03:00.000Z",
+        "sourceName": "Báo Chính phủ",
+        "sourceDomain": "baochinhphu.vn"
+      },
+      {
+        "id": "chan-nuoi-baochinhphu.vn-10-1798250520000",
+        "title": "Tự thuê thợ xây nhà, chủ nhà có phải nộp thuế xây dựng?",
+        "excerpt": "",
+        "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxNNFpGdExaaFZ2dEI1b192ejc2NUlkUEFiTW50UHdWdzNqT0pKekQ5TVVyNl90azY3TDZXN0FUbm1mY21JRFphNEZTdmcwczZzLU5GeG8zanVEcHl1WEd6RmpWeC13XzRsdFhjbkZSVWU5R3hJbDdGWGVZR0lXNEMxNXZ2WlNBSUotNFJKY242TnU4c255Yi1oOFBLekF0Z1JK?oc=5",
+        "pubDate": "2026-12-26T02:02:00.000Z",
+        "sourceName": "Báo Chính phủ",
+        "sourceDomain": "baochinhphu.vn"
+      },
       {
         "id": "chan-nuoi-congthuong.vn-5-1798182420000",
         "title": "Mitraco bổ nhiệm Phó Tổng giám đốc mới: Ông Hồ Sỹ Huy Thảo",
@@ -10130,7 +10157,7 @@
         "sourceDomain": "baochinhphu.vn"
       },
       {
-        "id": "chan-nuoi-baochinhphu.vn-4-1798175160000",
+        "id": "chan-nuoi-baochinhphu.vn-3-1798175160000",
         "title": "Quy định làm tròn tiền thưởng thi đua, khen thưởng",
         "excerpt": "",
         "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxNdklOd2xFeFFkbnZTaWRmYl9KWjNoRHZtWGZWdGdBVncyc2l5UzBRUzF4S2tBYThPWFJlRXRTRmQtWnlVTFQxTThuRVc5d3VlQWNJeTk2TlVkcXNTRDFGVUF3V0IxeDVTenNpYXM0S2hPTlYzSVRORHdkdlJfN1g4QWVzYVdMdEF2T1ltUDJ2RUxmX1pqampPbWxKbw?oc=5",
@@ -10148,7 +10175,7 @@
         "sourceDomain": "baochinhphu.vn"
       },
       {
-        "id": "chan-nuoi-baochinhphu.vn-10-1798164180000",
+        "id": "chan-nuoi-baochinhphu.vn-11-1798164180000",
         "title": "Viên chức giáo dục sinh con thứ 3 có bị kỷ luật?",
         "excerpt": "",
         "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxOS1RCdjdPZEZDYzRDQmpieWpxbndBS3cyUzBnQTI2eWJ4dllLcC1nYlIwTGt0ajBWelBHV2VaejBlSFBIQ2E5WDc1eXdtWmtudVdmb1l2bDFGTXFaRGxtUWpWZ0pOZXJ5OG5aN1pBVmV2eTBaMFZBSTFydV9tUFI2aE9uSzR5V25IeGFGWHA1TWxVREdxX3Nrcg?oc=5",
@@ -10157,7 +10184,7 @@
         "sourceDomain": "baochinhphu.vn"
       },
       {
-        "id": "chan-nuoi-baochinhphu.vn-12-1798160520000",
+        "id": "chan-nuoi-baochinhphu.vn-14-1798160520000",
         "title": "Quy định về trả thêm tiền bảo hiểm vào lương cho lao động thử việc",
         "excerpt": "",
         "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxPRjVFUTdfU21aUHJqQkpMQXoxMHRYVUx5alluMjdIZU5ObnFtV09xNF9qeHRfS3hINmlRekdJemxkSHNKeTNyd3JxR01IS25qR2FaMk8wSUw1SVg0Wkdrak13ZkZnamJzYjdxRVZnUE1VWlI2ZnU0Rk4tMFJaR091NUNBMXpRT2VBTVU5bHgzeUZ1d3hfMTNvMWdPYnFZUTVqWGNfU3A3VmFYU2QzUWYzcFJn?oc=5",
@@ -10166,7 +10193,7 @@
         "sourceDomain": "baochinhphu.vn"
       },
       {
-        "id": "chan-nuoi-baochinhphu.vn-2-1798085100000",
+        "id": "chan-nuoi-baochinhphu.vn-5-1798085100000",
         "title": "Điều kiện hưởng chính sách học sinh bán trú",
         "excerpt": "",
         "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxOMTl0TlRFMExwVmZIRUx2aV9XWU9mVjFHVnE4Vkk1MnRndHBCVTdHdjVLZjVlWWp6Zmp0Nlpxb083SkdWVlFHeFJfZ3p2SUxBLUwya3hwMVhzUHQ0QWxhWXpoU2Y5aHJIT09vclNYV3NXbG93MGotZkJyYXF2QWRaQjVkVXV1X3V2MHR2V2F1ejRUejA?oc=5",
@@ -10175,7 +10202,7 @@
         "sourceDomain": "baochinhphu.vn"
       },
       {
-        "id": "chan-nuoi-baochinhphu.vn-11-1798081440000",
+        "id": "chan-nuoi-baochinhphu.vn-12-1798081440000",
         "title": "Quy định hỗ trợ tiền khi thu hồi đất, bố trí tái định cư",
         "excerpt": "",
         "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxQWVRRNE9Wamgyd1QteG5jT1hJcm8xLUV0NHN3SVB6Q1hlQl9rRmJrSXVTTXBoVGt5bFZGOVEwM1UxbTNDLVktZlBpZlV1bXFZcGk5akFyWnFBTkxIU1NBT3ZVYlc2alhPc0FUOXlGenBNenZTNkNweWlIby1FM09wVXZJREJpNmNHUW0xMzZraE90NTE0R29vNVdUcTdoNndYNURj?oc=5",
@@ -10202,7 +10229,7 @@
         "sourceDomain": "baochinhphu.vn"
       },
       {
-        "id": "chan-nuoi-baochinhphu.vn-3-1798070460000",
+        "id": "chan-nuoi-baochinhphu.vn-2-1798070460000",
         "title": "Thủ tục đăng ký đầu tư ra nước ngoài",
         "excerpt": "",
         "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxNcXJFWDhEMFJaMUEzdHIzQ2t1YkZJY3d5VXhrXzgxV2FWQW85OW5raWwwUHlVaVhzV0tkRlBYaWU3bkp6T28wWWM1RDdQaUNYWk91aDJKNnVMUHN4T0FLZWt5eEdXMVVLMHNOSC1lSW50WFBIcmxBTm1fZDFuckx4dXRGQlB4ZW93a1E?oc=5",
@@ -10211,7 +10238,7 @@
         "sourceDomain": "baochinhphu.vn"
       },
       {
-        "id": "chan-nuoi-congthuong.vn-12-1798023216000",
+        "id": "chan-nuoi-congthuong.vn-14-1798023216000",
         "title": "Hà Tĩnh: Chuyển đổi phòng ngừa gian lận thương mại từ nguồn",
         "excerpt": "",
         "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxNTGI5WFhGOU1zd0lYTE81a0pVOTh0UG1PR0pLQ25TU0ItbXBuN3pqcmdGTjJtLUVtWnBxZzIwRWV4TENmS1FhMktzSXJXVWlsd3pKM0h6bHEwVnRISEJFd0cwV2QtTEEyMFVtV3NnRjV0d0E3NXBWSnFmWHp6UU9sZDljWV9EdjJCY3ZCZFc3d1hDZw?oc=5",
@@ -10310,7 +10337,7 @@
         "sourceDomain": "baochinhphu.vn"
       },
       {
-        "id": "chan-nuoi-congthuong.vn-11-1797933032000",
+        "id": "chan-nuoi-congthuong.vn-10-1797933032000",
         "title": "Lào Cai rà soát việc quảng cáo, mua bán 'hươu Nga' và đuông dừa",
         "excerpt": "",
         "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxOR3JLZjh3MjlyWGNkUUVGUldtbll4aUR0SWlfa0Q1czhPSTEzUkw1VXZ5Q0RGcGgwUlFyYU9BNmxpSUN0WkN3Z2p4VDZ0dWdKNUpQMmtmd2E2VlY3XzE2V1pZVXh4b292Sk5rZ0RGdkM3ZGk3cnJ1QmRERHRMMGo2a25PSzZ5Q2RJOEJHTjlIcmxhazNyaFJnckhR?oc=5",
@@ -10337,7 +10364,7 @@
         "sourceDomain": "baochinhphu.vn"
       },
       {
-        "id": "chan-nuoi-baochinhphu.vn-1-1797923880000",
+        "id": "chan-nuoi-baochinhphu.vn-8-1797923880000",
         "title": "Điều kiện dạy thêm đối với giáo viên tiểu học",
         "excerpt": "",
         "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxPQWxyM0owVjdlNjV4cTgyaXdraEJnbVkyZjlwODVsM25fQTFJcFQteE95UEZfTTJzTWRpWXNRdEZsUm5qSDgwUDZ6YTMtVURhYW5GYUFEYTZVeUV5TG1CVGtBblpvQVJLN3kwOEl2RmhzR1Y1b3BrQ01kdGY0MEtqN1JiX2JKTTdlbWp0RDJ5NkRpWGtyeXc?oc=5",
@@ -10364,7 +10391,7 @@
         "sourceDomain": "baochinhphu.vn"
       },
       {
-        "id": "chan-nuoi-baochinhphu.vn-5-1797908640000",
+        "id": "chan-nuoi-baochinhphu.vn-4-1797908640000",
         "title": "Làm công tác dân số tại trạm y tế có được phụ cấp ưu đãi nghề?",
         "excerpt": "",
         "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxPd2RVeUJ5VVhjVzRzQ2puc01LaGlZNDFNVGJvb1pYQ25Ib0EyX3QxWDdWa1NoVkYxVmFOeVNKempwckcxaUhuZkRHQm9hZjdYUFM2RVluUVdRS1lqQVhPNG1MZXQxd00yVHV5SExLam1rVmV6WXFOTDg3d1pPblpaTW8tSExUcTBqLU9yVkRQNjVzWk8tTzU0Ni1fM1ZoLU5lNXU0OWJIdUNMX1E?oc=5",
@@ -10769,7 +10796,7 @@
         "sourceDomain": "baochinhphu.vn"
       },
       {
-        "id": "chan-nuoi-congthuong.vn-12-1796716800000",
+        "id": "chan-nuoi-congthuong.vn-11-1796716800000",
         "title": "Bắc Ninh: Hợp tác xã đổi mới, mở lối phát triển nông thôn bền vững",
         "excerpt": "",
         "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxNeEw1TzVYeHg5cG9ycm4xVHIzX3FCbnZfRV95V1pEMlZ3RjMtS3lVdGxWNEEwOVowWDd6ekRPTDJsUXZqS19KejhWZFhZWFllTnpsMU1HMUNxOG5vQ1JXV1p3SkdJWjE4Z1VEZVYybF83ZVlGTTFuczI5VTNKZTNiNUtkNDd6LW1XVGdibk5nTks5ZGNjdEdMbnpVTjBzOW8?oc=5",
@@ -10803,33 +10830,6 @@
         "pubDate": "2026-12-07T08:00:00.000Z",
         "sourceName": "Báo Công Thương",
         "sourceDomain": "congthuong.vn"
-      },
-      {
-        "id": "chan-nuoi-baochinhphu.vn-14-1796601660000",
-        "title": "Cách xác định thời gian làm việc để tính phụ cấp thâm niên nghề Kiểm lâm",
-        "excerpt": "",
-        "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxQdkc1RWhIUmdBbXUzRW5hdjhEZXZaZElXVWYzb29EZS1pbVFJdjR6bHNWQi05Z1RjLVN6TERLWlBjbDhidHh6UmN1d1lzOVBiVVpUVFI3ekx6NnlBWHlUM3NJM2FZR3Faa0VNSDhKX0pKeDcyOE9EYWoxN3ktcVdPNjhaRjFiSjgzUWpQNFA1UDNHdWEzYWptM3c1SmYycExLRDdacDI2eWExZWppRHhacU1MSk85Zy00VWc?oc=5",
-        "pubDate": "2026-12-07T00:01:00.000Z",
-        "sourceName": "Báo Chính phủ",
-        "sourceDomain": "baochinhphu.vn"
-      },
-      {
-        "id": "chan-nuoi-baochinhphu.vn-5-1796526180000",
-        "title": "Các khoản phụ cấp được tính vào tiền lương đóng BHXH bắt buộc",
-        "excerpt": "",
-        "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxPN2dJZVMzYTRKZjM0VTBFTlRmLVVXcTVkLU9kT01PV2lBZ1Q2R09VRkhOM0tTcnZnenZscGxqNUxJcnAwajc3SjJRN2EtOHJUVFZlQ3liWGU5ZWZreTE3N1ZLVGg3MVgtOFRqdWt0OFZNOXJYdEM2MlFFU1FMRUZYTW5sSE9yMU1DTkJMQnRpV01uN1hzSW1kY0RWSTJqTGxJTmpxYl9vMFU?oc=5",
-        "pubDate": "2026-12-06T03:03:00.000Z",
-        "sourceName": "Báo Chính phủ",
-        "sourceDomain": "baochinhphu.vn"
-      },
-      {
-        "id": "chan-nuoi-baochinhphu.vn-8-1796522520000",
-        "title": "Ba chế độ hỗ trợ cho học sinh khuyết tật",
-        "excerpt": "",
-        "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxNX0lndjgtX3piVVJpdGZhRXRHeUtRekpHSjlzZG5RSjNmSGR6NFkzeGJDR18xaEN0VHpqQ09DV2RHZEhpZE1nV0dXUGpVakJwOExyVXRsajdteHFCeDZld0lPcGYtZ1RSWGNSbHNMT0dmVEhvMm93NFU4bHUtb0p3ZVZNSElQZ2VPSkNCNmYwaw?oc=5",
-        "pubDate": "2026-12-06T02:02:00.000Z",
-        "sourceName": "Báo Chính phủ",
-        "sourceDomain": "baochinhphu.vn"
       }
     ],
     "chung-khoan": [
@@ -11005,7 +11005,7 @@
         "sourceDomain": "baochinhphu.vn"
       },
       {
-        "id": "chung-khoan-baochinhphu.vn-4-1797849840000",
+        "id": "chung-khoan-baochinhphu.vn-3-1797849840000",
         "title": "WB và Canada hỗ trợ Việt Nam mở rộng lưới điện, hút vốn tư nhân",
         "excerpt": "",
         "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxPZFYtd2k2OWV5SmV4dTV2NDBtNmNFZDlYSzQzdVdOeDRvZW4ycXlDV1J0Y04tN3kybFE5ZTVBZW9uQTBhNHpmcmFNQWhXNHdWbXdvQlZ2OXhZV2xWcU8yckJ0OTA2d2tiQl9lVzkxZlQ2eklWUEdUYUZPNmZPemdfTGxra1lqZDVta01RZl9YRHJEMnhya09lLVFfbmlpUVBUOU9ta0NmNHVHcTIt?oc=5",
@@ -11068,7 +11068,7 @@
         "sourceDomain": "thoibaotaichinhvietnam.vn"
       },
       {
-        "id": "chung-khoan-baochinhphu.vn-6-1797746100000",
+        "id": "chung-khoan-baochinhphu.vn-4-1797746100000",
         "title": "Logistics Đồng Nai: Đón đầu vận hội mới, nâng tầm vị thế trong chuỗi cung ứng toàn cầu",
         "excerpt": "",
         "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxQQnBMSEphd3dZZXNiVjlSSV9lSnBkVkl5UklLY1hhRnNXZURBNllBZGNON0o1bGpnTjZVWVVmM21NdGwxLXg2a0tPVFZEYURuS05wUHcxVDBuM2VqQTZsNWVJaWgyM3JMU0NwV1V6TE80U0RKUVU5cl93b3hpdTNibXJzeG03RTRIdjJMUDk1Tmpod0E4cEpTMjFzZzRMSHpuN0R5OWtWMHdnMkZmSS1ROVY4bi04X2FxYnVOQ1hTUDd3SEEwZzh2dHBR?oc=5",
@@ -11149,7 +11149,7 @@
         "sourceDomain": "thoibaotaichinhvietnam.vn"
       },
       {
-        "id": "chung-khoan-baochinhphu.vn-7-1797595080000",
+        "id": "chung-khoan-baochinhphu.vn-5-1797595080000",
         "title": "Bộ Xây dựng nói về đề xuất lùi mốc khai thác Sân bay Long Thành sang năm 2027",
         "excerpt": "",
         "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxNSC1hVkpJWWlTREdOTHNVVzVpczhhWDQ1bFlHd1dLT2R1OVREUW9KSS1jUzlWWUM4cWFaVkV4YUFsUTJIeDVCRUl6dUR6cVpfR1FtcllTVVdxeEhwVXlBMWE3NHlZZFVONnlRejlSQkswMVV3dnVCVTNsbkpaajc0QVA1SVctT3RreVNmQzc0M2MyNF90YV9kdFF1THpfY25ZSHNxbWFmVTEyaldtR1lZTkNnZmtmdzFMeHdrWWRNM04?oc=5",
@@ -11264,6 +11264,15 @@
         "pubDate": "2026-12-17T10:15:00.000Z",
         "sourceName": "Báo Chính phủ",
         "sourceDomain": "baochinhphu.vn"
+      },
+      {
+        "id": "chung-khoan-ssc.gov.vn-0-1797494400000",
+        "title": "CỔNG THÔNG TIN ĐIỆN TỬ",
+        "excerpt": "",
+        "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxQSFg0VkFyOEtLdDk2eGdmSkxsVjFyU2MyRkNBSjZMVTZCLWpVNVVoOFpmX3pFejQ2cjdSZDNCeTlrS1ZVZC1TUEdWcWx0YXFYcXBHY1h1TVNGaVJ2NjJTTVotRTVDVktONDFrbENaS3pJSVhMaXpRc1NfZTYzczZFcHhWQWlzUnQ5N0FXMmNZd190dDhSbUVYdklsQjMtMmJF?oc=5",
+        "pubDate": "2026-12-17T08:00:00.000Z",
+        "sourceName": "Ủy ban CK Nhà nước",
+        "sourceDomain": "ssc.gov.vn"
       },
       {
         "id": "chung-khoan-baochinhphu.vn-5-1797493860000",
@@ -11543,18 +11552,18 @@
         "pubDate": "2026-12-09T23:30:43.000Z",
         "sourceName": "Thời báo Tài chính VN",
         "sourceDomain": "thoibaotaichinhvietnam.vn"
-      },
-      {
-        "id": "chung-khoan-thoibaonganhang.vn-0-1796857509000",
-        "title": "Phố Wall chao đảo sau quyết định tăng lãi suất của Fed",
-        "excerpt": "",
-        "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxPaFdwZ05OZjV5ejBjWmd2Q3pIOUk4TnNQb2d6Tl9ORjdVMHAtUWZVa09IMGZkYWd6cDEyWS05WDBDT2R5bThGZjk5eTVyVUNTeENfYnZveXVNU3AyRm1odk1KZXhDbWY3WVdmcWQzajhiYWhzZ3M3MjJIY2VyRXViQkdBdFBmb1BUd3ZfTHQ0OXZueFNwX3pLYg?oc=5",
-        "pubDate": "2026-12-09T23:05:09.000Z",
-        "sourceName": "Thời báo Ngân hàng",
-        "sourceDomain": "thoibaonganhang.vn"
       }
     ],
     "dau-khi": [
+      {
+        "id": "dau-khi-nangluongvietnam.vn-8-1798269730000",
+        "title": "Năm dấu ấn nổi bật năm 2026 của Tổng công ty Khí Việt Nam",
+        "excerpt": "",
+        "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxOVTFLamxxX09UeHU1VmRNUUg3dERmbmlLX3NaR0w5SHVKNi1rRDVFQV9YTFpwS25kSTV2R3FTRS1XWFV0LWdxLUhZMWpnOThCVlhwSG1taXhhaklsb2RwZlowZDB0QUV3aWpta3QydzFhSzdjVWtlV0Y3cmJLT1ZBVVRicHo1bXpGUmZSd3hSNThaT1BLY3pZNWQyS0U?oc=5",
+        "pubDate": "2026-12-26T07:22:10.000Z",
+        "sourceName": "Năng lượng Việt Nam",
+        "sourceDomain": "nangluongvietnam.vn"
+      },
       {
         "id": "dau-khi-nangluongvietnam.vn-0-1798157468000",
         "title": "Dự báo những thách thức trong thăm dò, khai thác dầu khí ở Việt Nam năm 2027",
@@ -11799,7 +11808,7 @@
         "sourceDomain": "nangluongvietnam.vn"
       },
       {
-        "id": "dau-khi-nangluongvietnam.vn-8-1797206427000",
+        "id": "dau-khi-nangluongvietnam.vn-9-1797206427000",
         "title": "PVTrans tiếp nhận tàu dầu hóa chất PVT Honoria, thêm động lực tăng trưởng bền vững",
         "excerpt": "",
         "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxNTF9LMUV3dE0ybDN1V1Z2TTY0RExiUWNmRHhJbFVqb2xqX2liLVZHNzdpZ042ZlAyUVRvWGJKLUo2TUliR3F5ZTZ6OXhXR3ZORXNWNVBIel9ZWEJkREtJODd1OVRnNFcxbl9IWUNFamNDMm9ILWY1VFkwX0VXTjBjb0lxT0dTZGNqVHJHUlAwZVhIRllHYjBCb0RYd00tRjZJS3JRV0swUVZCckwtOFFDZGNjYjJUbnJ1Y0lGMA?oc=5",
@@ -11898,7 +11907,7 @@
         "sourceDomain": "nangluongvietnam.vn"
       },
       {
-        "id": "dau-khi-eia.gov-7-1796803200000",
+        "id": "dau-khi-eia.gov-6-1796803200000",
         "title": "In-state refineries supply most of the transportation fuels consumed in Alaska",
         "excerpt": "",
         "url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTFBGMUt3bGtxMTVRcnM2LXNRWTBfRGNER0tqbVozdE1xSExjZnI2OGlNcUpKR09qTXBOR2RhTlpKYjdhMjd2YUcxdnBZZ2NPRXNNRmE2NnNwejFiRWJVakRYVnBDOA?oc=5",
@@ -11916,7 +11925,7 @@
         "sourceDomain": "eia.gov"
       },
       {
-        "id": "dau-khi-eia.gov-5-1796716800000",
+        "id": "dau-khi-eia.gov-4-1796716800000",
         "title": "EIA Press Release (12/08/2026): EIA sees global oil stocks increasing amidst shifting dynamics for global oil trade",
         "excerpt": "",
         "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE43MTFXVUNWRVF4OS1BZHgweDJMZ3R2dFFIT0w2YWxzN1ljRzVhR2F1TnN1M3JKTGtiUFhrOUFnVmVRN2VoV0s5YVRfUUNQTUM2ZFRRN0xMRjZLa3R5bkoxcg?oc=5",
@@ -12060,7 +12069,7 @@
         "sourceDomain": "eia.gov"
       },
       {
-        "id": "dau-khi-eia.gov-6-1796025600000",
+        "id": "dau-khi-eia.gov-5-1796025600000",
         "title": "U.S. Imports by Country of Origin",
         "excerpt": "",
         "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxPUjFkdTJneWtsV3lvVU93eFo0Nl9namxpQ204azgxeHZPcHVoNEhRUkRlU21raENZa1IyNVBjWDVMZUtkaVVvWjVXS0kwNGtsSkNIT2ZzSVlncVl4UjZLb0Q4a0tCZHQ0VU0tZkw5ZVJGT1RaTDQ3UU9ORm1ZM01HRkJVeE45TFV4V2FiY3pGOE9Id2VF?oc=5",
@@ -12123,7 +12132,7 @@
         "sourceDomain": "eia.gov"
       },
       {
-        "id": "dau-khi-nangluongvietnam.vn-9-1795680000000",
+        "id": "dau-khi-nangluongvietnam.vn-10-1795680000000",
         "title": "Stavian Gas và KN Energies ký thỏa thuận hợp tác phát triển hạ tầng LNG tại Việt Nam",
         "excerpt": "",
         "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxPSjFodU9VeEVPWWVmbk0tMWVFbDZGaVJ2eTRIR0lRUTZRb2xpNmlJNDlmdW56WkhzeVp5M19GSmRBTkY4Wk5Db0RybDdnTzFpY2RzeUh6a2NsbXN4N2lHekdYRUtEVU1sSURpOXJNSEhlcUsyenk2ZjlaMzFCb3IxZGNaWmJlVjQ0bkd2Y2FxT2tBYXZiS3YyVHNGMTNGNlVra0lzRGUyN1dTM2QwekVxRUROeW1PQmR4d05FeDZZMW8?oc=5",
@@ -12265,15 +12274,6 @@
         "pubDate": "2026-11-17T23:42:01.000Z",
         "sourceName": "Năng lượng Việt Nam",
         "sourceDomain": "nangluongvietnam.vn"
-      },
-      {
-        "id": "dau-khi-congthuong.vn-7-1794643200000",
-        "title": "65 năm ngành Dầu khí: Dấu ấn người mở đường qua góc nhìn sử gia",
-        "excerpt": "",
-        "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxPV2dSdTJqbTdoak91dFpDVWNMdHBqaW1CYTJsY0VfbEJTZ0FCZUxMbmU0c3BrS1ljMy1LOVMtdDdpREZQTHNwTXM5TXYtcFNZRjdFQXowRjd1WF9OQWxJSnpmRUFjREpYeWxNTU85S3dvb3ljdlR3SzVoek5LYTRpdU1wNm1XajVFOVJIenpPZWlIUWVoSWJjVi14U0Q?oc=5",
-        "pubDate": "2026-11-14T08:00:00.000Z",
-        "sourceName": "Báo Công Thương",
-        "sourceDomain": "congthuong.vn"
       }
     ],
     "duong": [
@@ -12359,7 +12359,7 @@
         "sourceDomain": "congthuong.vn"
       },
       {
-        "id": "duong-baochinhphu.vn-11-1795593600000",
+        "id": "duong-baochinhphu.vn-12-1795593600000",
         "title": "Ký kết hợp đồng tư vấn lập báo cáo nghiên cứu khả thi đường sắt tốc độ cao Bắc - Nam",
         "excerpt": "",
         "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxNcDNVN25GWEtiZ3BXd0o4MGNZU2V0aG5CWGdWT3ltY1g4QjZ6SW80V0J1VWZPZzRYUkNtVW9JVFJ1S1pocTVaZ0R3WUhuWXpZM0lkTXNNcjc1dG1tNkllTXdFLTlMVzZXUmg3UXI1a3NuVkJzdGlKck40QldiSEpOODJBRThJR3pYYm5mbllzTzA2ajNjaDZhMmpBRW9IQjVmMnBtSnh6OGFkN21sVGExWDI1MG5kUHVJakJZNjVUeEJZQ2RvQkY4?oc=5",
@@ -12386,7 +12386,7 @@
         "sourceDomain": "congthuong.vn"
       },
       {
-        "id": "duong-baochinhphu.vn-12-1795075200000",
+        "id": "duong-baochinhphu.vn-13-1795075200000",
         "title": "AgriS đón nhận Huân chương Lao động hạng Nhất, cùng VINASME kiến tạo hệ sinh thái hỗ trợ doanh nghiệp phía nam",
         "excerpt": "",
         "url": "https://news.google.com/rss/articles/CBMi6wFBVV95cUxPVUdndDJIZDVLbTZKVVM0dElzZ3I1cTl0UTdFNXhjZldoUkFJWEVEdnNzaTJfU3VVUjcxWnFybVpPR24tRTAwbExkZ0Jmb1V1MVRHQ3lNX3A1SnZLSV9ncElLRDVtR2VHbFpwUzFhU0xsV2xBbS1mcnJORkZyUi12SjlQbHJqRW9teEw2UDdweG5BRTJ3VXZ4MXpVVHpXVWRnT2MwMHFDbXNwaG1xWjB2NGVoYWJOWVQ1c3poSm5OWm4yRVlzNTRpQjNlMzZnMV9nOVBfckl2ckU3VzF4MnBfamx5ZmdsTEJVWHpV?oc=5",
@@ -12530,7 +12530,7 @@
         "sourceDomain": "congthuong.vn"
       },
       {
-        "id": "duong-baochinhphu.vn-10-1791788400000",
+        "id": "duong-baochinhphu.vn-11-1791788400000",
         "title": "Thúc đẩy vận tải liên vận quốc tế qua 3 tuyến đường sắt kết nối Trung Quốc",
         "excerpt": "",
         "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxNdUE5SzBiUjlMeUlqd0QxY3JtSXNKaXR2QWFCT1Ixb1VSRGxSMUlWUm11Z2ZzTnhVX21NQkxkUFA1VGRvOG1OS2ZzUXg3ekNnSXVBSHY1NVpRQVd1WU94UlQ0R0JYNi1Xb3YwMUxnVzNrUWJXVnVyVVU5NEEyYUdZRUw2em5oNThKZ0l2eTJNTVk5T2k4S19qRERTZnRUbWMyWkxTakZBTzJwTnpqbFJOQlNGYUtsR2FjdVVOVg?oc=5",
@@ -12638,7 +12638,7 @@
         "sourceDomain": "isosugar.org"
       },
       {
-        "id": "duong-baochinhphu.vn-13-1787209200000",
+        "id": "duong-baochinhphu.vn-14-1787209200000",
         "title": "Tăng cường trực cảnh báo lối đi tự mở đường sắt dịp 2/9",
         "excerpt": "",
         "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxPNUJpWW0xVkRkbExEUHFwMlNQTVlmQ2FMT1poXzZ4dWlpSVdqWUZlcnFST2taY0JHNUFKUjNGXzVzUzBOa0xVN0JFdkRTS1dZOHZNaVppZDhweVpjOExaUXBUcVVVWEdubFIwTWUzaFpISURoSE9Jb2tLVkhialE4MFVubHkxRkZsNUJzZGVvR0lGTlM3QnVWUTM5WFk1akN0VUE?oc=5",
@@ -12665,7 +12665,7 @@
         "sourceDomain": "congthuong.vn"
       },
       {
-        "id": "duong-congthuong.vn-4-1785913200000",
+        "id": "duong-congthuong.vn-11-1785913200000",
         "title": "Gia Lai: Chế biến, chế tạo tiếp tục dẫn dắt tăng trưởng công nghiệp",
         "excerpt": "",
         "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxPeVNoVnIyTmRMSTFESk1Mb0VxQWFsM1FtR1Z0cFRYWEdmZFJPMllILVpfTnQzekROTms4bUlKMGZUbll4S2g5SjI3bldpNldvb3paNXNaTkg2alduM0ZLZXIwNzhXLU93VUlfTG1MeGV1S0VQdVJxcGZCdG1QT013eXZpVXMzd2dIb1poTG9ieHV3TG9QZ2tqYU8yblphY3Vr?oc=5",
@@ -12701,7 +12701,7 @@
         "sourceDomain": "congthuong.vn"
       },
       {
-        "id": "duong-congthuong.vn-11-1784271600000",
+        "id": "duong-congthuong.vn-12-1784271600000",
         "title": "Những 'đêm trắng' mở đường đưa hàng Việt ra thế giới - Bài 3: Trạm cảnh báo sớm' trên mặt trận thương mại",
         "excerpt": "",
         "url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxOS2JqRUtzNHZxQlNrVG9ldzlmOXJwR0w0cC11aENKQk9Sd3MteWhzMEE4VUZFc3JrV0U0YVR4dTRqMTFOXzZBSEs1TnFXeGx3QmlSdVpqYmlTUXotNDBCQ20zaS00Qnk2aTFvWmJLdUFhX21HeExPWHRjTzF0bVAzaWtFMzFxQjBvdnF4SzFIaUhha2NBTlREV2xuLTByWFFPakp1MEVDSUhGeTNYaGotWU1adkZLYmJWXzRZU2h4aVRlQTg2aHltM0xWa3VLQQ?oc=5",
@@ -12710,7 +12710,7 @@
         "sourceDomain": "congthuong.vn"
       },
       {
-        "id": "duong-congthuong.vn-12-1784185200000",
+        "id": "duong-congthuong.vn-13-1784185200000",
         "title": "Đắk Lắk: Ngành Công Thương trở thành lực kéo cho tăng trưởng kinh tế",
         "excerpt": "",
         "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxNZFdYQ3JXek53dHBtYW1ISFRnOVZPYTBDUFlaQ3MxVFAyd2tRbWc5V3RJdzVoMWZDemxiV2NJZmwwRV9KOXFDbTJRdjNlYTg4ZzRla2pkdGYxelJKc3JMaS1MTTVqMnFlYnc5UmVDYWNQYTdTX2E3V2RZVHlpZkwyM1lPTHBTMnJ3WUFKa096dGNRNmhQNkQzLUl3TXlQLXRHWnJj?oc=5",
@@ -12728,6 +12728,15 @@
         "sourceDomain": "congthuong.vn"
       },
       {
+        "id": "duong-baochinhphu.vn-10-1783148400000",
+        "title": "Các bộ 'hiến kế' tháo gỡ điểm nghẽn, thúc đẩy tăng trưởng 6 tháng cuối năm",
+        "excerpt": "",
+        "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxOd2ExV09IM2g2VmRSTmVUT0V2LVVtUjBPYnpNWGFGNnJMT0RuaGVaUUF6LVRhSDJKSWR6QnlWN2tJbVczaWh6NTVIcFRRMjlkODVJTXJaQkhycGxVRXZXbENJUTJpU1FKangwZ2tucF8tajNYYmhsUTFfQXI5VlJoaEVLY1A3bUtBcmx6aENITEd2ODViOURVamY2d1NramhwZGtEY3VxT29kbzlseU91VlRyTUZjR3Zt?oc=5",
+        "pubDate": "2026-07-04T07:00:00.000Z",
+        "sourceName": "Báo Chính phủ",
+        "sourceDomain": "baochinhphu.vn"
+      },
+      {
         "id": "duong-congthuong.vn-7-1783148400000",
         "title": "Infographic | Chuyển đổi số trở thành nền tảng vận hành bộ máy mới",
         "excerpt": "",
@@ -12737,16 +12746,7 @@
         "sourceDomain": "congthuong.vn"
       },
       {
-        "id": "duong-baochinhphu.vn-11-1783148400000",
-        "title": "Các bộ 'hiến kế' tháo gỡ điểm nghẽn, thúc đẩy tăng trưởng 6 tháng cuối năm",
-        "excerpt": "",
-        "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxOd2ExV09IM2g2VmRSTmVUT0V2LVVtUjBPYnpNWGFGNnJMT0RuaGVaUUF6LVRhSDJKSWR6QnlWN2tJbVczaWh6NTVIcFRRMjlkODVJTXJaQkhycGxVRXZXbENJUTJpU1FKangwZ2tucF8tajNYYmhsUTFfQXI5VlJoaEVLY1A3bUtBcmx6aENITEd2ODViOURVamY2d1NramhwZGtEY3VxT29kbzlseU91VlRyTUZjR3Zt?oc=5",
-        "pubDate": "2026-07-04T07:00:00.000Z",
-        "sourceName": "Báo Chính phủ",
-        "sourceDomain": "baochinhphu.vn"
-      },
-      {
-        "id": "duong-congthuong.vn-13-1782975600000",
+        "id": "duong-congthuong.vn-14-1782975600000",
         "title": "Chuẩn Đô đốc Nguyễn Đăng Tiến: Đưa pháp luật về IUU đến từng ngư dân",
         "excerpt": "",
         "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxQLWhFeHN0LUFsSHBTeDVGQzQyMUdVUjh5NlpmbTFVM0w5Q2pqQXptcTRuek5OVFVFSVg1SE9tME0tQ3NDdlZST1gwa2syV05Ka0FqQjRGaWxGQ2I1MXc2NFBDcEwzdFRVTkd5TzZjQk4wRlRSLTEtLXFzenlQVnlFQkt1Z1Vaaks0T2lzVlhUTlRMMkxzUmd5eUdoUTM1OEVkcW5V?oc=5",
